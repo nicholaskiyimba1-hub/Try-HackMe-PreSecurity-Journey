@@ -1,6 +1,6 @@
-# 🌐 DNS — Domain Name System Learning Notes
+# 🌐 DNS, Domain Name System Learning Notes
 
-> **Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics — Nkumba University  
+> **Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics, Nkumba University  
 > **Topic:** DNS Fundamentals for Cybersecurity  
 > **Source:** TryHackMe + Personal Study Notes  
 > **Last Updated:** June 2026
@@ -9,16 +9,7 @@
 
 ## 📌 Table of Contents
 
-1. [What is DNS?](#what-is-dns)
-2. [DNS Records](#dns-records)
-   - [A Record](#a-record)
-   - [MX Record](#mx-record)
-   - [TXT Record](#txt-record)
-3. [How a DNS Request Works](#how-a-dns-request-works)
-4. [Email Security via DNS (SPF, DKIM, DMARC)](#email-security-via-dns)
-5. [Key Terms Glossary](#key-terms-glossary)
-6. [Related VPN Protocols (PPP)](#related---ppp-vpn-technology)
-7. [Resources](#resources)
+[What is DNS?](#what-is-dns); [DNS Records](#dns-records); [A Record](#a-record); [MX Record](#mx-record); [TXT Record](#txt-record); [How a DNS Request Works](#how-a-dns-request-works); [Email Security via DNS (SPF, DKIM, DMARC)](#email-security-via-dns); [Key Terms Glossary](#key-terms-glossary); [Related VPN Protocols (PPP)](#related---ppp-vpn-technology); [Resources](#resources).
 
 ---
 
@@ -38,13 +29,11 @@ DNS records are instructions stored in DNS servers that tell the internet how to
 
 ### A Record
 
-| Field | Value |
-|---|---|
-| **Type** | A |
-| **Purpose** | Maps a domain name to an IPv4 address |
-| **Example** | `example.com → 93.184.216.34` |
+**Field:** **Type**; **Value:** A.
+**Field:** **Purpose**; **Value:** Maps a domain name to an IPv4 address.
+**Field:** **Example**; **Value:** `example.com → 93.184.216.34`.
 
-> The most fundamental DNS record — it answers: *"Where is this website?"*
+> The most fundamental DNS record, it answers: *"Where is this website?"*
 
 ---
 
@@ -58,9 +47,7 @@ example.com  MX  20  backup-mail.example.com
 ```
 
 **Key Points:**
-- Lower priority number = tried **first**
-- Multiple MX records provide **redundancy** (backup servers)
-- Points to a **hostname**, not an IP address directly
+Lower priority number = tried **first**; Multiple MX records provide **redundancy** (backup servers); Points to a **hostname**, not an IP address directly.
 
 **Simple Analogy:**
 > MX record = the **mailroom address** of a company. All incoming mail goes there, not the front door.
@@ -76,7 +63,7 @@ Try backup-mail.example.com (priority 20)
 
 ### TXT Record
 
-**TXT (Text)** record stores plain text information in DNS — mainly used for **verification and email security**.
+**TXT (Text)** record stores plain text information in DNS, mainly used for **verification and email security**.
 
 ```
 example.com  TXT  "v=spf1 include:gmail.com ~all"
@@ -85,12 +72,10 @@ example.com  TXT  "google-site-verification=abc123xyz"
 
 **Main Uses:**
 
-| Use Case | What it Does |
-|---|---|
-| **SPF** | Declares which servers can send email for your domain |
-| **DKIM** | Stores a public key to verify email authenticity |
-| **DMARC** | Sets policy for failed SPF/DKIM checks |
-| **Domain Verification** | Proves you own the domain to Google, Microsoft, etc. |
+**Use Case:** **SPF**; **What it Does:** Declares which servers can send email for your domain.
+**Use Case:** **DKIM**; **What it Does:** Stores a public key to verify email authenticity.
+**Use Case:** **DMARC**; **What it Does:** Sets policy for failed SPF/DKIM checks.
+**Use Case:** **Domain Verification**; **What it Does:** Proves you own the domain to Google, Microsoft, etc..
 
 **Simple Analogy:**
 > TXT record = a **notice board** outside your domain. It holds important notes for servers and services that need to verify things about you.
@@ -154,17 +139,15 @@ You type: www.google.com
 
 ### Key Players Explained
 
-| Player | Role | Analogy |
-|---|---|---|
-| **Browser/OS Cache** | Checks saved answers first | Remembering a friend's number |
-| **Recursive Resolver** | Does the leg work for you | A librarian who knows who to ask |
-| **Root Name Server** | Knows where all TLD servers are | Knows which city to look in |
-| **TLD Name Server** | Handles `.com`, `.org`, `.ug` etc. | Knows which street in the city |
-| **Authoritative Name Server** | Has the exact, final answer | The actual house number |
+**Player:** **Browser/OS Cache**; **Role:** Checks saved answers first; **Analogy:** Remembering a friend's number.
+**Player:** **Recursive Resolver**; **Role:** Does the leg work for you; **Analogy:** A librarian who knows who to ask.
+**Player:** **Root Name Server**; **Role:** Knows where all TLD servers are; **Analogy:** Knows which city to look in.
+**Player:** **TLD Name Server**; **Role:** Handles `.com`, `.org`, `.ug` etc.; **Analogy:** Knows which street in the city.
+**Player:** **Authoritative Name Server**; **Role:** Has the exact, final answer; **Analogy:** The actual house number.
 
 ---
 
-### TTL — Time To Live
+### TTL, Time To Live
 
 Every DNS record has a **TTL value (in seconds)** that controls how long the answer is cached before it must be looked up again.
 
@@ -218,7 +201,7 @@ v=spf1 include:gmail.com ~all
 ```
 v=DKIM1; k=rsa; p=MIGfMA0GCSq...
 ```
-> *"Here is our public key — use it to verify our emails are genuine"*
+> *"Here is our public key, use it to verify our emails are genuine"*
 
 ### DMARC Record Example
 ```
@@ -230,45 +213,39 @@ v=DMARC1; p=reject; rua=mailto:reports@example.com
 
 ## Key Terms Glossary
 
-| Term | Definition |
-|---|---|
-| **DNS** | Domain Name System — translates domain names to IP addresses |
-| **DNS Query** | A question sent to a DNS server |
-| **DNS Response** | The answer returned by a DNS server |
-| **Recursive Resolver** | A server that does the full DNS lookup on your behalf |
-| **Root Name Server** | Top-level DNS servers that know where all TLD servers are |
-| **TLD** | Top-Level Domain (`.com`, `.org`, `.ug`, `.net`) |
-| **Authoritative Name Server** | The final DNS server with definitive answers for a domain |
-| **TTL** | Time To Live — how long a DNS answer is cached |
-| **Cache** | Saved DNS answers to avoid repeating lookups |
-| **MX Record** | Mail Exchanger — directs incoming email |
-| **TXT Record** | Text record — used for verification and email security |
-| **SPF** | Sender Policy Framework — authorises email senders |
-| **DKIM** | DomainKeys Identified Mail — email signature verification |
-| **DMARC** | Domain-based Message Authentication — email policy enforcement |
+**Term:** **DNS**; **Definition:** Domain Name System — translates domain names to IP addresses.
+**Term:** **DNS Query**; **Definition:** A question sent to a DNS server.
+**Term:** **DNS Response**; **Definition:** The answer returned by a DNS server.
+**Term:** **Recursive Resolver**; **Definition:** A server that does the full DNS lookup on your behalf.
+**Term:** **Root Name Server**; **Definition:** Top-level DNS servers that know where all TLD servers are.
+**Term:** **TLD**; **Definition:** Top-Level Domain (`.com`, `.org`, `.ug`, `.net`).
+**Term:** **Authoritative Name Server**; **Definition:** The final DNS server with definitive answers for a domain.
+**Term:** **TTL**; **Definition:** Time To Live — how long a DNS answer is cached.
+**Term:** **Cache**; **Definition:** Saved DNS answers to avoid repeating lookups.
+**Term:** **MX Record**; **Definition:** Mail Exchanger — directs incoming email.
+**Term:** **TXT Record**; **Definition:** Text record — used for verification and email security.
+**Term:** **SPF**; **Definition:** Sender Policy Framework — authorises email senders.
+**Term:** **DKIM**; **Definition:** DomainKeys Identified Mail — email signature verification.
+**Term:** **DMARC**; **Definition:** Domain-based Message Authentication — email policy enforcement.
 
 ---
 
-## Related — PPP VPN Technology
+## Related, PPP VPN Technology
 
 **PPP (Point-to-Point Protocol)** is a Layer 2 protocol that forms the foundation of many VPN technologies.
 
 ### PPP-Based VPN Protocols
 
-| Protocol | Description |
-|---|---|
-| **PPTP** | Tunnels PPP frames inside GRE over IP — fast but outdated/insecure |
-| **L2TP/IPSec** | PPP over UDP + IPSec encryption — more secure than PPTP |
-| **PPPoE** | PPP over Ethernet — used by ISPs for broadband (DSL) connections |
+**Protocol:** **PPTP**; **Description:** Tunnels PPP frames inside GRE over IP — fast but outdated/insecure.
+**Protocol:** **L2TP/IPSec**; **Description:** PPP over UDP + IPSec encryption — more secure than PPTP.
+**Protocol:** **PPPoE**; **Description:** PPP over Ethernet — used by ISPs for broadband (DSL) connections.
 
 ### PPP Authentication Methods
 
-| Method | Security Level |
-|---|---|
-| **PAP** | Weak — sends credentials in plaintext |
-| **CHAP** | Stronger — uses challenge-response |
-| **MS-CHAPv2** | Microsoft version — used in PPTP (has known vulnerabilities) |
-| **EAP** | Modern — supports certificates and tokens |
+**Method:** **PAP**; **Security Level:** Weak — sends credentials in plaintext.
+**Method:** **CHAP**; **Security Level:** Stronger — uses challenge-response.
+**Method:** **MS-CHAPv2**; **Security Level:** Microsoft version — used in PPTP (has known vulnerabilities).
+**Method:** **EAP**; **Security Level:** Modern — supports certificates and tokens.
 
 > ⚠️ **PPTP is considered insecure today.** Modern VPNs use **WireGuard**, **OpenVPN**, or **IKEv2/IPSec** instead.
 
@@ -276,24 +253,16 @@ v=DMARC1; p=reject; rua=mailto:reports@example.com
 
 ## Resources
 
-| Resource | Link |
-|---|---|
-| TryHackMe DNS Room | [tryhackme.com](https://tryhackme.com) |
-| Cloudflare DNS Learning | [cloudflare.com/learning/dns](https://www.cloudflare.com/learning/dns/) |
-| RFC 1035 — DNS Specification | [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1035) |
-| MXToolbox (DNS Lookup Tool) | [mxtoolbox.com](https://mxtoolbox.com) |
+**Resource:** TryHackMe DNS Room; **Link:** [tryhackme.com](https://tryhackme.com).
+**Resource:** Cloudflare DNS Learning; **Link:** [cloudflare.com/learning/dns](https://www.cloudflare.com/learning/dns/).
+**Resource:** RFC 1035 — DNS Specification; **Link:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1035).
+**Resource:** MXToolbox (DNS Lookup Tool); **Link:** [mxtoolbox.com](https://mxtoolbox.com).
 
 ---
 
 ## 📝 Study Checklist
 
-- [ ] Understand what DNS is and why it exists
-- [ ] Know the difference between A, MX, TXT, CNAME, and NS records
-- [ ] Be able to explain the full DNS resolution journey
-- [ ] Understand TTL and caching
-- [ ] Know how SPF, DKIM, and DMARC protect email
-- [ ] Understand DNS attack types (spoofing, poisoning, amplification)
-- [ ] Practice DNS lookups using `nslookup` or `dig` on Kali Linux
+[ ] Understand what DNS is and why it exists; [ ] Know the difference between A, MX, TXT, CNAME, and NS records; [ ] Be able to explain the full DNS resolution journey; [ ] Understand TTL and caching; [ ] Know how SPF, DKIM, and DMARC protect email; [ ] Understand DNS attack types (spoofing, poisoning, amplification); [ ] Practice DNS lookups using `nslookup` or `dig` on Kali Linux.
 
 ---
 
