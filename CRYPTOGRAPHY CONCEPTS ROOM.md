@@ -214,9 +214,7 @@ Public key
 Private key
 Public Key
 
-The public key can be shared with anyone.
-
-There is no requirement to keep it secret.
+The public key can be shared with others. It does not need to be kept secret, but its authenticity must be established when it is used to identify a person or service.
 
 For example, Bob can publish his public key on his website.
 
@@ -292,19 +290,21 @@ HTTPS and Hybrid Encryption
 
 One of the most useful things I learned in this room was that HTTPS does not simply use asymmetric encryption for everything.
 
-Instead, modern secure connections use a combination of asymmetric and symmetric cryptography.
+Instead, modern secure connections use a combination of public-key cryptography and symmetric cryptography. The exact handshake depends on the TLS version and cipher suite. In modern TLS, ephemeral Diffie-Hellman key agreement, commonly ECDHE, is used to establish shared session secrets. The server's certificate and digital signature help the client authenticate the server and verify the handshake. Symmetric authenticated encryption is then used to protect the application data because it is efficient for large amounts of data.
 
-The general idea is:
+A simplified modern TLS model is:
 
-Asymmetric encryption
+Certificate and signature verification
         ↓
-Securely establish/shared secret
+Authenticated ephemeral key agreement
         ↓
-Symmetric encryption
+Derive shared symmetric traffic keys
         ↓
-Encrypt the actual session data
+Symmetric authenticated encryption
+        ↓
+Protect application data
 
-This works because asymmetric encryption is useful for establishing trust and securely negotiating secrets, while symmetric encryption is much faster for handling large amounts of data.
+This is a hybrid use of cryptography, but it is more precise to describe the handshake as authenticated key agreement rather than saying that modern HTTPS simply encrypts a shared secret with the server's public key.
 
 This is called a hybrid approach.
 
@@ -323,9 +323,7 @@ Its public key
 Information about the certificate issuer
 Validity information
 
-A trusted Certificate Authority signs the certificate.
-
-When I visit an HTTPS website, my browser can check the certificate and determine whether it is valid and trusted.
+A trusted Certificate Authority signs the certificate. When I visit an HTTPS website, my browser validates the certificate chain, checks that the certificate is valid for the requested hostname, and checks relevant validity and trust requirements. A valid certificate helps authenticate the server's identity; it does not by itself guarantee that the website or its content is safe.
 
 This is one of the things happening behind the padlock that I see in my browser.
 
@@ -354,9 +352,9 @@ What problem does asymmetric encryption solve?
 
 The key distribution problem
 
-After the initial asymmetric exchange in HTTPS, what encryption type handles bulk data?
+After the authenticated key agreement in modern HTTPS, what encryption type protects bulk application data?
 
-Symmetric encryption
+Symmetric authenticated encryption
 
 Task 4: Conclusion
 
@@ -398,7 +396,7 @@ Uses two related keys.
 Public key  → Can be shared
 Private key → Must remain secret
 
-It helps solve the key distribution problem but is slower than symmetric encryption.
+It supports public-key encryption and key-agreement methods that help address the key-distribution problem, but these operations are generally more computationally expensive than symmetric encryption.
 
 What I Understand About HTTPS Now
 
