@@ -215,6 +215,8 @@ means Room 10 in Hostel Block A.
 **Class:** D; **First Octet Range:** 224 - 239; **Default Subnet Mask:** Multicast.
 **Class:** E; **First Octet Range:** 240 - 255; **Default Subnet Mask:** Experimental.
 
+Classful addressing is a historical IPv4 classification system. Modern networks use Classless Inter-Domain Routing (CIDR), where the prefix length determines the network and host portions. The ranges shown above are useful for understanding the historical classes, but they should not be used as the basis for modern subnet design. The first octet values also include special-purpose ranges, so the simple class labels do not mean every address in a range is available for ordinary host assignment.
+
 Examples:
 
 Class A: 10.0.0.1; Class B: 172.16.0.1; Class C: 192.168.1.1.
