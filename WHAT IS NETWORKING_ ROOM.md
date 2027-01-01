@@ -64,7 +64,7 @@ For example, the devices connected to my home router can communicate with each o
 
 ### Public Network
 
-A public network connects different private networks together. The Internet is the major example.
+A public network is one that provides connectivity beyond a restricted private environment. The Internet is the best-known example: it is a global network of interconnected networks, including private networks operated by homes, businesses, and service providers. A private network is not necessarily isolated from the Internet; it can connect through a router, firewall, or other gateway.
 
 The important idea I took from this task is that the Internet isn't just one giant physical network. It is made up of many smaller networks that are interconnected.
 
@@ -104,7 +104,7 @@ Network Device
 └── MAC Address
 ```
 
-The IP address can change, while the MAC address is associated with the device's network interface.
+An IP address is a logical address assigned to an interface and can change as the device moves between networks or receives a different configuration. A MAC address is a link-layer address associated with a network interface, but it is not necessarily a permanent hardware identity. Modern operating systems can use locally administered or randomized MAC addresses, particularly for Wi-Fi privacy.
 
 ---
 
@@ -208,7 +208,7 @@ a4:c3:f0:85:ac:2d
 
 It is represented using hexadecimal characters and is divided into six groups.
 
-The first part identifies the manufacturer, while the remaining portion identifies the network interface.
+For many globally administered MAC addresses, the first 24 bits contain an Organizationally Unique Identifier (OUI) assigned to an organization. The remaining bits are assigned by that organization. This does not always identify the device manufacturer reliably, because addresses can be locally administered, randomized, or changed in software.
 
 ---
 
@@ -236,7 +236,7 @@ THM{YOU_GOT_ON_TRYHACKME}
 
 This showed me why relying only on MAC addresses for authentication or access control can be dangerous.
 
-If a security system assumes that a particular MAC address automatically represents a trusted device, an attacker may be able to impersonate that device by spoofing its MAC address.
+If a security system treats a MAC address as proof of identity, an attacker may be able to impersonate that address through spoofing. MAC addresses are useful for local network delivery, but they should not be treated as strong authentication on their own.
 
 ---
 
