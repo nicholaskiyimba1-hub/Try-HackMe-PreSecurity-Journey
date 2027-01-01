@@ -10,7 +10,7 @@ A major idea throughout this room was that effective defense starts with underst
 
 ---
 
-# Task 1 — What Is Defensive Security?
+# Task 1, What Is Defensive Security?
 
 ## What I learned
 
@@ -18,18 +18,11 @@ A major idea throughout this room was that effective defense starts with underst
 
 Defenders work to:
 
-- Prevent attacks where possible
-- Detect suspicious or malicious activity
-- Reduce the impact of attacks
-- Investigate security incidents
-- Respond to threats
-- Improve security controls after incidents
+Prevent attacks where possible; Detect suspicious or malicious activity; Reduce the impact of attacks; Investigate security incidents; Respond to threats; Improve security controls after incidents.
 
 Defensive security is closely connected to the **CIA Triad**:
 
-- **Confidentiality** — protecting information from unauthorized access
-- **Integrity** — ensuring information is not improperly modified
-- **Availability** — ensuring systems and information remain accessible when needed
+**Confidentiality** — protecting information from unauthorized access; **Integrity** — ensuring information is not improperly modified; **Availability** — ensuring systems and information remain accessible when needed.
 
 ## The Blue Team
 
@@ -51,7 +44,7 @@ A defender needs to ask:
 
 ---
 
-# Task 2 — Understanding Your Environment
+# Task 2, Understanding Your Environment
 
 Before protecting an environment, a defender needs to understand what exists inside it.
 
@@ -59,15 +52,13 @@ The room used a **city analogy** to make this easier to understand.
 
 ## City Analogy
 
-| Defensive Security Concept | City Analogy |
-|---|---|
-| Employee devices | Homes |
-| Web server | Shops/public buildings |
-| Mail server | Post office |
-| Firewall | City gate |
-| Internet | Everything outside the city |
-| Logs and monitoring | Cameras and reports |
-| Suspicious activity | Suspicious behavior around the city |
+**Defensive Security Concept:** Employee devices; **City Analogy:** Homes.
+**Defensive Security Concept:** Web server; **City Analogy:** Shops/public buildings.
+**Defensive Security Concept:** Mail server; **City Analogy:** Post office.
+**Defensive Security Concept:** Firewall; **City Analogy:** City gate.
+**Defensive Security Concept:** Internet; **City Analogy:** Everything outside the city.
+**Defensive Security Concept:** Logs and monitoring; **City Analogy:** Cameras and reports.
+**Defensive Security Concept:** Suspicious activity; **City Analogy:** Suspicious behavior around the city.
 
 The analogy helped me understand that defenders need visibility into their environment just like city authorities need to know what exists in their city.
 
@@ -81,10 +72,7 @@ Prevention means putting security controls in place to stop attacks before they 
 
 Examples include:
 
-- Firewalls
-- Antivirus/endpoint protection
-- Regular software updates
-- Access restrictions
+Firewalls; Antivirus/endpoint protection; Regular software updates; Access restrictions.
 
 ### Detection
 
@@ -92,10 +80,7 @@ Detection involves monitoring systems and networks to identify suspicious activi
 
 Examples include:
 
-- Logs
-- Security alerts
-- Network monitoring
-- Endpoint monitoring
+Logs; Security alerts; Network monitoring; Endpoint monitoring.
 
 ### Mitigation
 
@@ -103,18 +88,13 @@ Mitigation focuses on limiting the impact of a threat after it has been identifi
 
 Examples include:
 
-- Blocking malicious traffic
-- Isolating affected systems
-- Disabling compromised accounts
+Blocking malicious traffic; Isolating affected systems; Disabling compromised accounts.
 
 ### Analysis
 
 Analysis involves investigating what happened and determining:
 
-- How the incident occurred
-- Which systems were affected
-- What evidence is available
-- What the attacker may have accessed
+How the incident occurred; Which systems were affected; What evidence is available; What the attacker may have accessed.
 
 ### Response and Improvement
 
@@ -128,13 +108,11 @@ A defender's scope is limited to the organization's or client's environment.
 
 Some common infrastructure components include:
 
-| Component | Purpose |
-|---|---|
-| **Employee Devices** | Used by employees to work and access company resources |
-| **Web Server** | Hosts websites and web applications |
-| **Mail Server** | Sends and receives organizational email |
-| **Firewall** | Controls allowed network traffic |
-| **Internet** | External networks outside the organization's direct control |
+**Component:** **Employee Devices**; **Purpose:** Used by employees to work and access company resources.
+**Component:** **Web Server**; **Purpose:** Hosts websites and web applications.
+**Component:** **Mail Server**; **Purpose:** Sends and receives organizational email.
+**Component:** **Firewall**; **Purpose:** Controls allowed network traffic.
+**Component:** **Internet**; **Purpose:** External networks outside the organization's direct control.
 
 The exercise required me to explore the simulated city and map the different parts of the city to their corresponding infrastructure components.
 
@@ -146,7 +124,7 @@ If a defender does not know what systems, services, users, or connections exist,
 
 ---
 
-# Task 3 — Defending Your Environment
+# Task 3, Defending Your Environment
 
 After mapping the environment, the next step was to actually defend it.
 
@@ -222,9 +200,7 @@ A user could click a malicious link or download unsafe software.
 
 ### Possible defenses
 
-- Antivirus/endpoint protection
-- Regular software updates
-- User awareness
+Antivirus/endpoint protection; Regular software updates; User awareness.
 
 ---
 
@@ -236,9 +212,7 @@ Attackers could attempt to compromise the website or application.
 
 ### Possible defenses
 
-- Restricting allowed traffic
-- Secure communication
-- Proper system and application configuration
+Restricting allowed traffic; Secure communication; Proper system and application configuration.
 
 ---
 
@@ -250,9 +224,7 @@ Attackers could send malicious or deceptive emails.
 
 ### Possible defenses
 
-- Spam filtering
-- Attachment scanning
-- Email security controls
+Spam filtering; Attachment scanning; Email security controls.
 
 ---
 
@@ -264,9 +236,7 @@ Untrusted systems on the internet could attempt to access internal resources.
 
 ### Possible defenses
 
-- Firewall rules
-- Restricting unnecessary access
-- Blocking known malicious sources
+Firewall rules; Restricting unnecessary access; Blocking known malicious sources.
 
 ---
 
@@ -278,9 +248,7 @@ Threats can originate from outside the organization's network.
 
 ### Possible defenses
 
-- Restrict inbound connections
-- Monitor network activity
-- Detect suspicious behavior
+Restrict inbound connections; Monitor network activity; Detect suspicious behavior.
 
 ---
 
@@ -288,18 +256,13 @@ Threats can originate from outside the organization's network.
 
 The hands-on exercises required me to:
 
-1. Identify the different parts of the simulated environment.
-2. Map them to real-world infrastructure.
-3. Understand what each component does.
-4. Identify possible risks.
-5. Apply appropriate defensive controls.
-6. Successfully defend the simulated infrastructure.
+Identify the different parts of the simulated environment.; Map them to real-world infrastructure.; Understand what each component does.; Identify possible risks.; Apply appropriate defensive controls.; Successfully defend the simulated infrastructure.
 
 These exercises helped turn the theoretical concepts into something more practical.
 
 ---
 
-# Task 4 — Where to Go From Here
+# Task 4, Where to Go From Here
 
 This room gave me a high-level introduction to defensive cybersecurity and showed me how defenders approach an environment.
 
@@ -363,13 +326,7 @@ The biggest lesson from this room was that **defensive security begins with visi
 
 Before I can defend an environment, I need to understand:
 
-- What systems exist
-- Who uses them
-- How they communicate
-- What services they provide
-- Which systems contain valuable information
-- What could go wrong
-- How an attacker might move through the environment
+What systems exist; Who uses them; How they communicate; What services they provide; Which systems contain valuable information; What could go wrong; How an attacker might move through the environment.
 
 I also learned that security should be layered. A firewall alone is not enough. Endpoint protection alone is not enough. Monitoring alone is not enough.
 
@@ -397,14 +354,12 @@ This creates a continuous defensive process rather than a one-time configuration
 
 The two rooms helped me see both sides of cybersecurity.
 
-| Offensive Security | Defensive Security |
-|---|---|
-| Looks for weaknesses | Protects against weaknesses |
-| Thinks like an attacker | Thinks about how attacks can be stopped |
-| Enumerates systems | Maintains visibility over systems |
-| Exploits vulnerabilities | Patches and mitigates vulnerabilities |
-| Attempts to gain access | Detects and prevents unauthorized access |
-| Tests security controls | Builds and improves security controls |
+**Offensive Security:** Looks for weaknesses; **Defensive Security:** Protects against weaknesses.
+**Offensive Security:** Thinks like an attacker; **Defensive Security:** Thinks about how attacks can be stopped.
+**Offensive Security:** Enumerates systems; **Defensive Security:** Maintains visibility over systems.
+**Offensive Security:** Exploits vulnerabilities; **Defensive Security:** Patches and mitigates vulnerabilities.
+**Offensive Security:** Attempts to gain access; **Defensive Security:** Detects and prevents unauthorized access.
+**Offensive Security:** Tests security controls; **Defensive Security:** Builds and improves security controls.
 
 Understanding both perspectives is valuable because defenders need to understand how attacks work in order to detect and prevent them.
 
@@ -422,15 +377,7 @@ The hands-on exercises also showed me that defensive security is not just about 
 
 # Key Takeaways
 
-- Defensive security focuses on preventing, detecting, and responding to threats.
-- The Blue Team is responsible for defending systems and investigating suspicious activity.
-- Visibility is fundamental to effective defense.
-- Defenders need to understand the infrastructure they are responsible for protecting.
-- Prevention, detection, mitigation, analysis, and response work together.
-- Attackers can move from one compromised system to another, so defenders must consider the environment as an interconnected system.
-- Risk prioritization helps defenders focus resources on the most critical systems.
-- Layered security is stronger than relying on a single defensive control.
-- Defensive security is a continuous process because threats and attack techniques evolve.
+Defensive security focuses on preventing, detecting, and responding to threats.; The Blue Team is responsible for defending systems and investigating suspicious activity.; Visibility is fundamental to effective defense.; Defenders need to understand the infrastructure they are responsible for protecting.; Prevention, detection, mitigation, analysis, and response work together.; Attackers can move from one compromised system to another, so defenders must consider the environment as an interconnected system.; Risk prioritization helps defenders focus resources on the most critical systems.; Layered security is stronger than relying on a single defensive control.; Defensive security is a continuous process because threats and attack techniques evolve.
 
 ---
 
