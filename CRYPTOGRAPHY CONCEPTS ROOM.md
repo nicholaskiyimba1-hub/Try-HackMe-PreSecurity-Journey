@@ -1,443 +1,147 @@
-CRYPTOGRAPHY CONCEPTS ROOM
-Introduction
+# TryHackMe Pre Security: Cryptography Concepts
 
-This room introduced me to the basic concepts of cryptography and how cryptography is used to protect information.
+## Introduction
 
-Before this room, I had learned about the CIA Triad, especially confidentiality and integrity. This room helped me understand some of the actual techniques used to protect information while it is being transmitted or stored.
+This room introduced me to the basic concepts of cryptography and how cryptographic techniques protect information. I had already learned about the CIA Triad, particularly confidentiality and integrity. This room helped me connect those security objectives to techniques used to protect information while it is stored or transmitted.
 
-The main concepts I learned were:
+The topics covered included plaintext and ciphertext, keys and algorithms, symmetric encryption, asymmetric cryptography, the key-distribution problem, digital certificates, Certificate Authorities, and the way HTTPS combines different cryptographic techniques. The room also included a practical Caesar cipher exercise.
 
-Plaintext and ciphertext
-Keys and algorithms
-Symmetric encryption
-Asymmetric encryption
-The key distribution problem
-Certificates and Certificate Authorities
-How HTTPS combines symmetric and asymmetric encryption
+## 1. Why Cryptography Is Needed
 
-The room also included a practical Caesar cipher exercise, which helped me understand encryption rather than just reading about it.
+Cryptography uses mathematical techniques to protect information. Data travelling across a network may be observed or intercepted. If sensitive information such as login credentials or banking details is transmitted without suitable protection, an unauthorised party may be able to read or modify it.
 
-Task 1: Introduction
+Cryptography supports confidentiality by helping prevent unauthorised parties from reading information. Cryptographic mechanisms such as message authentication codes and digital signatures can also support integrity by helping detect unauthorised changes. Cryptography is therefore broader than simply hiding the contents of a message.
 
-Cryptography is basically about protecting information using mathematical techniques.
+The room used the example of a medical clinic sending patient information over the Internet. Without appropriate protection, the information could potentially be read or modified while travelling between systems.
 
-One of the main reasons we need cryptography is that data travelling across a network can potentially be observed or intercepted.
+## 2. Plaintext, Ciphertext, Keys and Algorithms
 
-For example, when sensitive information such as login credentials or banking information is sent over the Internet, we don't want someone who intercepts the traffic to be able to read it.
+**Plaintext** is the original information before encryption. It may be ordinary readable text such as `HELLO` or a larger set of data.
 
-Cryptography helps protect this information by transforming it into a form that is not understandable without the required key.
+**Ciphertext** is the output produced when plaintext is encrypted. It is intended to be unintelligible to someone who does not have the required key and suitable decryption method.
 
-This connects directly to the CIA Triad that I learned in the previous room.
+A **cryptographic key** is a value used by a cryptographic algorithm. Depending on the algorithm, a key may be secret or public. An **algorithm** is the defined mathematical procedure used to perform an operation such as encryption, decryption, signing, or verification.
 
-Cryptography can particularly help with:
+A simplified encryption process is:
 
-Confidentiality, preventing unauthorized people from reading information.
-Integrity, helping detect whether information has been changed.
-
-The room uses the example of a medical clinic sending patient information over the Internet. Without protection, the information could potentially be read or modified while travelling between systems.
-
-Task 2: Hiding Information, Symmetric Encryption
-
-This task introduced the basic terminology used in cryptography.
-
-Plaintext
-
-Plaintext is the original readable information.
-
-For example:
-
-HELLO
-
-or:
-
-Patient name: Alice Smith
-
-This is information in a form that we can understand.
-
-Ciphertext
-
-Ciphertext is the result after plaintext has been encrypted.
-
-For example:
-
-HELLO
-
-could become:
-
-KHOOR
-
-The ciphertext is intended to look meaningless to someone who doesn't have the required key.
-
-Key
-
-A key is the secret value used by the encryption algorithm to encrypt or decrypt information.
-
-I found this easier to understand using the lockbox analogy from the room.
-
-The lock itself represents the algorithm, while the physical key represents the cryptographic key.
-
-The important point is that the algorithm doesn't necessarily have to be secret.
-
-The security should come from keeping the key secret.
-
-Algorithm
-
-An algorithm is the set of rules used to perform the encryption or decryption.
-
-The basic process can be represented as:
-
-Plaintext
-    +
-Encryption Algorithm
-    +
-Key
-    ↓
-Ciphertext
-
-To decrypt it:
-
-Ciphertext
-    +
-Decryption Algorithm
-    +
-Key
-    ↓
-Plaintext
-Caesar Cipher
-
-The room used the Caesar cipher to demonstrate these concepts.
-
-The Caesar cipher shifts letters by a fixed number of positions in the alphabet.
-
-For example, with a key of 3:
-
-A → D
-B → E
-C → F
-
-and so on.
-
-Therefore:
-
-HELLO
-
-becomes:
-
-KHOOR
-
-To decrypt it, the letters are shifted backwards by three positions.
-
-The important thing I learned from this example is the difference between the algorithm and the key.
-
-The algorithm is:
-
-Shift the letters by a certain number.
-
-The key is:
-
-The number used for the shift.
-
-The Caesar cipher is obviously not suitable for protecting real information today because there are very few possible keys and they can easily be tested.
-
-It was used in the room because it makes the relationship between the plaintext, algorithm, key, and ciphertext easy to understand.
-
-Symmetric Encryption
-
-The Caesar cipher is an example of symmetric encryption.
-
-Symmetric encryption uses the same key for encryption and decryption.
-
-              Same Secret Key
+```text
+Plaintext + Encryption algorithm + Key
                     |
-                    ↓
-Plaintext → Encryption → Ciphertext
-                         |
-                         ↓
-                    Decryption
-                         |
-                         ↓
-                     Plaintext
+                    v
+                Ciphertext
+```
 
-Both Alice and Bob need to know the same secret key.
+Decryption uses the appropriate decryption algorithm and key to recover the plaintext where the cryptographic system is designed to support decryption.
 
-Advantages
+An important principle is that the algorithm does not necessarily have to be secret. Modern cryptographic security should depend on the security of the key and the strength of the cryptographic design, not on hiding the algorithm.
 
-Symmetric encryption is:
+## 3. Caesar Cipher and Symmetric Encryption
 
-Fast
-Efficient
-Suitable for large amounts of data
-Useful for files, disks, and network traffic
-The Problem
+The room used the Caesar cipher to demonstrate the relationship between plaintext, ciphertext, an algorithm, and a key. The Caesar cipher shifts letters by a fixed number of positions in the alphabet.
 
-The major problem is key distribution.
+With a shift of three, A becomes D, B becomes E, and C becomes F. Using this key, `HELLO` becomes `KHOOR`. Decryption reverses the shift by moving each letter backwards by the same number of positions.
 
-If Alice and Bob have never communicated before, how can Alice safely give Bob the secret key?
+The algorithm is the rule that shifts the letters, while the key is the number of positions used for the shift. This distinction helped me understand the relationship between an algorithm and its key.
 
-If Alice simply sends the key over the Internet, an attacker could intercept it.
+The Caesar cipher is not suitable for protecting real information because its key space is very small and the possible shifts can be tested easily. It is useful as a teaching example because the encryption and decryption process is easy to see.
 
-This is the key distribution problem, which leads to the next task.
+The Caesar cipher is an example of **symmetric encryption**. Symmetric encryption uses the same secret key, or a directly related shared secret, for encryption and decryption. Both parties therefore need access to the shared secret.
 
-Secret Message Rescue Game
+Symmetric encryption is generally efficient and suitable for protecting large amounts of data. Its major challenge is key distribution. If two parties have never communicated before, they need a secure way to establish or exchange the secret key. Sending the key over an unprotected channel could allow an attacker to obtain it.
 
-The room included a practical Caesar cipher game called the Secret Message Rescue game.
+## 4. The Caesar Cipher Exercise
 
-The exercise involved decrypting intercepted messages and encrypting new messages using different Caesar cipher keys.
+The room included a practical Caesar cipher activity called the Secret Message Rescue game. The exercise involved decrypting intercepted messages and encrypting new messages using different Caesar cipher keys. This gave me an opportunity to apply the cipher rather than only read about it.
 
-This was useful because I had to actually apply the cipher rather than simply read how it works.
+For one exercise, the word `CYBER` was encrypted using a shift of five:
 
-Room Flag
-
-[Flag obtained from the Secret Message Rescue game]
-
-Caesar Cipher Exercise
-
-Using a key of 5:
-
+```text
 CYBER
-
-becomes:
-
+  |
+  v
 HDGJW
+```
 
-The important lesson from the exercise was that the Caesar cipher demonstrates the basic concept of encryption, but it should not be considered secure encryption for real-world systems.
+The result follows the Caesar shift, with letters wrapping around to the beginning of the alphabet when necessary. The room also contained a flag associated with the activity. I have not recorded the actual flag value in these notes, so I am leaving it unspecified rather than inventing it.
 
-Task 3: Sharing Keys Safely, Asymmetric Encryption
+## 5. Asymmetric Cryptography
 
-The biggest problem with symmetric encryption is how to securely share the secret key.
+The key-distribution problem is one reason public-key cryptography is important. Asymmetric cryptography uses a mathematically related key pair consisting of a public key and a private key.
 
-This task introduced asymmetric encryption as a solution.
+A public key can be shared with others. It does not need to be kept secret, but its authenticity must be established when it is used to identify a person or service. The private key must remain secret and should be accessible only to its legitimate owner.
 
-Instead of one key, asymmetric encryption uses two mathematically related keys:
+In a public-key encryption example, Alice can use Bob's public key to encrypt information intended for Bob. Bob can then use the corresponding private key to decrypt it. This allows Alice to encrypt a message for Bob without first sharing a symmetric encryption key with him.
 
-Public key
-Private key
-Public Key
+The mailbox analogy helped me understand this relationship. The public key is like an opening through which someone can place a message, while the private key is like the key needed to access the protected contents.
 
-The public key can be shared with others. It does not need to be kept secret, but its authenticity must be established when it is used to identify a person or service.
+Public-key cryptography also supports digital signatures and key-agreement protocols. These are important capabilities, but they are not identical to public-key encryption. In particular, modern secure connections often use public-key cryptography to authenticate parties and establish shared secrets rather than simply encrypting all data with a public key.
 
-For example, Bob can publish his public key on his website.
+## 6. How HTTPS Uses Hybrid Cryptography
 
-Private Key
+One of the most useful concepts from this room was understanding that HTTPS does not use asymmetric encryption to protect every part of the communication. It combines public-key cryptography with symmetric authenticated encryption.
 
-The private key must remain secret.
-
-Only Bob should have access to his private key.
-
-The relationship can be summarized as:
-
-Public Key
-   ↓
-Can be shared publicly
-
-Private Key
-   ↓
-Must remain secret
-Mailbox Analogy
-
-The mailbox analogy helped me understand asymmetric encryption.
-
-The public key is like the opening of a mailbox where anyone can put a letter.
-
-The private key is like the key that opens the mailbox.
-
-Alice can use Bob's public key to encrypt a message for Bob.
-
-Bob then uses his private key to decrypt it.
-
-Alice
-  |
-  | Bob's public key
-  ↓
-Encrypt message
-  |
-  ↓
-Encrypted message
-  |
-  ↓
-Bob
-  |
-  | Bob's private key
-  ↓
-Decrypt message
-  |
-  ↓
-Original message
-
-The important advantage is that Alice and Bob don't need to secretly exchange a shared key beforehand.
-
-The Key Distribution Problem
-
-This is what asymmetric encryption solves.
-
-With symmetric encryption:
-
-Alice ←──── secret key ────→ Bob
-
-The problem is finding a secure way to transfer the secret key.
-
-With asymmetric encryption:
-
-Bob
-│
-├── Public key → can be shared
-│
-└── Private key → kept secret
-
-Alice can use Bob's public key without needing Bob to send her a secret key first.
-
-HTTPS and Hybrid Encryption
-
-One of the most useful things I learned in this room was that HTTPS does not simply use asymmetric encryption for everything.
-
-Instead, modern secure connections use a combination of public-key cryptography and symmetric cryptography. The exact handshake depends on the TLS version and cipher suite. In modern TLS, ephemeral Diffie-Hellman key agreement, commonly ECDHE, is used to establish shared session secrets. The server's certificate and digital signature help the client authenticate the server and verify the handshake. Symmetric authenticated encryption is then used to protect the application data because it is efficient for large amounts of data.
+The exact handshake depends on the TLS version and cipher suite. In modern TLS, ephemeral Diffie-Hellman key agreement, commonly ECDHE, is used to establish shared session secrets. The server's certificate and digital signature help the client authenticate the server and verify the handshake. The client and server then derive symmetric traffic keys that are used to protect application data.
 
 A simplified modern TLS model is:
 
+```text
 Certificate and signature verification
-        ↓
-Authenticated ephemeral key agreement
-        ↓
-Derive shared symmetric traffic keys
-        ↓
-Symmetric authenticated encryption
-        ↓
-Protect application data
+                 |
+                 v
+       Authenticated key agreement
+                 |
+                 v
+      Derive symmetric traffic keys
+                 |
+                 v
+   Symmetric authenticated encryption
+                 |
+                 v
+       Protected application data
+```
 
-This is a hybrid use of cryptography, but it is more precise to describe the handshake as authenticated key agreement rather than saying that modern HTTPS simply encrypts a shared secret with the server's public key.
+This is a hybrid approach. Public-key cryptography supports authentication and key agreement, while symmetric cryptography is much more efficient for protecting large amounts of application data.
 
-This is called a hybrid approach.
+## 7. Digital Certificates and Certificate Authorities
 
-Certificates and Certificate Authorities
+A further question is how a browser knows that a public key actually belongs to the website being visited. Digital certificates and Certificate Authorities help establish this association.
 
-There is another problem:
+A digital certificate contains information such as the subject identity, the public key, the certificate issuer, and validity information. A Certificate Authority signs the certificate as part of a certificate chain.
 
-How does my browser know that the public key actually belongs to the website I'm visiting?
+When I visit an HTTPS website, my browser validates the certificate chain, checks that the certificate is valid for the requested hostname, and checks relevant validity and trust requirements. A valid certificate helps authenticate the server's identity. It does not by itself guarantee that the website or its content is safe.
 
-This is where digital certificates and Certificate Authorities (CAs) come in.
+This is part of what happens behind the browser's security indicator when a website uses HTTPS.
 
-A certificate contains information such as:
+## 8. Symmetric and Asymmetric Cryptography Compared
 
-The website's domain
-Its public key
-Information about the certificate issuer
-Validity information
+Symmetric encryption uses a shared secret key and is generally efficient for bulk data protection. The challenge is securely establishing the shared secret between the parties.
 
-A trusted Certificate Authority signs the certificate. When I visit an HTTPS website, my browser validates the certificate chain, checks that the certificate is valid for the requested hostname, and checks relevant validity and trust requirements. A valid certificate helps authenticate the server's identity; it does not by itself guarantee that the website or its content is safe.
+Asymmetric cryptography uses a public and private key pair. The public key can be distributed, while the private key must remain protected. Public-key techniques can support encryption, digital signatures, and key agreement, depending on the algorithm and protocol. These operations are generally more computationally expensive than symmetric encryption.
 
-This is one of the things happening behind the padlock that I see in my browser.
+These approaches are not competitors where one completely replaces the other. Real systems commonly combine them, using public-key cryptography for authentication and key establishment and symmetric cryptography for protecting the actual data.
 
-Symmetric vs Asymmetric Encryption
-Feature	Symmetric	Asymmetric
-Number of keys	One shared key	Public + private key
-Key sharing	More difficult	Public key can be shared
-Speed	Fast	Slower
-Main purpose	Bulk data encryption	Secure key exchange and other cryptographic functions
-Example analogy	Lockbox	Mailbox
+## 9. Room Questions and Recorded Answers
 
-The most important thing I took away is that these two approaches are not competitors where one completely replaces the other.
+The room asked which key must remain secret in asymmetric cryptography. The answer is the **private key**.
 
-Real systems can use both.
+The room asked whether a message encrypted with Bob's public key can be decrypted by Bob's corresponding private key. The answer is **yes**, assuming a public-key encryption scheme is being used correctly.
 
-Task Questions
-In asymmetric encryption, which key stays secret?
+The room asked what problem asymmetric cryptography helps address. The answer is the **key-distribution problem**, although modern protocols often solve this through authenticated key agreement rather than by directly encrypting a shared key.
 
-Private key
+The room asked which encryption type protects bulk data after the initial asymmetric cryptographic operations in HTTPS. The answer is **symmetric authenticated encryption**.
 
-Alice encrypts a message using Bob's public key. Can only Bob's private key decrypt it?
+## 10. What I Learned
 
-Yay
+This room gave me a foundation in how cryptography protects information. I learned the difference between plaintext and ciphertext, the role of keys and algorithms, and why symmetric encryption creates a key-distribution challenge.
 
-What problem does asymmetric encryption solve?
+The Caesar cipher exercise helped me understand encryption and decryption through a simple shift algorithm. I also learned that asymmetric cryptography uses a public and private key pair, and that certificates and Certificate Authorities help establish trust in the identity associated with a public key.
 
-The key distribution problem
+The most important improvement in my understanding was learning that HTTPS is not simply asymmetric encryption. Modern TLS uses certificates and public-key cryptography for authentication and key agreement, then uses symmetric authenticated encryption to protect application data.
 
-After the authenticated key agreement in modern HTTPS, what encryption type protects bulk application data?
+These notes record the concepts I studied in the TryHackMe room and are intended to support my later revision.
 
-Symmetric authenticated encryption
+**Platform:** TryHackMe
 
-Task 4: Conclusion
+**Path:** Pre Security
 
-This room gave me a foundation in how cryptography is used to protect information.
-
-The main concepts I learned are:
-
-Plaintext
-
-The original readable information.
-
-Ciphertext
-
-The encrypted and unreadable form of the information.
-
-Key
-
-The secret value used by the cryptographic process.
-
-Algorithm
-
-The rules used to perform encryption and decryption.
-
-The Two Main Types of Encryption
-Symmetric Encryption
-
-Uses one shared key.
-
-One key
-   ↓
-Encrypt + Decrypt
-
-It is fast and efficient, but safely sharing the key can be difficult.
-
-Asymmetric Encryption
-
-Uses two related keys.
-
-Public key  → Can be shared
-Private key → Must remain secret
-
-It supports public-key encryption and key-agreement methods that help address the key-distribution problem, but these operations are generally more computationally expensive than symmetric encryption.
-
-What I Understand About HTTPS Now
-
-Before this room, seeing the padlock in a browser mostly just meant to me that a website was "secure."
-
-Now I have a better idea of what is happening.
-
-A simplified version is:
-
-Browser
-   |
-   | Asymmetric cryptography
-   ↓
-Securely establish session secrets
-   |
-   ↓
-Symmetric cryptography
-   |
-   ↓
-Protect the actual data being exchanged
-
-This combination allows HTTPS to get the benefits of both approaches.
-
-Key Takeaways
-
-The main lessons I am taking from this room are:
-
-Plaintext is readable information.
-Ciphertext is the encrypted form.
-A key controls the cryptographic operation.
-An algorithm describes how the operation works.
-Symmetric encryption uses the same key for encryption and decryption.
-Symmetric encryption is fast but has a key distribution problem.
-Asymmetric encryption uses a public key and a private key.
-The private key must remain secret.
-Asymmetric cryptography helps solve the key distribution problem.
-HTTPS uses a combination of asymmetric and symmetric cryptography.
-Certificates and Certificate Authorities help browsers establish trust in website identities.
-
-The biggest thing I learned is that cryptography isn't just about "scrambling data." It is a system involving algorithms, keys, encryption, decryption, identity, and trust.
-
-This gives me a much better understanding of what is happening behind the scenes when I use HTTPS and see that padlock in my browser.
-
-Room completed.
+**Room:** Cryptography Concepts
