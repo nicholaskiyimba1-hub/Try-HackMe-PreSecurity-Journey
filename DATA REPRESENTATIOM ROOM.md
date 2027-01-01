@@ -1,4 +1,4 @@
-# TryHackMe — Pre Security: Data Representation
+# TryHackMe, Pre Security: Data Representation
 
 ## Overview
 
@@ -8,20 +8,13 @@ Humans normally work with the decimal (base-10) number system, but computers ope
 
 This room covered:
 
-* Binary numbers
-* Decimal numbers
-* Hexadecimal numbers
-* Octal numbers
-* Bits and bytes
-* RGB color representation
-* Hexadecimal color codes
-* Converting between different number systems
+Binary numbers; Decimal numbers; Hexadecimal numbers; Octal numbers; Bits and bytes; RGB color representation; Hexadecimal color codes; Converting between different number systems.
 
 These concepts are particularly important in cybersecurity because binary and hexadecimal representations appear frequently when working with networking, memory, file formats, packet analysis, cryptography, and security tools.
 
 ---
 
-## Task 1 — Introduction
+## Task 1, Introduction
 
 Computers ultimately work with two states, which can be represented as:
 
@@ -50,25 +43,19 @@ The purpose of this room was to understand how combinations of these binary stat
 
 The room focused on:
 
-* Representing 8 colors
-* Representing more than 16 million colors
-* Understanding binary numbers
-* Understanding hexadecimal numbers
-* Understanding octal numbers
+Representing 8 colors; Representing more than 16 million colors; Understanding binary numbers; Understanding hexadecimal numbers; Understanding octal numbers.
 
 **Question:** No answer needed.
 
 ---
 
-# Task 2 — Representing Colors
+# Task 2, Representing Colors
 
 ## RGB Color Representation
 
 Computers can represent colors using the **RGB color model**:
 
-* **R** — Red
-* **G** — Green
-* **B** — Blue
+**R** — Red; **G** — Green; **B** — Blue.
 
 Each component controls the intensity of one primary color.
 
@@ -95,16 +82,14 @@ Therefore, three bits can represent **8 different RGB combinations**.
 
 ### The 8 Basic Colors
 
-| Binary | RGB State    | Color   |
-| ------ | ------------ | ------- |
-| `000`  | All off      | Black   |
-| `001`  | Blue on      | Blue    |
-| `010`  | Green on     | Green   |
-| `011`  | Green + Blue | Cyan    |
-| `100`  | Red on       | Red     |
-| `101`  | Red + Blue   | Magenta |
-| `110`  | Red + Green  | Yellow  |
-| `111`  | All on       | White   |
+**Binary:** `000`; **RGB State:** All off; **Color:** Black.
+**Binary:** `001`; **RGB State:** Blue on; **Color:** Blue.
+**Binary:** `010`; **RGB State:** Green on; **Color:** Green.
+**Binary:** `011`; **RGB State:** Green + Blue; **Color:** Cyan.
+**Binary:** `100`; **RGB State:** Red on; **Color:** Red.
+**Binary:** `101`; **RGB State:** Red + Blue; **Color:** Magenta.
+**Binary:** `110`; **RGB State:** Red + Green; **Color:** Yellow.
+**Binary:** `111`; **RGB State:** All on; **Color:** White.
 
 This was my first practical demonstration of how combinations of bits can represent something more meaningful than just numbers.
 
@@ -232,26 +217,24 @@ The hexadecimal system contains 16 symbols:
 
 The letters represent values 10–15:
 
-| Decimal | Hexadecimal | Binary |
-| ------: | :---------: | :----: |
-|       0 |     `0`     | `0000` |
-|       1 |     `1`     | `0001` |
-|       2 |     `2`     | `0010` |
-|       3 |     `3`     | `0011` |
-|       4 |     `4`     | `0100` |
-|       5 |     `5`     | `0101` |
-|       6 |     `6`     | `0110` |
-|       7 |     `7`     | `0111` |
-|       8 |     `8`     | `1000` |
-|       9 |     `9`     | `1001` |
-|      10 |     `A`     | `1010` |
-|      11 |     `B`     | `1011` |
-|      12 |     `C`     | `1100` |
-|      13 |     `D`     | `1101` |
-|      14 |     `E`     | `1110` |
-|      15 |     `F`     | `1111` |
+**Decimal:** 0; **Hexadecimal:** `0`; **Binary:** `0000`.
+**Decimal:** 1; **Hexadecimal:** `1`; **Binary:** `0001`.
+**Decimal:** 2; **Hexadecimal:** `2`; **Binary:** `0010`.
+**Decimal:** 3; **Hexadecimal:** `3`; **Binary:** `0011`.
+**Decimal:** 4; **Hexadecimal:** `4`; **Binary:** `0100`.
+**Decimal:** 5; **Hexadecimal:** `5`; **Binary:** `0101`.
+**Decimal:** 6; **Hexadecimal:** `6`; **Binary:** `0110`.
+**Decimal:** 7; **Hexadecimal:** `7`; **Binary:** `0111`.
+**Decimal:** 8; **Hexadecimal:** `8`; **Binary:** `1000`.
+**Decimal:** 9; **Hexadecimal:** `9`; **Binary:** `1001`.
+**Decimal:** 10; **Hexadecimal:** `A`; **Binary:** `1010`.
+**Decimal:** 11; **Hexadecimal:** `B`; **Binary:** `1011`.
+**Decimal:** 12; **Hexadecimal:** `C`; **Binary:** `1100`.
+**Decimal:** 13; **Hexadecimal:** `D`; **Binary:** `1101`.
+**Decimal:** 14; **Hexadecimal:** `E`; **Binary:** `1110`.
+**Decimal:** 15; **Hexadecimal:** `F`; **Binary:** `1111`.
 
-Since every hexadecimal digit represents 4 bits, two hexadecimal digits represent 8 bits — exactly one byte.
+Since every hexadecimal digit represents 4 bits, two hexadecimal digits represent 8 bits, exactly one byte.
 
 Therefore, a 24-bit RGB color can be represented using six hexadecimal digits:
 
@@ -313,9 +296,9 @@ RGB = (212, 216, 223)
 
 ---
 
-# Task 3 — Numbers: Decimal to Hexadecimal
+# Task 3, Numbers: Decimal to Hexadecimal
 
-## Decimal — Base 10
+## Decimal, Base 10
 
 The decimal system is the number system humans commonly use.
 
@@ -351,7 +334,7 @@ This positional concept also applies to binary and hexadecimal, but the base cha
 
 ---
 
-## Binary — Base 2
+## Binary, Base 2
 
 Binary has only two possible digits:
 
@@ -393,9 +376,7 @@ So:
 
 For a 4-bit number:
 
-| Bit position | 2³ | 2² | 2¹ | 2⁰ |
-| ------------ | -: | -: | -: | -: |
-| Value        |  8 |  4 |  2 |  1 |
+**Bit position:** Value; **2³:** 8; **2²:** 4; **2¹:** 2; **2⁰:** 1.
 
 This gives us an easy way to convert binary to decimal.
 
@@ -419,7 +400,7 @@ Therefore:
 
 ---
 
-# Hexadecimal — Base 16
+# Hexadecimal, Base 16
 
 Hexadecimal is a base-16 number system.
 
@@ -502,7 +483,7 @@ Therefore:
 
 ---
 
-# Octal — Base 8
+# Octal, Base 8
 
 The octal system uses eight digits:
 
@@ -635,7 +616,7 @@ Answer:
 
 ---
 
-# Task 4 — Conclusion
+# Task 4, Conclusion
 
 This room introduced the fundamental number systems used by computers and showed how binary data can represent much more than simple numbers.
 
@@ -730,17 +711,7 @@ can represent an RGB color.
 
 The most important things I took from this room are:
 
-1. A **bit** can represent either `0` or `1`.
-2. **8 bits = 1 byte**.
-3. Binary is **base 2**.
-4. Decimal is **base 10**.
-5. Hexadecimal is **base 16**.
-6. Octal is **base 8**.
-7. One hexadecimal digit represents **4 bits**.
-8. One octal digit represents **3 bits**.
-9. A standard RGB color uses **24 bits / 3 bytes**.
-10. RGB can represent **16,777,216 possible colors**.
-11. Hexadecimal is particularly useful because it provides a compact representation of binary data.
+A **bit** can represent either `0` or `1`.; **8 bits = 1 byte**.; Binary is **base 2**.; Decimal is **base 10**.; Hexadecimal is **base 16**.; Octal is **base 8**.; One hexadecimal digit represents **4 bits**.; One octal digit represents **3 bits**.; A standard RGB color uses **24 bits / 3 bytes**.; RGB can represent **16,777,216 possible colors**.; Hexadecimal is particularly useful because it provides a compact representation of binary data.
 
 ---
 
@@ -750,17 +721,7 @@ Understanding binary and hexadecimal is not just a mathematical exercise.
 
 These representations appear throughout cybersecurity and IT, including:
 
-* Network packet analysis
-* IP and MAC addresses
-* File headers and magic bytes
-* Memory analysis
-* Cryptographic values
-* Hashes
-* Permissions and bitwise operations
-* Reverse engineering
-* Digital forensics
-* Exploit development
-* Low-level programming
+Network packet analysis; IP and MAC addresses; File headers and magic bytes; Memory analysis; Cryptographic values; Hashes; Permissions and bitwise operations; Reverse engineering; Digital forensics; Exploit development; Low-level programming.
 
 This room therefore provided some of the fundamental knowledge needed for the more technical cybersecurity topics that follow in the **TryHackMe Pre Security** pathway.
 
