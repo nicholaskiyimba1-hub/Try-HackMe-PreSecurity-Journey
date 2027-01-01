@@ -8,13 +8,7 @@ This room introduced fundamental Operating System Security concepts through hand
 
 ## Learning Objectives
 
-* Understand Linux file system structure
-* Navigate directories using the command line
-* Discover hidden files and directories
-* Authenticate to remote systems using SSH
-* Switch between user accounts
-* Identify privilege escalation opportunities
-* Access protected resources as the root user
+Understand Linux file system structure; Navigate directories using the command line; Discover hidden files and directories; Authenticate to remote systems using SSH; Switch between user accounts; Identify privilege escalation opportunities; Access protected resources as the root user.
 
 ---
 
@@ -35,10 +29,7 @@ cat
 
 Key concepts learned:
 
-* The root directory (`/`) is the top of the Linux file system.
-* Hidden files and directories begin with a dot (`.`).
-* `pwd` displays the current working directory.
-* `find` can be used to locate files throughout the system.
+The root directory (`/`) is the top of the Linux file system.; Hidden files and directories begin with a dot (`.`).; `pwd` displays the current working directory.; `find` can be used to locate files throughout the system.
 
 ---
 
@@ -60,10 +51,7 @@ This established the initial foothold required for further enumeration.
 
 After gaining access, the system was explored to identify:
 
-* Users
-* Directories
-* Hidden files
-* Potential credential sources
+Users; Directories; Hidden files; Potential credential sources.
 
 Enumeration proved to be one of the most important phases of the exercise.
 
@@ -127,10 +115,7 @@ Many security assessments are won through careful enumeration rather than exploi
 
 Always inspect:
 
-* User directories
-* Hidden files
-* Configuration files
-* Command history
+User directories; Hidden files; Configuration files; Command history.
 
 ---
 
@@ -158,11 +143,7 @@ Avoid randomly guessing passwords.
 
 Instead:
 
-1. Gather information.
-2. Search for credentials.
-3. Check shell history.
-4. Review configuration files.
-5. Test likely passwords methodically.
+Gather information.; Search for credentials.; Check shell history.; Review configuration files.; Test likely passwords methodically.
 
 ---
 
