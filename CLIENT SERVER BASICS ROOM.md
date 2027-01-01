@@ -14,8 +14,7 @@ I learned that early networks such as ARPANET, CYCLADES, NPL, and NSFNET were th
 
 ## What I Learned
 
-* The Client-Server model
-* DNS, Client, Server, Port, Protocol, and Network on a surface level
+The Client-Server model; DNS, Client, Server, Port, Protocol, and Network on a surface level.
 
 ## The Client-Server Model, Explained With Pizza
 
@@ -23,9 +22,7 @@ The room used a pizza takeaway analogy to explain the client-server model, and i
 
 Alice wants pizza. She tells Bob what she wants, Bob drives to Luigi's Pizza, places the order, and brings the pizza back. Mapped onto computer systems:
 
-* Alice is the client. In computing terms this is something like a browser.
-* Bob delivers the request. This role is closer to a protocol.
-* Luigi's Pizza is the server, the system that fulfills the request.
+Alice is the client. In computing terms this is something like a browser.; Bob delivers the request. This role is closer to a protocol.; Luigi's Pizza is the server, the system that fulfills the request.
 
 A few things stood out to me from this analogy.
 
@@ -49,11 +46,7 @@ HTTP defines 9 core methods, referred to as methods rather than commands: GET, P
 
 I worked through this practically using the lab machine. I opened Firefox, navigated to a local demo website, and used the Developer Tools Network tab to inspect the actual GET requests my browser was sending. A few fields stood out as I looked at a captured request:
 
-* **Scheme:** whether HTTP or HTTPS was used
-* **Host:** the name of the server I requested resources from
-* **Filename:** the specific resource requested, where "/" translates to "index.html"
-* **Address:** the IP address the site is hosted on, in this case 127.0.0.1 since the site was hosted locally
-* **Status:** whether the request succeeded, shown here as a 200 OK
+**Scheme:** whether HTTP or HTTPS was used; **Host:** the name of the server I requested resources from; **Filename:** the specific resource requested, where "/" translates to "index.html"; **Address:** the IP address the site is hosted on, in this case 127.0.0.1 since the site was hosted locally; **Status:** whether the request succeeded, shown here as a 200 OK.
 
 I also looked at the response itself, which splits into a response header containing metadata and a response body containing the actual content, in this case the HTML of the index page.
 
