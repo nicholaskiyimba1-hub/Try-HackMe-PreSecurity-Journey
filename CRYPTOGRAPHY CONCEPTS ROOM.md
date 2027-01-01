@@ -31,12 +31,12 @@ This connects directly to the CIA Triad that I learned in the previous room.
 
 Cryptography can particularly help with:
 
-Confidentiality — preventing unauthorized people from reading information.
-Integrity — helping detect whether information has been changed.
+Confidentiality, preventing unauthorized people from reading information.
+Integrity, helping detect whether information has been changed.
 
 The room uses the example of a medical clinic sending patient information over the Internet. Without protection, the information could potentially be read or modified while travelling between systems.
 
-Task 2: Hiding Information — Symmetric Encryption
+Task 2: Hiding Information, Symmetric Encryption
 
 This task introduced the basic terminology used in cryptography.
 
@@ -202,7 +202,7 @@ HDGJW
 
 The important lesson from the exercise was that the Caesar cipher demonstrates the basic concept of encryption, but it should not be considered secure encryption for real-world systems.
 
-Task 3: Sharing Keys Safely — Asymmetric Encryption
+Task 3: Sharing Keys Safely, Asymmetric Encryption
 
 The biggest problem with symmetric encryption is how to securely share the secret key.
 
@@ -231,7 +231,6 @@ The relationship can be summarized as:
 Public Key
    ↓
 Can be shared publicly
-
 
 Private Key
    ↓
