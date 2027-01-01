@@ -19,15 +19,7 @@ The practical lab simulated my first day as an employee at TryHatMe, where I com
 
 After completing this room, I can:
 
-- Navigate the Windows desktop confidently.
-- Use the Start Menu, Taskbar, and Search efficiently.
-- Manage files and folders using File Explorer.
-- Locate system information through Windows Settings.
-- Install and uninstall Windows applications.
-- Monitor system performance with Task Manager.
-- Use Windows Security to perform malware scans.
-- Understand the purpose of Windows Defender Firewall.
-- Differentiate between administrator and standard user permissions.
+Navigate the Windows desktop confidently.; Use the Start Menu, Taskbar, and Search efficiently.; Manage files and folders using File Explorer.; Locate system information through Windows Settings.; Install and uninstall Windows applications.; Monitor system performance with Task Manager.; Use Windows Security to perform malware scans.; Understand the purpose of Windows Defender Firewall.; Differentiate between administrator and standard user permissions.
 
 ---
 
@@ -37,12 +29,7 @@ Microsoft Windows is the world's most widely used desktop operating system.
 
 Modern versions of Windows provide:
 
-- A graphical user interface (GUI)
-- Built-in security features
-- User account management
-- Hardware management
-- File management
-- Application management
+A graphical user interface (GUI); Built-in security features; User account management; Hardware management; File management; Application management.
 
 Unlike early versions that relied heavily on MS-DOS commands, modern Windows allows users to interact primarily through graphical components such as windows, icons, menus, and buttons.
 
@@ -56,23 +43,15 @@ Windows supports different account types.
 
 ## Guest Account
 
-- Temporary access
-- Very limited permissions
-- Cannot modify system settings
+Temporary access; Very limited permissions; Cannot modify system settings.
 
 ## Standard User
 
-- Daily computing tasks
-- Can run applications
-- Cannot perform system-wide administrative changes
+Daily computing tasks; Can run applications; Cannot perform system-wide administrative changes.
 
 ## Administrator
 
-- Full control of the operating system
-- Install software
-- Manage users
-- Change system settings
-- Access protected resources
+Full control of the operating system; Install software; Manage users; Change system settings; Access protected resources.
 
 During this room, I worked with an **Administrator** account.
 
@@ -84,14 +63,7 @@ The Windows Desktop is the primary workspace after logging into the system.
 
 Its main components include:
 
-- Desktop icons
-- Taskbar
-- Start Menu
-- Search
-- Task View
-- Notification area
-- Date and Time
-- Network and Audio controls
+Desktop icons; Taskbar; Start Menu; Search; Task View; Notification area; Date and Time; Network and Audio controls.
 
 These components provide quick access to applications, settings, and system functions.
 
@@ -103,12 +75,7 @@ The Start Menu acts as the central navigation point in Windows.
 
 Using it, I can:
 
-- Launch applications
-- Open Settings
-- Search files
-- Search applications
-- Access power options
-- Sign out or restart the computer
+Launch applications; Open Settings; Search files; Search applications; Access power options; Sign out or restart the computer.
 
 ---
 
@@ -118,13 +85,7 @@ File Explorer is Windows' built-in file management tool.
 
 It allows users to:
 
-- Browse folders
-- Create directories
-- Copy files
-- Move files
-- Rename files
-- Delete files
-- Search for files
+Browse folders; Create directories; Copy files; Move files; Rename files; Delete files; Search for files.
 
 Windows organizes files using a hierarchical folder structure.
 
@@ -144,12 +105,10 @@ Using **About your PC**, I collected important information about the workstation
 
 ### Information Gathered
 
-| Item | Result |
-|------|--------|
-| Device Name | TryHatMe |
-| Installed RAM | 4.00 GB |
-| Windows Version | 1809 |
-| Welcome Flag | THM{welcome_to_tryhatme!} |
+**Item:** Device Name; **Result:** TryHatMe.
+**Item:** Installed RAM; **Result:** 4.00 GB.
+**Item:** Windows Version; **Result:** 1809.
+**Item:** Welcome Flag; **Result:** THM{welcome_to_tryhatme!}.
 
 ---
 
@@ -157,16 +116,11 @@ Using **About your PC**, I collected important information about the workstation
 
 Windows applications can be managed through:
 
-- Microsoft Store
-- Vendor installers (.exe / .msi)
-- Windows Settings
-- Control Panel
+Microsoft Store; Vendor installers (.exe / .msi); Windows Settings; Control Panel.
 
 Keeping applications updated is important because updates frequently include:
 
-- Security patches
-- Bug fixes
-- Performance improvements
+Security patches; Bug fixes; Performance improvements.
 
 ---
 
@@ -178,7 +132,7 @@ As part of the onboarding exercise, I installed the provided application.
 
 Successfully installed:
 
-- TryHatMeWelcome
+TryHatMeWelcome.
 
 Flag obtained:
 
@@ -194,20 +148,11 @@ This exercise demonstrated the standard Windows software installation process us
 
 Windows Settings provides centralized configuration for:
 
-- Devices
-- Personalization
-- Accounts
-- Time & Language
-- Network
-- Privacy
-- Security
-- Applications
+Devices; Personalization; Accounts; Time & Language; Network; Privacy; Security; Applications.
 
 Information discovered:
 
-| Setting | Value |
-|---------|-------|
-| Region | United States |
+**Setting:** Region; **Value:** United States.
 
 ---
 
@@ -235,10 +180,7 @@ Displays running applications and background processes.
 
 Shows resource utilization including:
 
-- CPU
-- Memory
-- Disk
-- Network
+CPU; Memory; Disk; Network.
 
 ## Users
 
@@ -246,9 +188,7 @@ Displays currently logged-in users.
 
 Result:
 
-| Item | Value |
-|------|-------|
-| Logged-in User | Administrator |
+**Item:** Logged-in User; **Value:** Administrator.
 
 ## Details
 
@@ -268,10 +208,7 @@ Windows includes built-in security features without requiring third-party softwa
 
 Key protection areas include:
 
-- Virus & Threat Protection
-- Firewall & Network Protection
-- App & Browser Control
-- Device Security
+Virus & Threat Protection; Firewall & Network Protection; App & Browser Control; Device Security.
 
 I performed a custom malware scan on the onboarding folder.
 
@@ -291,17 +228,11 @@ Windows Defender Firewall controls network traffic entering and leaving the comp
 
 Network profiles include:
 
-- Domain
-- Private
-- Public
+Domain; Private; Public.
 
 The firewall allows administrators to:
 
-- Create inbound rules
-- Create outbound rules
-- Allow applications
-- Block applications
-- Monitor network connections
+Create inbound rules; Create outbound rules; Allow applications; Block applications; Monitor network connections.
 
 Firewall configuration is an important component of endpoint security.
 
@@ -311,17 +242,7 @@ Firewall configuration is an important component of endpoint security.
 
 During the lab I completed the following tasks:
 
-- Investigated system specifications.
-- Explored Windows Settings.
-- Navigated the Windows desktop.
-- Used File Explorer.
-- Located onboarding documentation.
-- Installed an application.
-- Changed Control Panel view.
-- Explored Task Manager.
-- Performed a Windows Defender custom scan.
-- Investigated detected files.
-- Reviewed built-in Windows security tools.
+Investigated system specifications.; Explored Windows Settings.; Navigated the Windows desktop.; Used File Explorer.; Located onboarding documentation.; Installed an application.; Changed Control Panel view.; Explored Task Manager.; Performed a Windows Defender custom scan.; Investigated detected files.; Reviewed built-in Windows security tools.
 
 ---
 
@@ -371,14 +292,7 @@ Windows dominates enterprise environments, making Windows administration an esse
 
 The concepts introduced in this room are foundational for:
 
-- Windows system administration
-- Digital forensics
-- Incident response
-- Malware analysis
-- Active Directory environments
-- Endpoint security
-- Security auditing
-- Privilege management
+Windows system administration; Digital forensics; Incident response; Malware analysis; Active Directory environments; Endpoint security; Security auditing; Privilege management.
 
 Understanding how Windows organizes files, users, processes, and security controls is critical before moving into more advanced security topics.
 
@@ -396,13 +310,7 @@ This reminded me that accurate interpretation of instructions is just as importa
 
 # Key Takeaways
 
-- Windows uses graphical tools to simplify system administration.
-- File Explorer is central to Windows file management.
-- Administrator accounts provide elevated privileges.
-- Task Manager is invaluable for monitoring processes and system performance.
-- Windows Security provides built-in endpoint protection.
-- Windows Defender Firewall controls inbound and outbound network traffic.
-- Careful reading of technical instructions prevents unnecessary troubleshooting.
+Windows uses graphical tools to simplify system administration.; File Explorer is central to Windows file management.; Administrator accounts provide elevated privileges.; Task Manager is invaluable for monitoring processes and system performance.; Windows Security provides built-in endpoint protection.; Windows Defender Firewall controls inbound and outbound network traffic.; Careful reading of technical instructions prevents unnecessary troubleshooting.
 
 ---
 
