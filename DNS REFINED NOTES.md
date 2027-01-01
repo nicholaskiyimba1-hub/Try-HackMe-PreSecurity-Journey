@@ -1,270 +1,111 @@
-# 🌐 DNS, Domain Name System Learning Notes
+# DNS and Related Network Concepts
 
-> **Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics, Nkumba University  
-> **Topic:** DNS Fundamentals for Cybersecurity  
-> **Source:** TryHackMe + Personal Study Notes  
-> **Last Updated:** June 2026
+**Author:** Nicholas Kiyimba
 
----
+**Topic:** DNS fundamentals and related email-security records
 
-## 📌 Table of Contents
+## 1. What DNS Is
 
-[What is DNS?](#what-is-dns); [DNS Records](#dns-records); [A Record](#a-record); [MX Record](#mx-record); [TXT Record](#txt-record); [How a DNS Request Works](#how-a-dns-request-works); [Email Security via DNS (SPF, DKIM, DMARC)](#email-security-via-dns); [Key Terms Glossary](#key-terms-glossary); [Related VPN Protocols (PPP)](#related---ppp-vpn-technology); [Resources](#resources).
+The Domain Name System (DNS) is a distributed naming system. It allows people and applications to use domain names, such as `www.example.com`, while network communication can use IP addresses to locate the relevant hosts and services.
 
----
+DNS is often compared to a phone book, but it provides more than IP address lookups. It also stores information about mail exchangers, aliases, authoritative name servers, and other domain-related data.
 
-## What is DNS?
+## 2. Domain Name Structure
 
-**DNS (Domain Name System)** is often called the *phone book of the internet*. It translates human-readable domain names like `www.google.com` into IP addresses like `142.250.185.46` that computers use to communicate.
+A domain name is made up of labels separated by dots. The top-level domain (TLD) is the rightmost label. In `example.com`, `.com` is the TLD and `example` is the second-level label.
 
-> Without DNS, you would have to memorize IP addresses to visit every website.
+Generic top-level domains include names such as `.com`, `.org`, and `.info`. Country-code top-level domains are associated with countries or territories, such as `.ca` for Canada, `.ug` for Uganda, and `.uk` for the United Kingdom. A name such as `co.uk` is a structured domain beneath the `.uk` ccTLD, rather than itself being a ccTLD.
 
----
+A subdomain is a label to the left of another domain name. For example, `admin.example.com` is a subdomain of `example.com`.
 
-## DNS Records
+## 3. DNS Records
 
-DNS records are instructions stored in DNS servers that tell the internet how to handle requests for a domain.
+DNS records are data stored in DNS zones. Different record types provide different information.
 
----
+An **A record** associates a hostname with an IPv4 address. For example, an A record for `example.com` could return `93.184.216.34`.
 
-### A Record
+An **AAAA record** associates a hostname with an IPv6 address.
 
-**Field:** **Type**; **Value:** A.
-**Field:** **Purpose**; **Value:** Maps a domain name to an IPv4 address.
-**Field:** **Example**; **Value:** `example.com → 93.184.216.34`.
+A **CNAME record** identifies another domain name as the canonical name for an alias. A resolver follows the alias to obtain the relevant records for the canonical name.
 
-> The most fundamental DNS record, it answers: *"Where is this website?"*
+An **MX record** identifies the mail exchangers responsible for receiving email for a domain. MX records include preference values. A lower preference number is tried before a higher one, so a domain can publish multiple mail exchangers for fallback.
 
----
+A **TXT record** stores text data associated with a DNS name. TXT records are commonly used for domain verification and email-security mechanisms such as SPF, DKIM, and DMARC. The location of the TXT record depends on the mechanism. For example, DMARC policy is normally published at `_dmarc.example.com`, while DKIM public keys are published under a selector-specific name beneath `_domainkey`.
 
-### MX Record
+## 4. How a DNS Request Works
 
-**MX (Mail Exchanger)** record tells the internet **which server handles incoming email** for a domain.
+When I enter a domain name into a browser, the browser or operating system may first check locally available DNS cache information. If a usable answer is already cached, a new recursive lookup may not be needed.
 
-```
-example.com  MX  10  mail.example.com
-example.com  MX  20  backup-mail.example.com
-```
+If the answer is not available locally, the client normally sends a query to a recursive DNS resolver. The resolver checks its own cache. If it does not have a valid cached answer, it may contact DNS infrastructure to obtain the requested information.
 
-**Key Points:**
-Lower priority number = tried **first**; Multiple MX records provide **redundancy** (backup servers); Points to a **hostname**, not an IP address directly.
+A root name server provides a referral to the appropriate top-level-domain name servers. The TLD name server provides delegation information identifying the authoritative name servers for the domain. The resolver then queries an authoritative name server for the requested record.
 
-**Simple Analogy:**
-> MX record = the **mailroom address** of a company. All incoming mail goes there, not the front door.
+The authoritative server returns the relevant record or response. The recursive resolver can cache the answer according to its TTL and return the response to the client. This is a simplified model because cached delegations, referrals, aliases, and additional records can change the exact sequence. A resolver does not need to contact root, TLD, and authoritative servers for every lookup.
 
-**Priority Logic:**
-```
-Try mail.example.com (priority 10) first
-    ↓ if down
-Try backup-mail.example.com (priority 20)
-```
+The main components have different roles. The client or stub resolver requests DNS information. The recursive resolver performs resolution on behalf of the client. Root servers refer resolvers to TLD servers. TLD servers provide delegation information. Authoritative servers provide the records for their DNS zones.
 
----
+## 5. TTL and DNS Caching
 
-### TXT Record
+TTL means Time To Live. A DNS record's TTL is measured in seconds and indicates how long a resolver may cache that record before it should query again.
 
-**TXT (Text)** record stores plain text information in DNS, mainly used for **verification and email security**.
+A TTL of 3600 seconds is one hour. A TTL of 86400 seconds is one day. A TTL of 300 seconds is five minutes.
 
-```
-example.com  TXT  "v=spf1 include:gmail.com ~all"
-example.com  TXT  "google-site-verification=abc123xyz"
+A lower TTL can allow DNS changes to be reflected in caches sooner, but it can also increase the number of DNS queries. A higher TTL can reduce repeated queries, but cached information may remain in use for longer after a record changes. Different clients and applications may also have their own caching behaviour.
+
+## 6. Email Security Through DNS
+
+SPF, DKIM, and DMARC are related email-authentication mechanisms that use DNS records.
+
+**SPF**, or Sender Policy Framework, allows a domain to publish which mail servers are authorised to send email using that domain in the SMTP envelope sender identity. An SPF record is published as a TXT record. For example, a Google Workspace configuration commonly uses an include mechanism referencing Google's published SPF infrastructure, such as:
+
+```text
+v=spf1 include:_spf.google.com ~all
 ```
 
-**Main Uses:**
+This is an illustrative example only. A domain must publish an SPF policy that matches its actual sending services. SPF does not directly verify the visible From header by itself.
 
-**Use Case:** **SPF**; **What it Does:** Declares which servers can send email for your domain.
-**Use Case:** **DKIM**; **What it Does:** Stores a public key to verify email authenticity.
-**Use Case:** **DMARC**; **What it Does:** Sets policy for failed SPF/DKIM checks.
-**Use Case:** **Domain Verification**; **What it Does:** Proves you own the domain to Google, Microsoft, etc..
+**DKIM**, or DomainKeys Identified Mail, allows an outgoing mail system to attach a cryptographic signature to a message. The receiving system can retrieve the sender domain's public key from DNS and use it to verify the signature. The public key is commonly published in a TXT record beneath a selector-specific name such as `selector._domainkey.example.com`.
 
-**Simple Analogy:**
-> TXT record = a **notice board** outside your domain. It holds important notes for servers and services that need to verify things about you.
+**DMARC**, or Domain-based Message Authentication, Reporting, and Conformance, allows a domain owner to publish how receiving systems should handle messages that fail DMARC alignment checks. DMARC uses SPF and DKIM results together with identifier alignment. A DMARC policy can request monitoring, quarantine, or rejection of messages that fail the policy. A DMARC record is commonly published at `_dmarc.example.com`.
 
----
+A simplified example is:
 
-## How a DNS Request Works
-
-When you type `www.google.com` in your browser, here is what happens behind the scenes:
-
-### Step-by-Step Journey
-
-```
-You type: www.google.com
-          │
-          ▼
-┌─────────────────────┐
-│   Browser Cache     │ ──── Hit? ✅ Done immediately
-└─────────────────────┘
-          │ Miss
-          ▼
-┌─────────────────────┐
-│     OS Cache        │ ──── Hit? ✅ Done
-└─────────────────────┘
-          │ Miss
-          ▼
-┌──────────────────────────┐
-│  Recursive DNS Resolver  │ ◄── Provided by ISP or 8.8.8.8 / 1.1.1.1
-│  (The Librarian)         │ ──── Has local cache too
-└──────────────────────────┘
-          │ Not cached
-          ▼
-┌──────────────────────────┐
-│   Root Name Server       │ ──── "Go ask the .com TLD server"
-│   (Internet backbone)    │
-└──────────────────────────┘
-          │
-          ▼
-┌──────────────────────────┐
-│   TLD Name Server        │ ──── "Go ask ns1.google.com"
-│   (.com / .org / .ug)    │
-└──────────────────────────┘
-          │
-          ▼
-┌──────────────────────────┐
-│ Authoritative Name Server│ ──── "IP = 142.250.185.46" ✅
-│ (Google's own DNS)       │
-└──────────────────────────┘
-          │
-          ▼
-   Answer returns to Recursive Resolver
-          │
-          ▼
-   Resolver caches + sends IP to your PC
-          │
-          ▼
-   Browser connects to 142.250.185.46 🌐
+```text
+SPF: Is the sending infrastructure authorised for the envelope domain?
+DKIM: Does the message have a valid signature associated with a signing domain?
+DMARC: Do SPF or DKIM pass with the required alignment, and what policy applies?
 ```
 
----
+These mechanisms help receiving systems evaluate email authenticity. They do not guarantee that every message passing the checks is harmless, and they do not replace other email-security controls.
 
-### Key Players Explained
+## 7. DNS and Cybersecurity
 
-**Player:** **Browser/OS Cache**; **Role:** Checks saved answers first; **Analogy:** Remembering a friend's number.
-**Player:** **Recursive Resolver**; **Role:** Does the leg work for you; **Analogy:** A librarian who knows who to ask.
-**Player:** **Root Name Server**; **Role:** Knows where all TLD servers are; **Analogy:** Knows which city to look in.
-**Player:** **TLD Name Server**; **Role:** Handles `.com`, `.org`, `.ug` etc.; **Analogy:** Knows which street in the city.
-**Player:** **Authoritative Name Server**; **Role:** Has the exact, final answer; **Analogy:** The actual house number.
+DNS information can support reconnaissance and incident investigation. An analyst may examine which domains a host queried, which answers were returned, and whether the host later communicated with the returned IP addresses.
 
----
+DNS can also be abused. Examples include malicious domains, DNS spoofing, cache poisoning, and using DNS as part of command-and-control or data-transfer activity. A query to an unusual domain is an investigative lead, not automatic proof of compromise. It should be correlated with packet captures, endpoint information, and other logs.
 
-### TTL, Time To Live
+## 8. Related PPP and Tunnelling Concepts
 
-Every DNS record has a **TTL value (in seconds)** that controls how long the answer is cached before it must be looked up again.
+Point-to-Point Protocol (PPP) is a data-link protocol used to carry network-layer traffic over point-to-point links. It is not a DNS protocol and is not itself a general VPN technology, but it is relevant to some older remote-access and tunnelling designs.
 
-```
-TTL = 3600  →  Cache the answer for 1 hour
-TTL = 86400 →  Cache for 24 hours
-TTL = 300   →  Cache for 5 minutes (fast-changing records)
-```
+PPTP is an older tunnelling protocol that carries PPP traffic over IP using GRE and a separate TCP control connection. PPTP is considered insecure and should not be selected for modern deployments.
 
-> Lower TTL = more DNS queries but faster propagation of changes  
-> Higher TTL = fewer queries but slower updates
+L2TP can tunnel PPP traffic over IP. L2TP by itself does not provide the same encryption as a secure VPN, so it is commonly paired with IPsec to provide confidentiality and integrity.
 
----
+PPPoE means PPP over Ethernet. It is used by some broadband access providers to carry PPP sessions over Ethernet. PPPoE is not a VPN protocol.
 
-## Email Security via DNS
+PPP authentication methods include PAP, CHAP, MS-CHAPv2, and EAP. PAP sends credentials in a form that does not provide adequate protection on its own. CHAP uses a challenge-response exchange but should not be assumed secure in every configuration. MS-CHAPv2 has known weaknesses. EAP is an authentication framework that supports multiple methods, including certificate-based methods, rather than being one specific authentication algorithm.
 
-Three TXT records work together to protect email:
+Modern VPN deployments commonly use technologies such as WireGuard, OpenVPN, or IPsec-based solutions, depending on the environment and requirements.
 
-### How They Work Together
+## 9. Tools and Further Reading
 
-```
-Incoming email claims to be from example.com
-              │
-              ▼
-      ┌───────────────┐
-      │  SPF Check    │ ──── Is this server allowed to send?
-      └───────────────┘
-              │
-              ▼
-      ┌───────────────┐
-      │  DKIM Check   │ ──── Is the email's signature valid?
-      └───────────────┘
-              │
-              ▼
-      ┌───────────────┐
-      │  DMARC Policy │ ──── What to do if checks fail?
-      └───────────────┘
-              │
-        ┌─────┴─────┐
-        ▼           ▼
-   Accept ✅    Reject / Quarantine ❌
-```
+The `nslookup` and `dig` utilities can be used to query DNS records. MXToolbox provides web-based DNS lookup tools. The DNS protocol and record formats are described in technical standards including RFC 1035.
 
-### SPF Record Example
-```
-v=spf1 include:gmail.com ~all
-```
-> *"Only Gmail servers may send email from @example.com"*
+Useful resources include the [TryHackMe DNS room](https://tryhackme.com), [Cloudflare's DNS learning material](https://www.cloudflare.com/learning/dns/), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035), and [MXToolbox](https://mxtoolbox.com).
 
-### DKIM Record Example
-```
-v=DKIM1; k=rsa; p=MIGfMA0GCSq...
-```
-> *"Here is our public key, use it to verify our emails are genuine"*
+## What I Learned
 
-### DMARC Record Example
-```
-v=DMARC1; p=reject; rua=mailto:reports@example.com
-```
-> *"Reject emails that fail our checks, and send us a report"*
+These notes helped me connect DNS resolution with domain structure, DNS record types, caching, and email authentication. I also learned that SPF, DKIM, and DMARC have different roles and that their DNS records must be published at the correct names.
 
----
-
-## Key Terms Glossary
-
-**Term:** **DNS**; **Definition:** Domain Name System — translates domain names to IP addresses.
-**Term:** **DNS Query**; **Definition:** A question sent to a DNS server.
-**Term:** **DNS Response**; **Definition:** The answer returned by a DNS server.
-**Term:** **Recursive Resolver**; **Definition:** A server that does the full DNS lookup on your behalf.
-**Term:** **Root Name Server**; **Definition:** Top-level DNS servers that know where all TLD servers are.
-**Term:** **TLD**; **Definition:** Top-Level Domain (`.com`, `.org`, `.ug`, `.net`).
-**Term:** **Authoritative Name Server**; **Definition:** The final DNS server with definitive answers for a domain.
-**Term:** **TTL**; **Definition:** Time To Live — how long a DNS answer is cached.
-**Term:** **Cache**; **Definition:** Saved DNS answers to avoid repeating lookups.
-**Term:** **MX Record**; **Definition:** Mail Exchanger — directs incoming email.
-**Term:** **TXT Record**; **Definition:** Text record — used for verification and email security.
-**Term:** **SPF**; **Definition:** Sender Policy Framework — authorises email senders.
-**Term:** **DKIM**; **Definition:** DomainKeys Identified Mail — email signature verification.
-**Term:** **DMARC**; **Definition:** Domain-based Message Authentication — email policy enforcement.
-
----
-
-## Related, PPP VPN Technology
-
-**PPP (Point-to-Point Protocol)** is a Layer 2 protocol that forms the foundation of many VPN technologies.
-
-### PPP-Based VPN Protocols
-
-**Protocol:** **PPTP**; **Description:** Tunnels PPP frames inside GRE over IP — fast but outdated/insecure.
-**Protocol:** **L2TP/IPSec**; **Description:** PPP over UDP + IPSec encryption — more secure than PPTP.
-**Protocol:** **PPPoE**; **Description:** PPP over Ethernet — used by ISPs for broadband (DSL) connections.
-
-### PPP Authentication Methods
-
-**Method:** **PAP**; **Security Level:** Weak — sends credentials in plaintext.
-**Method:** **CHAP**; **Security Level:** Stronger — uses challenge-response.
-**Method:** **MS-CHAPv2**; **Security Level:** Microsoft version — used in PPTP (has known vulnerabilities).
-**Method:** **EAP**; **Security Level:** Modern — supports certificates and tokens.
-
-> ⚠️ **PPTP is considered insecure today.** Modern VPNs use **WireGuard**, **OpenVPN**, or **IKEv2/IPSec** instead.
-
----
-
-## Resources
-
-**Resource:** TryHackMe DNS Room; **Link:** [tryhackme.com](https://tryhackme.com).
-**Resource:** Cloudflare DNS Learning; **Link:** [cloudflare.com/learning/dns](https://www.cloudflare.com/learning/dns/).
-**Resource:** RFC 1035 — DNS Specification; **Link:** [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc1035).
-**Resource:** MXToolbox (DNS Lookup Tool); **Link:** [mxtoolbox.com](https://mxtoolbox.com).
-
----
-
-## 📝 Study Checklist
-
-[ ] Understand what DNS is and why it exists; [ ] Know the difference between A, MX, TXT, CNAME, and NS records; [ ] Be able to explain the full DNS resolution journey; [ ] Understand TTL and caching; [ ] Know how SPF, DKIM, and DMARC protect email; [ ] Understand DNS attack types (spoofing, poisoning, amplification); [ ] Practice DNS lookups using `nslookup` or `dig` on Kali Linux.
-
----
-
-> 📂 *Part of my Cybersecurity & Digital Forensics learning journey at Nkumba University*  
-> 🔗 *Connect: [LinkedIn](#) | [GitHub](#)*
+The PPP material is related networking context rather than part of DNS itself. Keeping that distinction clear helps me avoid treating unrelated protocols as though they belong to the same service.
