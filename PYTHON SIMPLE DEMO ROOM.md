@@ -12,13 +12,11 @@ The computer randomly selects a number between `1` and `20`, and the user repeat
 
 The room introduced three fundamental programming concepts:
 
-- Variables
-- Conditional statements
-- Loops / iteration
+Variables; Conditional statements; Loops / iteration.
 
 ---
 
-# Task 1 — Introduction
+# Task 1, Introduction
 
 ## What is Python?
 
@@ -28,13 +26,7 @@ High-level means that Python hides many of the low-level implementation details 
 
 General-purpose means Python can be used for many different tasks, including:
 
-- Automation
-- Web development
-- Data analysis
-- Machine learning
-- Scripting
-- System administration
-- Cybersecurity
+Automation; Web development; Data analysis; Machine learning; Scripting; System administration; Cybersecurity.
 
 For this room, Python was used to create a simple interactive program.
 
@@ -44,9 +36,7 @@ For this room, Python was used to create a simple interactive program.
 
 The game follows three basic steps:
 
-1. The computer secretly chooses a number between `1` and `20`.
-2. The user enters guesses.
-3. The computer tells the user whether the guess is too high, too low, or correct.
+The computer secretly chooses a number between `1` and `20`.; The user enters guesses.; The computer tells the user whether the guess is too high, too low, or correct.
 
 A successful execution might look like:
 
@@ -70,13 +60,11 @@ Although the program is simple, it demonstrates concepts that are fundamental to
 
 The main objectives of this room were to learn:
 
-- Python variables
-- Conditional statements
-- Iteration using loops
+Python variables; Conditional statements; Iteration using loops.
 
 ---
 
-# Task 2 — Variables
+# Task 2, Variables
 
 Before writing the complete game, I first had to understand how the program stores information.
 
@@ -209,10 +197,7 @@ increases the number of attempts by one.
 
 At this stage, the program can:
 
-1. Generate a secret number.
-2. Ask the user for a guess.
-3. Convert the input into an integer.
-4. Count the attempt.
+Generate a secret number.; Ask the user for a guess.; Convert the input into an integer.; Count the attempt.
 
 However, it cannot yet tell the user whether the guess is correct.
 
@@ -244,16 +229,13 @@ int()
 
 ---
 
-# Task 3 — Conditional Statements
+# Task 3, Conditional Statements
 
 The program now needs to make decisions based on the user's guess.
 
 For example:
 
-- Is the number outside the allowed range?
-- Is it too low?
-- Is it too high?
-- Is it correct?
+Is the number outside the allowed range?; Is it too low?; Is it too high?; Is it correct?.
 
 This is where **conditional statements** are useful.
 
@@ -445,7 +427,7 @@ That number is out of range. Try again.
 
 ---
 
-# Task 4 — Iterations
+# Task 4, Iterations
 
 The game is much more useful if the user gets multiple attempts.
 
@@ -606,11 +588,7 @@ while guess != secret:
 
 Inside the loop, the program:
 
-1. Gets user input.
-2. Converts the input to an integer.
-3. Increases the attempt counter.
-4. Compares the guess with the secret.
-5. Gives the appropriate feedback.
+Gets user input.; Converts the input to an integer.; Increases the attempt counter.; Compares the guess with the secret.; Gives the appropriate feedback.
 
 The process continues until:
 
@@ -644,7 +622,7 @@ You got it in 3 tries!
 
 ---
 
-# Task 5 — Conclusion
+# Task 5, Conclusion
 
 This room introduced three fundamental pillars of imperative programming:
 
@@ -676,10 +654,7 @@ else
 
 to determine whether a user's guess is:
 
-- Out of range
-- Too low
-- Too high
-- Correct
+Out of range; Too low; Too high; Correct.
 
 ---
 
@@ -701,15 +676,7 @@ to continue asking for guesses until the user finds the correct number.
 
 The most important concepts I learned from this room were:
 
-- Python is a high-level, general-purpose programming language.
-- Variables store values that a program can use.
-- `input()` receives input from the user.
-- `int()` converts a value to an integer.
-- `print()` displays information.
-- `if`, `elif`, and `else` allow a program to make decisions.
-- `while` allows a section of code to repeat while a condition remains true.
-- `!=` means "not equal to".
-- Programs can combine variables, conditions, and loops to create interactive applications.
+Python is a high-level, general-purpose programming language.; Variables store values that a program can use.; `input()` receives input from the user.; `int()` converts a value to an integer.; `print()` displays information.; `if`, `elif`, and `else` allow a program to make decisions.; `while` allows a section of code to repeat while a condition remains true.; `!=` means "not equal to".; Programs can combine variables, conditions, and loops to create interactive applications.
 
 ---
 
@@ -765,11 +732,4 @@ The final task confirmed that I had successfully run my first Python game.
 
 **Main skills practiced:**
 
-- Python variables
-- User input
-- Integer conversion
-- Conditional logic
-- `if / elif / else`
-- `while` loops
-- Random number generation
-- Basic Python scripting
+Python variables; User input; Integer conversion; Conditional logic; `if / elif / else`; `while` loops; Random number generation; Basic Python scripting.
