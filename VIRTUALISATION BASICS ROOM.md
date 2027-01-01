@@ -30,7 +30,7 @@ The building is the physical server.; The apartments are lab machines (VMs).; Th
 
 A hypervisor is the software that makes virtualization possible. Think of it as the building manager. Its job is to:
 
-Split one physical computer into several virtual ones.; Give each virtual machine its own slice of CPU, memory, and storage.; Keep every virtual machine isolated, so one cannot interfere with another.; Control the lifecycle of each VM, meaning it can start, stop, pause, clone, or delete them.
+Split one physical computer into several virtual ones.; Give each virtual machine its own slice of CPU, memory, and storage.; Provide isolation boundaries between virtual machines and manage their lifecycle, including starting, stopping, pausing, cloning, and deleting them. Isolation reduces interference but is not an absolute guarantee against every security risk.
 
 There are two types of hypervisors, and I want to remember the difference clearly because it comes up as an exam-style question:
 
@@ -40,13 +40,13 @@ There are two types of hypervisors, and I want to remember the difference clearl
 
 A quick way I remember which to use: if it is serious, always-on, business critical work, think Type 1. If it is for learning, testing, or trying something out, think Type 2.
 
-One important safety point: when testing something malicious, like a suspicious file, I must make sure the host machine cannot get infected by what is running inside the guest VM. This can be done by using a different operating system for the guest than the host, or by isolating the guest so it has no way to communicate with the host.
+One important safety point: when testing something malicious, like a suspicious file, I must make sure the host machine cannot get infected by what is running inside the guest VM. A VM can reduce the risk of exposing the host to suspicious software, but it is not a perfect security boundary. A different guest operating system or disabling network access does not by itself guarantee that the host is safe. Safer analysis requires a properly configured isolated environment, restricted shared folders and clipboard features, controlled networking, snapshots where appropriate, and an understanding of VM escape and hypervisor risks.
 
 ## Lab Machines (VMs), in Simple Terms
 
 A lab machine, also called a VM, is a virtual computer created by the hypervisor. Even though it is virtual, it behaves like a real computer:
 
-It has its own virtual CPU, RAM, storage, and network.; It can run any operating system I choose, such as Windows or Linux.; It is fully isolated from other VMs, so if one VM crashes or breaks, the others keep working fine.
+It has its own virtual CPU, RAM, storage, and network.; It can run any operating system I choose, such as Windows or Linux.; A VM is logically separated from other VMs by the hypervisor. This separation helps prevent one guest from directly interfering with another, although shared hardware, hypervisor vulnerabilities, and resource exhaustion can still create risks or affect multiple VMs.
 
 Tools like Oracle VirtualBox and VMware Workstation let me run VMs on my own computer. These tools are themselves Type 2 hypervisors.
 
@@ -62,7 +62,7 @@ Because containers share the host's kernel instead of bringing their own OS, the
 
 Start almost instantly, since there is no full OS to boot.; Use fewer resources than a VM.; Stay isolated from each other, so one broken container does not affect the others.; Run consistently across different machines, which makes them great for development, testing, and deployment.
 
-The catch is that because containers share the host's kernel, they must match the host's OS type. I cannot run a Windows container on a Linux machine.
+Because containers share a host kernel, the container's user space must be compatible with that kernel. Linux containers require a Linux kernel, while Windows containers require a Windows kernel. Tools such as Docker Desktop can use a lightweight virtual machine to run Linux containers on a Windows or macOS host, so the host operating system and the container's kernel environment are not always the same.
 
 Docker is the easiest tool to create and manage containers. It is an open source platform built specifically for this kind of containerization work.
 
