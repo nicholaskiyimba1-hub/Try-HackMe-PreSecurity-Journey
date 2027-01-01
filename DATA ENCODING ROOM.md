@@ -341,7 +341,7 @@ A distinction I learned from this room is that **Unicode and UTF are not exactly
 
 Unicode defines the characters and their code points.
 
-UTF encoding formats define how those Unicode code points are represented as bytes.
+UTF encoding formats define how those Unicode code points are represented using code units and bytes. The resulting byte sequence can also depend on byte order and, in some contexts, a byte-order mark.
 
 The three encoding forms covered in this room were:
 
@@ -427,11 +427,7 @@ requires a pair of UTF-16 code units.
 
 UTF-32 takes a simpler approach.
 
-Every Unicode code point occupies exactly:
-
-```text
-4 bytes
-```
+Every Unicode code point is represented by one 32-bit code unit, which occupies exactly four bytes. The order of those bytes depends on whether UTF-32BE or UTF-32LE is used.
 
 For example:
 
@@ -526,11 +522,7 @@ is:
 U+1F60C
 ```
 
-Therefore, its UTF-32 representation is:
-
-```text
-U+0001F60C
-```
+Therefore, the Unicode code point can be written in an eight-digit form as `0001F60C`. This identifies the code point; it is not a complete byte-order-specific byte sequence. UTF-32 stores this value in a 32-bit code unit. In UTF-32 big-endian, the bytes are `00 01 F6 0C`, while UTF-32 little-endian stores them as `0C F6 01 00`.
 
 ---
 
@@ -548,11 +540,7 @@ has Unicode code point:
 U+30B7
 ```
 
-Its UTF-16 representation is:
-
-```text
-U+30B7
-```
+The character is within the Basic Multilingual Plane, so UTF-16 represents it using one 16-bit code unit with the value `30B7`. The byte sequence depends on byte order: UTF-16 big-endian uses `30 B7`, while UTF-16 little-endian uses `B7 30`. `U+30B7` is the Unicode code point notation, not the byte sequence.
 
 This is different from:
 
