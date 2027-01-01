@@ -1,4 +1,4 @@
-# TryHackMe — Pre Security: Data Encoding
+# TryHackMe, Pre Security: Data Encoding
 
 ## Overview
 
@@ -12,20 +12,11 @@ For example, a computer does not inherently understand the letter `A` as a lette
 
 This room covered:
 
-- ASCII
-- ASCII limitations
-- Extended character encodings
-- Unicode
-- Unicode code points
-- UTF-8
-- UTF-16
-- UTF-32
-- Emoji representation
-- Character encoding problems and gibberish
+ASCII; ASCII limitations; Extended character encodings; Unicode; Unicode code points; UTF-8; UTF-16; UTF-32; Emoji representation; Character encoding problems and gibberish.
 
 ---
 
-# Task 1 — Introduction
+# Task 1, Introduction
 
 ## Representation vs Encoding
 
@@ -81,19 +72,13 @@ This happens because the program reading the data is interpreting the stored byt
 
 The room introduced:
 
-- ASCII
-- Unicode
-- UTF-8
-- UTF-16
-- UTF-32
-- Emoji encoding
-- Character encoding problems
+ASCII; Unicode; UTF-8; UTF-16; UTF-32; Emoji encoding; Character encoding problems.
 
 **Question:** No answer needed.
 
 ---
 
-# Task 2 — ASCII
+# Task 2, ASCII
 
 ## What is ASCII?
 
@@ -125,18 +110,16 @@ These codes represent English letters, numbers, punctuation, and control charact
 
 Some important ASCII values are:
 
-| Decimal | Hexadecimal | Binary | Character |
-|---:|:---:|:---:|:---:|
-| 48 | `30` | `00110000` | `0` |
-| 49 | `31` | `00110001` | `1` |
-| 57 | `39` | `00111001` | `9` |
-| 65 | `41` | `01000001` | `A` |
-| 66 | `42` | `01000010` | `B` |
-| 90 | `5A` | `01011010` | `Z` |
-| 97 | `61` | `01100001` | `a` |
-| 98 | `62` | `01100010` | `b` |
-| 122 | `7A` | `01111010` | `z` |
-| 127 | `7F` | `01111111` | DEL |
+**Decimal:** 48; **Hexadecimal:** `30`; **Binary:** `00110000`; **Character:** `0`.
+**Decimal:** 49; **Hexadecimal:** `31`; **Binary:** `00110001`; **Character:** `1`.
+**Decimal:** 57; **Hexadecimal:** `39`; **Binary:** `00111001`; **Character:** `9`.
+**Decimal:** 65; **Hexadecimal:** `41`; **Binary:** `01000001`; **Character:** `A`.
+**Decimal:** 66; **Hexadecimal:** `42`; **Binary:** `01000010`; **Character:** `B`.
+**Decimal:** 90; **Hexadecimal:** `5A`; **Binary:** `01011010`; **Character:** `Z`.
+**Decimal:** 97; **Hexadecimal:** `61`; **Binary:** `01100001`; **Character:** `a`.
+**Decimal:** 98; **Hexadecimal:** `62`; **Binary:** `01100010`; **Character:** `b`.
+**Decimal:** 122; **Hexadecimal:** `7A`; **Binary:** `01111010`; **Character:** `z`.
+**Decimal:** 127; **Hexadecimal:** `7F`; **Binary:** `01111111`; **Character:** DEL.
 
 One useful pattern is that characters are arranged sequentially.
 
@@ -246,9 +229,7 @@ An additional eighth bit allowed systems to represent another 128 values, but di
 
 Examples include:
 
-- ISO-8859-1 (Latin-1)
-- ISO-8859-2 (Latin-2)
-- Windows-1252
+ISO-8859-1 (Latin-1); ISO-8859-2 (Latin-2); Windows-1252.
 
 The problem was that these encodings did not necessarily assign the same values to the same characters.
 
@@ -302,7 +283,7 @@ Unlike normal printable characters, this is a control character rather than some
 
 ---
 
-# Task 3 — Unicode
+# Task 3, Unicode
 
 ## Why Unicode Was Needed
 
@@ -344,13 +325,11 @@ followed by hexadecimal digits.
 
 Examples:
 
-| Character | Unicode Code Point |
-|---|---|
-| `A` | `U+0041` |
-| `Ω` | `U+03A9` |
-| `あ` | `U+3042` |
-| `ت` | `U+062A` |
-| `♞` | `U+265E` |
+**Character:** `A`; **Unicode Code Point:** `U+0041`.
+**Character:** `Ω`; **Unicode Code Point:** `U+03A9`.
+**Character:** `あ`; **Unicode Code Point:** `U+3042`.
+**Character:** `ت`; **Unicode Code Point:** `U+062A`.
+**Character:** `♞`; **Unicode Code Point:** `U+265E`.
 
 The important idea is that Unicode gives characters a universal identity.
 
@@ -366,9 +345,7 @@ UTF encoding formats define how those Unicode code points are represented as byt
 
 The three encoding forms covered in this room were:
 
-- UTF-8
-- UTF-16
-- UTF-32
+UTF-8; UTF-16; UTF-32.
 
 ---
 
@@ -408,10 +385,7 @@ requires two bytes in UTF-8, while many emoji require four bytes.
 
 UTF-8 provides:
 
-- Compatibility with ASCII
-- Support for Unicode
-- Variable-length encoding
-- Efficient storage for common ASCII text
+Compatibility with ASCII; Support for Unicode; Variable-length encoding; Efficient storage for common ASCII text.
 
 ---
 
@@ -525,14 +499,12 @@ The computer does not store a literal picture of the emoji. It stores encoded nu
 
 The room provided several useful examples:
 
-| Character | Unicode |
-|---|---|
-| `龍` | `U+9F8D` |
-| `😊` | `U+1F60A` |
-| `ツ` | `U+30C4` |
-| `シ` | `U+30B7` |
-| `ت` | `U+062A` |
-| `♞` | `U+265E` |
+**Character:** `龍`; **Unicode:** `U+9F8D`.
+**Character:** `😊`; **Unicode:** `U+1F60A`.
+**Character:** `ツ`; **Unicode:** `U+30C4`.
+**Character:** `シ`; **Unicode:** `U+30B7`.
+**Character:** `ت`; **Unicode:** `U+062A`.
+**Character:** `♞`; **Unicode:** `U+265E`.
 
 This shows how one universal standard can represent characters from completely different writing systems.
 
@@ -628,7 +600,7 @@ the white chess knight.
 
 ---
 
-# Task 4 — Conclusion
+# Task 4, Conclusion
 
 This room showed me how computers can represent human-readable text using numerical data.
 
@@ -658,32 +630,23 @@ UTF-8, UTF-16, and UTF-32 then provide different ways of encoding those Unicode 
 
 ### ASCII
 
-- Uses 7 bits.
-- Defines 128 character codes.
-- Primarily designed around English.
-- Includes letters, numbers, punctuation, and control characters.
+Uses 7 bits.; Defines 128 character codes.; Primarily designed around English.; Includes letters, numbers, punctuation, and control characters.
 
 ### Unicode
 
-- Provides a universal character standard.
-- Assigns unique code points to characters.
-- Supports many writing systems, symbols, and emoji.
+Provides a universal character standard.; Assigns unique code points to characters.; Supports many writing systems, symbols, and emoji.
 
 ### UTF-8
 
-- Uses 1–4 bytes per encoded character.
-- ASCII-compatible.
-- Very common on the modern web.
+Uses 1–4 bytes per encoded character.; ASCII-compatible.; Very common on the modern web.
 
 ### UTF-16
 
-- Uses 2 or 4 bytes for Unicode characters.
-- Some characters require surrogate pairs.
+Uses 2 or 4 bytes for Unicode characters.; Some characters require surrogate pairs.
 
 ### UTF-32
 
-- Uses exactly 4 bytes per Unicode code point.
-- Simple but less space-efficient.
+Uses exactly 4 bytes per Unicode code point.; Simple but less space-efficient.
 
 ---
 
@@ -693,17 +656,7 @@ Understanding character encoding is important in cybersecurity because security 
 
 Encoding knowledge is useful when dealing with:
 
-- Web requests
-- HTTP headers and parameters
-- Log analysis
-- Network traffic
-- File analysis
-- Digital forensics
-- Malware analysis
-- Command-line data
-- Character encoding attacks
-- Web application security
-- Data sanitization and validation
+Web requests; HTTP headers and parameters; Log analysis; Network traffic; File analysis; Digital forensics; Malware analysis; Command-line data; Character encoding attacks; Web application security; Data sanitization and validation.
 
 Encoding problems can also become security problems. If two systems interpret the same bytes differently, an application may validate one representation while another component interprets it differently.
 
