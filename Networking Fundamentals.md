@@ -13,9 +13,7 @@ https://tryhackme.com/room/whatisnetworking
 ---
 
 ## Objectives
-- Understand what a computer network is  
-- Learn how devices communicate over a network  
-- Explore key networking concepts used in cybersecurity  
+Understand what a computer network is; Learn how devices communicate over a network; Explore key networking concepts used in cybersecurity.
 
 ---
 
@@ -31,8 +29,7 @@ A network is a group of interconnected devices that communicate to share data an
 ### 2. IP Addressing
 Each device on a network has a unique IP address used for identification and communication.
 
-- Example: 192.168.1.1  
-- Enables devices to send and receive data  
+Example: 192.168.1.1; Enables devices to send and receive data.
 
 ![IP Address](screenshots/screenshot2.png)
 
@@ -41,8 +38,7 @@ Each device on a network has a unique IP address used for identification and com
 ### 3. DNS (Domain Name System)
 DNS translates human-readable domain names into IP addresses.
 
-- Example: google.com → IP address  
-- Makes it easier for users to access websites  
+Example: google.com → IP address; Makes it easier for users to access websites.
 
 ![DNS](screenshots/screenshot3.png)
 
@@ -51,8 +47,7 @@ DNS translates human-readable domain names into IP addresses.
 ### 4. Data Transmission
 Data is transmitted in packets across networks.
 
-- Source → Router → Destination  
-- Packets are reassembled at the destination  
+Source → Router → Destination; Packets are reassembled at the destination.
 
 ![Data Flow](screenshots/screenshot4.png)
 
@@ -61,23 +56,17 @@ Data is transmitted in packets across networks.
 ## Why Networking Matters in Cybersecurity
 Networking is a core part of cybersecurity because:
 
-- Many attacks occur over networks  
-- Security professionals monitor network traffic  
-- Misconfigured networks can be exploited by attackers  
+Many attacks occur over networks; Security professionals monitor network traffic; Misconfigured networks can be exploited by attackers.
 
 ---
 
 ## Skills Gained
-- Basic networking knowledge  
-- Understanding of IP addressing and DNS  
-- Awareness of how data moves across networks  
-- Foundation for further cybersecurity learning  
+Basic networking knowledge; Understanding of IP addressing and DNS; Awareness of how data moves across networks; Foundation for further cybersecurity learning.
 
 ---
 
 ## Tools Used
-- TryHackMe  
-- Linux (basic usage)
+TryHackMe; Linux (basic usage).
 
 ---
 
@@ -172,12 +161,10 @@ Example:
 
 192.168.1.10
 
-| Octet | Value |
-|--------|--------|
-| 1st Octet | 192 |
-| 2nd Octet | 168 |
-| 3rd Octet | 1 |
-| 4th Octet | 10 |
+**Octet:** 1st Octet; **Value:** 192.
+**Octet:** 2nd Octet; **Value:** 168.
+**Octet:** 3rd Octet; **Value:** 1.
+**Octet:** 4th Octet; **Value:** 10.
 
 Each octet can have a value from 0 to 255.
 
@@ -187,8 +174,7 @@ Each octet can have a value from 0 to 255.
 
 An IP address is divided into:
 
-1. Network Portion
-2. Host Portion
+Network Portion; Host Portion.
 
 Example:
 
@@ -206,8 +192,7 @@ Host Portion: 10
 
 Think of a hostel:
 
-- Hostel Block = Network Portion
-- Room Number = Host Portion
+Hostel Block = Network Portion; Room Number = Host Portion.
 
 Example:
 
@@ -225,19 +210,15 @@ means Room 10 in Hostel Block A.
 
 ## IP Address Classes
 
-| Class | First Octet Range | Default Subnet Mask |
-|---------|---------|---------|
-| A | 1 - 126 | 255.0.0.0 |
-| B | 128 - 191 | 255.255.0.0 |
-| C | 192 - 223 | 255.255.255.0 |
-| D | 224 - 239 | Multicast |
-| E | 240 - 255 | Experimental |
+**Class:** A; **First Octet Range:** 1 - 126; **Default Subnet Mask:** 255.0.0.0.
+**Class:** B; **First Octet Range:** 128 - 191; **Default Subnet Mask:** 255.255.0.0.
+**Class:** C; **First Octet Range:** 192 - 223; **Default Subnet Mask:** 255.255.255.0.
+**Class:** D; **First Octet Range:** 224 - 239; **Default Subnet Mask:** Multicast.
+**Class:** E; **First Octet Range:** 240 - 255; **Default Subnet Mask:** Experimental.
 
 Examples:
 
-- Class A: 10.0.0.1
-- Class B: 172.16.0.1
-- Class C: 192.168.1.1
+Class A: 10.0.0.1; Class B: 172.16.0.1; Class C: 192.168.1.1.
 
 ---
 
@@ -255,9 +236,7 @@ Used by a computer to communicate with itself.
 
 Private IP ranges:
 
-- 10.0.0.0 – 10.255.255.255
-- 172.16.0.0 – 172.31.255.255
-- 192.168.0.0 – 192.168.255.255
+10.0.0.0 – 10.255.255.255; 172.16.0.0 – 172.31.255.255; 192.168.0.0 – 192.168.255.255.
 
 These addresses are used inside private networks.
 
@@ -271,8 +250,7 @@ Example:
 
 The /24 means:
 
-- First 24 bits represent the network.
-- Remaining 8 bits represent hosts.
+First 24 bits represent the network.; Remaining 8 bits represent hosts.
 
 Equivalent subnet mask:
 
@@ -288,25 +266,13 @@ IP Address:
 
 Analysis:
 
-- 1st Octet = 192
-- 2nd Octet = 168
-- 3rd Octet = 10
-- 4th Octet = 25
-- Network Address = 192.168.10.0
-- Host ID = 25
-- Class C
-- Private IP Address
+1st Octet = 192; 2nd Octet = 168; 3rd Octet = 10; 4th Octet = 25; Network Address = 192.168.10.0; Host ID = 25; Class C; Private IP Address.
 
 ---
 
 ## Key Takeaways
 
-- IPv4 addresses contain four octets.
-- Each octet ranges from 0 to 255.
-- IP addresses contain network and host portions.
-- Subnet masks determine the network size.
-- CIDR notation simplifies subnet representation.
-- Understanding IP addressing is fundamental in networking and cybersecurity.
+IPv4 addresses contain four octets.; Each octet ranges from 0 to 255.; IP addresses contain network and host portions.; Subnet masks determine the network size.; CIDR notation simplifies subnet representation.; Understanding IP addressing is fundamental in networking and cybersecurity.
 
   Subnet use a device IP addres to identfy the network address, the host address and te default gateway;
 
@@ -335,7 +301,6 @@ Analysis:
   I f a device on network does not have an IPAddrss, DHCP server assigns one to it using DHCP
 
   When a computer connects to a net work, it sends out what we call a DHCP dicover to see if there are nay DHCP servers exiting on the network. If the network has a DHCP server, it replies with a DHDCP offer along with an IP address. When the computeer recieves the DHPCP offer,it replies with a DHCP request to the server.When the request recheaches the server,it sends a DHCP ACK acknowledging the computer to use thw IP it has benn given.
-
 
   
   
