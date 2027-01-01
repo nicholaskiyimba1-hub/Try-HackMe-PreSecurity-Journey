@@ -6,11 +6,7 @@ This room introduced me to how **Local Area Networks (LANs)** are designed and h
 
 The main topics I covered were:
 
-- LAN topologies
-- Switches and routers
-- Subnetting
-- ARP
-- DHCP
+LAN topologies; Switches and routers; Subnetting; ARP; DHCP.
 
 I found this room useful because it moved beyond simply understanding that devices are connected and started explaining **how those devices are organised and communicate with each other**.
 
@@ -24,11 +20,7 @@ LAN stands for **Local Area Network**.
 
 A LAN is a network that connects devices within a relatively limited area, such as:
 
-- A home
-- School
-- Office
-- Business
-- Building
+A home; School; Office; Business; Building.
 
 One of the first things I learned in this task was the concept of a **network topology**.
 
@@ -36,9 +28,7 @@ A topology is basically the way devices are arranged and connected within a netw
 
 The three topologies covered were:
 
-1. Star
-2. Bus
-3. Ring
+Star; Bus; Ring.
 
 ---
 
@@ -72,10 +62,7 @@ It is also more reliable than some older topologies because the failure of one c
 
 The main disadvantages I noted were:
 
-- More cabling is required
-- A switch or other central device is required
-- It can be more expensive
-- The central device becomes a potential single point of failure
+More cabling is required; A switch or other central device is required; It can be more expensive; The central device becomes a potential single point of failure.
 
 If the central switch fails, the devices connected through it can no longer communicate through that network.
 
@@ -121,10 +108,7 @@ One interesting thing I learned is that devices can forward data received from a
 
 ### Advantages
 
-- Requires less cabling than a star topology
-- Doesn't require as much dedicated networking hardware
-- Can have fewer bottlenecks than a bus topology
-- Faults can sometimes be easier to trace
+Requires less cabling than a star topology; Doesn't require as much dedicated networking hardware; Can have fewer bottlenecks than a bus topology; Faults can sometimes be easier to trace.
 
 ### Disadvantages
 
@@ -142,10 +126,7 @@ Devices such as computers and printers can connect to the switch using Ethernet 
 
 Switches are commonly found in places such as:
 
-- Businesses
-- Schools
-- Offices
-- Larger networks
+Businesses; Schools; Offices; Larger networks.
 
 Switches can have different numbers of ports, such as:
 
@@ -356,9 +337,7 @@ Default Gateway → provides a path to another network
 
 Subnetting has several benefits:
 
-- Efficiency
-- Security
-- Control
+Efficiency; Security; Control.
 
 The security aspect was particularly interesting to me.
 
@@ -370,7 +349,6 @@ Employee Network
        |---- Staff computers
        |---- Cash registers
        |---- Internal devices
-
 
 Guest Network
        |
@@ -592,24 +570,22 @@ Client                    DHCP Server
 
 # Key Things I Learned
 
-| Topic | What I learned |
-|---|---|
-| LAN | Local Area Network |
-| Topology | The design/arrangement of a network |
-| Star | Devices connect to a central device |
-| Bus | Devices share a backbone cable |
-| Ring | Devices form a loop |
-| Switch | Connects devices within a LAN and forwards traffic appropriately |
-| Router | Connects different networks |
-| Routing | Process of moving data between networks |
-| Subnetting | Dividing a network into smaller networks |
-| Subnet mask | 32-bit value used to define network/host portions |
-| Network address | Identifies the network |
-| Host address | Identifies a device |
-| Default gateway | Device used to reach other networks |
-| ARP | Maps IP addresses to MAC addresses |
-| DHCP | Automatically provides IP configuration |
-| DORA | Discover, Offer, Request, ACK |
+**Topic:** LAN; **What I learned:** Local Area Network.
+**Topic:** Topology; **What I learned:** The design/arrangement of a network.
+**Topic:** Star; **What I learned:** Devices connect to a central device.
+**Topic:** Bus; **What I learned:** Devices share a backbone cable.
+**Topic:** Ring; **What I learned:** Devices form a loop.
+**Topic:** Switch; **What I learned:** Connects devices within a LAN and forwards traffic appropriately.
+**Topic:** Router; **What I learned:** Connects different networks.
+**Topic:** Routing; **What I learned:** Process of moving data between networks.
+**Topic:** Subnetting; **What I learned:** Dividing a network into smaller networks.
+**Topic:** Subnet mask; **What I learned:** 32-bit value used to define network/host portions.
+**Topic:** Network address; **What I learned:** Identifies the network.
+**Topic:** Host address; **What I learned:** Identifies a device.
+**Topic:** Default gateway; **What I learned:** Device used to reach other networks.
+**Topic:** ARP; **What I learned:** Maps IP addresses to MAC addresses.
+**Topic:** DHCP; **What I learned:** Automatically provides IP configuration.
+**Topic:** DORA; **What I learned:** Discover, Offer, Request, ACK.
 
 ---
 
