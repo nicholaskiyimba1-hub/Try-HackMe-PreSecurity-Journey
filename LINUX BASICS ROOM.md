@@ -19,13 +19,7 @@ The room was presented as a real-world onboarding scenario where I joined a Cybe
 
 After completing this room, I can:
 
-- Explain what the Linux Command-Line Interface (CLI) is.
-- Navigate the Linux filesystem using terminal commands.
-- Locate files using search commands.
-- Display the contents of files.
-- Retrieve system information from Linux.
-- Read important operating system configuration files.
-- Apply multiple Linux commands together to solve practical tasks.
+Explain what the Linux Command-Line Interface (CLI) is.; Navigate the Linux filesystem using terminal commands.; Locate files using search commands.; Display the contents of files.; Retrieve system information from Linux.; Read important operating system configuration files.; Apply multiple Linux commands together to solve practical tasks.
 
 ---
 
@@ -39,10 +33,7 @@ Unlike a GUI where actions are performed using icons and menus, the CLI allows u
 
 In cybersecurity, the terminal is preferred because it:
 
-- Provides greater control over the operating system.
-- Executes tasks faster than navigating through graphical menus.
-- Allows automation through scripts.
-- Supports numerous security and forensic tools that have no graphical interface.
+Provides greater control over the operating system.; Executes tasks faster than navigating through graphical menus.; Allows automation through scripts.; Supports numerous security and forensic tools that have no graphical interface.
 
 ---
 
@@ -54,14 +45,12 @@ I learned how to determine my current location, move between directories, list d
 
 ### Commands Practiced
 
-| Command | Purpose |
-|----------|---------|
-| `pwd` | Display current working directory |
-| `ls` | List files and directories |
-| `ls -l` | Long listing format |
-| `ls -al` | Display all files, including hidden files |
-| `cd directory` | Move into a directory |
-| `cd ..` | Move one directory upward |
+**Command:** `pwd`; **Purpose:** Display current working directory.
+**Command:** `ls`; **Purpose:** List files and directories.
+**Command:** `ls -l`; **Purpose:** Long listing format.
+**Command:** `ls -al`; **Purpose:** Display all files, including hidden files.
+**Command:** `cd directory`; **Purpose:** Move into a directory.
+**Command:** `cd ..`; **Purpose:** Move one directory upward.
 
 ---
 
@@ -111,10 +100,7 @@ cat mission_brief.txt
 
 This command is frequently used to read:
 
-- Configuration files
-- Log files
-- Documentation
-- Flags during CTF challenges
+Configuration files; Log files; Documentation; Flags during CTF challenges.
 
 ---
 
@@ -150,17 +136,11 @@ uname -a
 
 Provides:
 
-- Operating system
-- Hostname
-- Kernel version
-- Architecture
+Operating system; Hostname; Kernel version; Architecture.
 
 Example output includes:
 
-- Linux
-- Hostname
-- Kernel Version
-- x86_64 Architecture
+Linux; Hostname; Kernel Version; x86_64 Architecture.
 
 ---
 
@@ -174,10 +154,7 @@ The `-h` option displays sizes in human-readable units.
 
 Information includes:
 
-- Total disk size
-- Used storage
-- Available storage
-- Percentage used
+Total disk size; Used storage; Available storage; Percentage used.
 
 ---
 
@@ -197,11 +174,7 @@ cat /etc/os-release
 
 Provides details such as:
 
-- Distribution Name
-- Version
-- Codename
-- Vendor
-- Support URLs
+Distribution Name; Version; Codename; Vendor; Support URLs.
 
 Example:
 
@@ -251,10 +224,7 @@ MISSION-FOUND
 
 Collected system information including:
 
-- Current user
-- Kernel version
-- Available disk space
-- Linux distribution
+Current user; Kernel version; Available disk space; Linux distribution.
 
 using:
 
@@ -271,9 +241,7 @@ cat /etc/os-release
 
 Independently completed the final exercise by:
 
-- Finding `day1_report.txt`
-- Navigating to its directory
-- Reading its contents
+Finding `day1_report.txt`; Navigating to its directory; Reading its contents.
 
 Successfully recovered:
 
@@ -287,43 +255,30 @@ without guided instructions.
 
 # Commands Learned
 
-| Command | Description |
-|----------|-------------|
-| `pwd` | Print working directory |
-| `ls` | List directory contents |
-| `ls -l` | Detailed directory listing |
-| `ls -al` | Show hidden files |
-| `cd` | Change directory |
-| `cd ..` | Move to parent directory |
-| `find` | Search for files |
-| `cat` | Display file contents |
-| `whoami` | Display current user |
-| `uname -a` | Display kernel and system information |
-| `df -h` | Display disk usage |
-| `cat /etc/os-release` | Display Linux distribution information |
+**Command:** `pwd`; **Description:** Print working directory.
+**Command:** `ls`; **Description:** List directory contents.
+**Command:** `ls -l`; **Description:** Detailed directory listing.
+**Command:** `ls -al`; **Description:** Show hidden files.
+**Command:** `cd`; **Description:** Change directory.
+**Command:** `cd ..`; **Description:** Move to parent directory.
+**Command:** `find`; **Description:** Search for files.
+**Command:** `cat`; **Description:** Display file contents.
+**Command:** `whoami`; **Description:** Display current user.
+**Command:** `uname -a`; **Description:** Display kernel and system information.
+**Command:** `df -h`; **Description:** Display disk usage.
+**Command:** `cat /etc/os-release`; **Description:** Display Linux distribution information.
 
 ---
 
 # Key Takeaways
 
-- Linux administration relies heavily on the command line.
-- Knowing where I am in the filesystem is essential before performing operations.
-- Hidden files usually contain configuration rather than sensitive information.
-- The `find` command is far more efficient than manually searching directories.
-- Many important Linux configuration files are stored under `/etc`.
-- System identification is one of the first tasks performed during security assessments, troubleshooting, or incident response.
+Linux administration relies heavily on the command line.; Knowing where I am in the filesystem is essential before performing operations.; Hidden files usually contain configuration rather than sensitive information.; The `find` command is far more efficient than manually searching directories.; Many important Linux configuration files are stored under `/etc`.; System identification is one of the first tasks performed during security assessments, troubleshooting, or incident response.
 
 ---
 
 # Skills Developed
 
-- Linux filesystem navigation
-- Terminal usage
-- File searching
-- Reading configuration files
-- Basic Linux system enumeration
-- Interpreting system information
-- Using multiple commands together to complete practical tasks
+Linux filesystem navigation; Terminal usage; File searching; Reading configuration files; Basic Linux system enumeration; Interpreting system information; Using multiple commands together to complete practical tasks.
 
 ---
 
@@ -337,13 +292,7 @@ Understanding foundational CLI commands builds the confidence and efficiency req
 
 ### Flow
 
-- Determined current working directory
-- Listed directory contents
-- Navigated through the filesystem
-- Located files using `find`
-- Read files with `cat`
-- Enumerated system information
-- Completed the independent end-of-day challenge
+Determined current working directory; Listed directory contents; Navigated through the filesystem; Located files using `find`; Read files with `cat`; Enumerated system information; Completed the independent end-of-day challenge.
 
 ---
 
@@ -355,19 +304,17 @@ Strong command recall improves speed, reduces mistakes, and allows greater focus
 
 ### Flow
 
-- Occasionally verified command structure before execution
-- Relied on room examples for a few commands
-- Successfully completed all tasks after applying the correct syntax
+Occasionally verified command structure before execution; Relied on room examples for a few commands; Successfully completed all tasks after applying the correct syntax.
 
 ---
 
 # ACTION POINTS
 
-- Practice Linux CLI daily until commands become second nature, especially `pwd`, `ls`, `cd`, `find`, `cat`, `whoami`, `uname`, and `df`.
+Practice Linux CLI daily until commands become second nature, especially `pwd`, `ls`, `cd`, `find`, `cat`, `whoami`, `uname`, and `df`.
 
-- Continue exploring the Linux filesystem beyond the room by examining directories such as `/etc`, `/var`, `/home`, `/usr`, and `/tmp` to build familiarity with the operating system's structure.
+Continue exploring the Linux filesystem beyond the room by examining directories such as `/etc`, `/var`, `/home`, `/usr`, and `/tmp` to build familiarity with the operating system's structure.
 
-- Begin developing the habit of chaining multiple commands together during investigations, as this forms the foundation for Linux administration, digital forensics, penetration testing, and incident response.
+Begin developing the habit of chaining multiple commands together during investigations, as this forms the foundation for Linux administration, digital forensics, penetration testing, and incident response.
 
 ---
 
@@ -375,4 +322,4 @@ Strong command recall improves speed, reduces mistakes, and allows greater focus
 
 This room marked my first serious hands-on experience using Linux exclusively through the command line. Rather than memorizing commands in isolation, I applied them to realistic tasks such as locating files, gathering system information, and investigating a Linux system as a new IT Support Engineer.
 
-These skills form the foundation for nearly every cybersecurity discipline—including penetration testing, digital forensics, SOC analysis, cloud security, and Linux server administration. Mastering these basics will make it much easier to learn advanced Linux concepts in future TryHackMe rooms and prepare for professional cybersecurity certifications.
+These skills form the foundation for nearly every cybersecurity discipline, including penetration testing, digital forensics, SOC analysis, cloud security, and Linux server administration. Mastering these basics will make it much easier to learn advanced Linux concepts in future TryHackMe rooms and prepare for professional cybersecurity certifications.
