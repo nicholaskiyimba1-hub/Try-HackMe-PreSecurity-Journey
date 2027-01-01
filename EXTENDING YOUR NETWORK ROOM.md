@@ -1,46 +1,39 @@
-# EXTENDING YOUR NETWORK
+# Extending Your Network
 
-## Port forwarding 
+## Port Forwarding
 
-Port forwarding refers to the processing of forwarding a port out of the network for a specific purpose.E.g. Say a webserver is hosting a website on port 80 and they want the website to be viewed by other popople on  other networks,they will forward port 80 out of their network
+Port forwarding is a network configuration that directs traffic arriving at a particular address and port to a specified destination inside or across a network. In a common home-router example, a router may forward incoming TCP traffic on a public port to a web server on a private network. The router's public address and the internal server address are different, and the forwarding rule determines where matching traffic is sent.
 
-## FIREWALL
+Port forwarding does not make a service secure. Exposing a service to the Internet increases its reachability, so the service should be patched, securely configured, authenticated, and monitored. Only the ports required for the service should be exposed.
 
-This refers to a device within a network that determines what traffic is allowed in or out of the network.
+## Firewalls
 
-## CATEGORIES OF FIREWALLS
+A firewall applies rules to network traffic and decides whether matching traffic should be allowed, denied, or handled in another configured way. Firewalls can be implemented in host operating systems, routers, dedicated network appliances, cloud services, or other infrastructure.
 
-**Statefull firewall**
+A stateless firewall evaluates packets individually against configured rules. A stateful firewall tracks connection state and can make decisions based on whether a packet belongs to an established or related connection. The exact capabilities depend on the firewall implementation and configuration.
 
-This firewall uses the entire connection of a device to to dtermine its behaviuor
+## Virtual Private Networks
 
-**Stateless firewalls**
+A Virtual Private Network (VPN) creates a protected communication path across an underlying network, often the public Internet. VPNs commonly use tunnelling and cryptographic protection to allow remote users or separate networks to communicate securely. A VPN tunnel is a logical connection; it is not necessarily a dedicated physical path.
 
-This firewall uses a static set of rules to determine whether individual packets are acceptable or not.
+VPNs can be used for remote-access connections, where an individual device connects to an organisation's network, or site-to-site connections, where networks are connected through VPN gateways.
 
-## VPNs (Virtual Private Networks)
+## PPP and VPN Technologies
 
-This refers to a tchnology that allows 2 devices on seperate networks to communicate securely by creating a dedicated path between each other over the internet knownas a "Tunnel"
+Point-to-Point Protocol (PPP) is a data-link protocol historically used to establish direct links between two nodes. It supports link configuration and can support authentication mechanisms. PPP is not itself a VPN protocol, and describing it as the underlying transport for all VPN technologies would be inaccurate.
 
-## The following are some of the existing VPN technologies.
+Point-to-Point Tunnelling Protocol (PPTP) was designed to tunnel PPP traffic across IP networks. PPTP is now considered obsolete and insecure for protecting sensitive communications because of weaknesses in its design and authentication/encryption options. It should not be selected for a new VPN deployment.
 
-**PPP(Point-to-Point Protocol)**
+IPsec is a suite of protocols that can provide authentication, integrity, and confidentiality for IP traffic. It is commonly used for site-to-site and remote-access VPNs. Its security depends on the selected algorithms, key management, configuration, and implementation.
 
-PPP (Point-to-Point Protocol) is a data link layer (Layer 2) communication protocol used to establish a direct connection between two nodes over a serial link. It is foundational to many VPN technologies.
+## Virtual Local Area Networks
 
-Therefore this technology is used by **PPTP** to allow for authentication and  provide encryption of data
+A Virtual Local Area Network (VLAN) logically separates devices into distinct Layer 2 broadcast domains, even when they use the same physical switching infrastructure. VLANs can help organize networks and limit the reach of local broadcast traffic.
 
-**NOTE** that the PPP itself is not a VPN protocol, but it is the underlying transport for several VPN technologies therefore its non-routable or is not cpable of leaving the network by itself.
+VLANs alone do not guarantee security between groups. Communication between VLANs normally requires Layer 3 routing, and access-control rules or firewall policies should be used to restrict which systems can communicate. Incorrect trunking, routing, or access-control configuration can undermine the intended separation.
 
-**PPTP( Point To Point Tunnelling Protocol )**
+## What I Learned
 
-This is the protocol that allows the data from PPP to travel and leave the network.
+Port forwarding can make an internal service reachable from outside a network, but it must be configured carefully because it increases exposure. Firewalls control traffic through rules, and stateful firewalls also track connection state. VPNs use tunnelling and cryptographic protection to connect remote users or networks over an underlying network. PPP, PPTP, IPsec, and VLANs serve different purposes and should not be treated as interchangeable technologies.
 
-**IPSec (Internet Protocol Security)**
-
-This one is responsible for encrypting data using the existing  Internet Protocol Framework.
-It is is diffivult to setup in cmparison with the other alternatatives. However, if successfull, it boosts a strong encryption and is copatible with many devices.
-
-**VLAN (Virtual Local Area Networks)**
-
-This a technologhy that allows specific devices within a network to be **virtually split up**. This improves the security of the network by determining which devices communincate to each other on the network.
+The most important distinction is that network reachability and network security are not the same thing. Port forwarding and routing determine where traffic can go, while firewalls, authentication, encryption, and access-control policies help determine whether that communication is appropriate and protected.
