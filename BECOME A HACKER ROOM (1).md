@@ -10,7 +10,7 @@ The room focused on ethical hacking in a controlled environment. I learned how s
 
 ---
 
-## Task 1 — What Is Offensive Security?
+## Task 1, What Is Offensive Security?
 
 ### What I learned
 
@@ -18,23 +18,17 @@ The room focused on ethical hacking in a controlled environment. I learned how s
 
 The main idea is to think from an attacker's perspective:
 
-- What is exposed?
-- What can be accessed?
-- What assumptions does the application make?
-- What happens when unexpected input is provided?
-- Can small weaknesses be combined into a larger security issue?
+What is exposed?; What can be accessed?; What assumptions does the application make?; What happens when unexpected input is provided?; Can small weaknesses be combined into a larger security issue?.
 
 In ethical hacking, these activities must be performed with **permission** and within a clearly defined **scope**.
 
 ### Key terminology
 
-| Term | Meaning |
-|---|---|
-| **Red Teaming** | An authorized simulation of a real adversary to test an organization's defenses |
-| **Penetration Test** | A structured assessment where an authorized tester identifies and attempts to exploit vulnerabilities |
-| **Vulnerability** | A weakness or flaw that could be abused by an attacker |
-| **Exploit** | A technique used to take advantage of a vulnerability |
-| **Scope** | The systems, applications, and actions that are authorized to be tested |
+**Term:** **Red Teaming**; **Meaning:** An authorized simulation of a real adversary to test an organization's defenses.
+**Term:** **Penetration Test**; **Meaning:** A structured assessment where an authorized tester identifies and attempts to exploit vulnerabilities.
+**Term:** **Vulnerability**; **Meaning:** A weakness or flaw that could be abused by an attacker.
+**Term:** **Exploit**; **Meaning:** A technique used to take advantage of a vulnerability.
+**Term:** **Scope**; **Meaning:** The systems, applications, and actions that are authorized to be tested.
 
 ### My takeaway
 
@@ -42,7 +36,7 @@ The biggest thing I took from this task is that ethical hacking is not simply ab
 
 ---
 
-# Task 2 — Finding Weaknesses
+# Task 2, Finding Weaknesses
 
 ## Discovering hidden web pages manually
 
@@ -54,11 +48,7 @@ http://www.onlineshop.thm/
 
 I was given several possible page names to investigate:
 
-- `sitemap`
-- `mail`
-- `register`
-- `login`
-- `admin`
+`sitemap`; `mail`; `register`; `login`; `admin`.
 
 I tested these by adding them to the end of the URL.
 
@@ -92,10 +82,7 @@ gobuster dir --url http://www.onlineshop.thm/ -w /usr/share/wordlists/dirbuster/
 
 ### Breaking down the command
 
-- `gobuster` — starts the Gobuster tool
-- `dir` — uses directory/file enumeration mode
-- `--url http://www.onlineshop.thm/` — specifies the target
-- `-w /usr/share/wordlists/dirbuster/directory-list.txt` — specifies the wordlist used for enumeration
+`gobuster` — starts the Gobuster tool; `dir` — uses directory/file enumeration mode; `--url http://www.onlineshop.thm/` — specifies the target; `-w /usr/share/wordlists/dirbuster/directory-list.txt` — specifies the wordlist used for enumeration.
 
 The scan confirmed the `/login` page.
 
@@ -115,7 +102,7 @@ An HTTP **200 OK** response indicates that the requested resource was successful
 
 ---
 
-# Task 3 — Exploiting Weaknesses
+# Task 3, Exploiting Weaknesses
 
 Finding a hidden login page was only the first step. The next step was to determine whether the authentication mechanism could be abused.
 
@@ -127,10 +114,7 @@ A hidden login page by itself might not be a critical vulnerability. However, if
 
 Some questions I learned to ask are:
 
-- What if a feature does not behave as expected?
-- What inputs might the developer not have considered?
-- Can a small weakness be combined with another weakness?
-- What could an attacker do after gaining authenticated access?
+What if a feature does not behave as expected?; What inputs might the developer not have considered?; Can a small weakness be combined with another weakness?; What could an attacker do after gaining authenticated access?.
 
 This mindset is important in penetration testing because attackers rarely look at vulnerabilities in isolation.
 
@@ -181,13 +165,7 @@ hydra -l admin -P passlist.txt www.onlineshop.thm http-post-form "/login:usernam
 
 ### Command breakdown
 
-- `hydra` — starts Hydra
-- `-l admin` — specifies the username to test
-- `-P passlist.txt` — specifies the password wordlist
-- `www.onlineshop.thm` — specifies the target host
-- `http-post-form` — tells Hydra that the login uses an HTTP POST form
-- `"/login:username=^USER^&password=^PASS^:F=incorrect"` — defines the login request and the condition used to identify failed attempts
-- `-V` — enables verbose output
+`hydra` — starts Hydra; `-l admin` — specifies the username to test; `-P passlist.txt` — specifies the password wordlist; `www.onlineshop.thm` — specifies the target host; `http-post-form` — tells Hydra that the login uses an HTTP POST form; `"/login:username=^USER^&password=^PASS^:F=incorrect"` — defines the login request and the condition used to identify failed attempts; `-V` — enables verbose output.
 
 The successful credentials identified by Hydra were:
 
@@ -201,15 +179,13 @@ The room's Hydra output showed **17 failed password attempts** before the correc
 
 ### Final findings
 
-| Question | Answer |
-|---|---|
-| Admin password | `qwerty` |
-| Secret message | `THM{born_to_hack!}` |
-| Failed attempts before success | `17` |
+**Question:** Admin password; **Answer:** `qwerty`.
+**Question:** Secret message; **Answer:** `THM{born_to_hack!}`.
+**Question:** Failed attempts before success; **Answer:** `17`.
 
 ---
 
-# Task 4 — Where to Go From Here
+# Task 4, Where to Go From Here
 
 This room introduced me to several fundamental offensive security concepts and gave me practical experience with web enumeration and password testing.
 
@@ -251,22 +227,28 @@ This room was important because it moved me from simply learning cybersecurity c
 
 The main lessons I took away were:
 
-1. **Think like an attacker.**  
+**Think like an attacker.**.
+
    I need to question how a system could be misused instead of only considering how it was designed to work.
 
-2. **Enumeration is important.**  
+**Enumeration is important.**.
+
    The `/login` page was not obvious from the main website, but simple enumeration revealed it.
 
-3. **Automation saves time.**  
+**Automation saves time.**.
+
    Gobuster made web-content discovery much faster than manually testing large numbers of possible paths.
 
-4. **Weak credentials can have serious consequences.**  
+**Weak credentials can have serious consequences.**.
+
    Once the hidden login page was discovered, the weak `admin:qwerty` credentials provided a path into the private area.
 
-5. **Weaknesses can be chained.**  
+**Weaknesses can be chained.**.
+
    The hidden login page and weak password became much more significant when combined.
 
-6. **Permission matters.**  
+**Permission matters.**.
+
    The techniques I practiced are appropriate only when performed against systems where testing is explicitly authorized.
 
 ---
@@ -299,23 +281,13 @@ This gave me a better picture of what penetration testing looks like at a basic 
 
 # Tools Used
 
-- **Web Browser** — manually tested potential web pages
-- **Gobuster** — automated web directory/file enumeration
-- **Hydra** — automated password testing in the authorized lab
-- **TryHackMe** — provided the controlled environment for the exercise
+**Web Browser** — manually tested potential web pages; **Gobuster** — automated web directory/file enumeration; **Hydra** — automated password testing in the authorized lab; **TryHackMe** — provided the controlled environment for the exercise.
 
 ---
 
 # Key Takeaways
 
-- Offensive security is proactive security testing.
-- Ethical hacking requires authorization and a defined scope.
-- Hidden functionality can increase an application's attack surface.
-- Enumeration helps uncover exposed resources.
-- Gobuster can automate web-content discovery.
-- Weak credentials can turn a seemingly minor issue into a larger security problem.
-- Hydra can automate dictionary-based authentication testing.
-- Successful penetration testing requires understanding how weaknesses can be chained together.
+Offensive security is proactive security testing.; Ethical hacking requires authorization and a defined scope.; Hidden functionality can increase an application's attack surface.; Enumeration helps uncover exposed resources.; Gobuster can automate web-content discovery.; Weak credentials can turn a seemingly minor issue into a larger security problem.; Hydra can automate dictionary-based authentication testing.; Successful penetration testing requires understanding how weaknesses can be chained together.
 
 ---
 
@@ -323,11 +295,6 @@ This gave me a better picture of what penetration testing looks like at a basic 
 
 After completing this room, I can continue building my offensive security foundation through more hands-on practice and gradually move toward areas such as:
 
-- Web application security
-- Penetration testing
-- Vulnerability assessment
-- Red teaming
-- Security tooling
-- Defensive security
+Web application security; Penetration testing; Vulnerability assessment; Red teaming; Security tooling; Defensive security.
 
 The important thing for me is to keep practicing consistently and build the understanding behind the tools rather than simply memorizing commands.
