@@ -26,14 +26,7 @@ JS    →  "When clicked, show a popup"
 ## What Happens When You Visit a Website
 
 ```
-1. You type https://tryhackme.com
-2. DNS resolves domain → IP address
-3. Browser connects to server (TCP + TLS handshake)
-4. Browser sends HTTP GET request
-5. Server responds with HTML file (200 OK)
-6. Browser reads HTML → finds CSS, JS, image files
-7. Browser sends more requests for those files
-8. Browser assembles everything → renders the page ✅
+When I enter a website address, the browser first determines how to reach the hostname, usually by using DNS or a cached address. It then establishes a connection using the protocol required by the website. For HTTP/1.1 and HTTP/2 this normally involves TCP and TLS for HTTPS, while HTTP/3 uses QUIC over UDP. The browser sends an HTTP request, and the server returns a response that may contain HTML. The browser parses the HTML, discovers referenced resources such as stylesheets, scripts, and images, requests those resources when needed, and renders the page. A successful response is not always `200 OK`, and a page may require multiple requests and responses before it is fully displayed.
 ```
 
 ---
@@ -71,7 +64,7 @@ Software that listens for HTTP requests and sends back responses.
 **Server:** **Apache**; **Notes:** Most common, open source.
 **Server:** **Nginx**; **Notes:** Fast and lightweight.
 **Server:** **IIS**; **Notes:** Microsoft / Windows servers.
-**Server:** **Node.js**; **Notes:** JavaScript-based server.
+**Runtime:** **Node.js**; **Notes:** A JavaScript runtime commonly used to build server-side applications. Node.js is not itself a web server product in the same sense as Apache, Nginx, or IIS.
 
 ---
 
@@ -102,7 +95,7 @@ Software that listens for HTTP requests and sends back responses.
 
 ## Study Checklist
 
-[ ] Understand the roles of HTML, CSS, and JavaScript; [ ] Know the difference between static and dynamic websites; [ ] Be able to explain the full request-to-render journey; [ ] Understand what a web server and database do; [ ] Know how a login and session works; [ ] Recognise common web vulnerabilities on TryHackMe.
+I use this room to review the roles of HTML, CSS, and JavaScript, distinguish static and dynamic websites, explain the request-to-render process, describe the roles of web servers and databases, understand login sessions, and recognise common web application vulnerabilities.
 
 ---
 
