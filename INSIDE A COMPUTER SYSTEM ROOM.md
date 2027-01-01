@@ -29,13 +29,13 @@ Power is sent to the PSU, allowing electricity to flow through the system. I fou
 The system's firmware begins running. This is managed by the Unified Extensible Firmware Interface (UEFI), the modern replacement for the older BIOS. I noted that UEFI is still often referred to as BIOS out of habit, but functionally they serve the same purpose.
 
 **Step 3: Power On Self Test (POST)**
-UEFI runs the Power On Self Test, checking that every required component is present, correctly configured, and functioning before continuing.
+The firmware performs Power-On Self-Test (POST) checks to detect and report certain hardware problems before continuing. POST does not prove that every component is fully functional or correctly configured.
 
 **Step 4: Select Boot Device**
-UEFI holds an ordered list of devices to check for a bootable Operating System, and selects the first valid one.
+UEFI firmware uses its configured boot entries and boot order to select a boot option, such as a drive or network boot entry, from which it attempts to start the operating system.
 
 **Step 5: Initiate Bootloader**
-The bootloader on the selected device loads the Operating System into RAM. Once this is complete, UEFI hands control of the system over to the OS.
+The firmware loads and transfers control to an EFI bootloader or operating-system boot manager from the selected boot option. The bootloader then loads the operating-system kernel and required components into memory and transfers control to the kernel.
 
 I then completed the static site exercise to retrieve the flag for this room.
 
