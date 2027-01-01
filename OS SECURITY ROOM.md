@@ -59,7 +59,7 @@ Enumeration proved to be one of the most important phases of the exercise.
 
 ### User Switching
 
-The `su` command was used to switch between user accounts.
+The `su` command was used to start a shell as another user after supplying the required credentials.
 
 Example:
 
@@ -67,7 +67,7 @@ Example:
 su username
 ```
 
-This demonstrated how access to additional accounts can lead to higher privileges.
+This demonstrated how access to another account can provide a different permission level. Switching to an account with greater privileges is not, by itself, proof that a software vulnerability was exploited.
 
 ---
 
@@ -103,7 +103,7 @@ ls -la
 cat flag.txt
 ```
 
-Successfully reading the flag confirmed full system compromise and completion of the room objectives.
+Successfully reading the flag as the root account confirmed that I had obtained root-level access on the specific lab machine and completed the room objective. This does not imply compromise of any wider environment.
 
 ---
 
