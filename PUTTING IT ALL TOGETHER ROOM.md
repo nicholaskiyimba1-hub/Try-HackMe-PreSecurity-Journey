@@ -86,8 +86,7 @@ Cookie: session=abc123
 
 **GET vs POST:**
 
-**:** Data location; **GET:** URL (visible); **POST:** Request body (hidden).
-**:** Use for; **GET:** Fetching pages; **POST:** Login forms, sensitive data.
+GET requests commonly place parameters in the URL query string, while POST requests commonly carry submitted data in the request body. A POST body is not hidden from browser developer tools, proxies, or server-side logging. HTTPS protects data in transit but does not make request data invisible at the endpoints.
 
 **Cookies** keep you logged in across requests. Key security flags:
 `HttpOnly` — blocks JavaScript from reading the cookie; `Secure` — only sent over HTTPS; `SameSite` — protects against CSRF attacks.
@@ -134,7 +133,7 @@ User Request ───► │ Load        │
 **What load balancers do:**
 
 **Function:** **Traffic distribution**; **Description:** Spreads requests so no single server is overwhelmed.
-**Function:** **Health checks**; **Description:** Regularly pings servers — if one goes down, traffic is rerouted.
+**Function:** **Health checks**; **Description:** Periodically checks whether a server or service is responding according to configured criteria. A failed health check can cause the load balancer to stop sending new traffic to that backend.
 **Function:** **Failover**; **Description:** Automatically removes failed servers from the rotation.
 **Function:** **Session persistence**; **Description:** Ensures the same user always hits the same server if needed.
 
@@ -142,7 +141,7 @@ User Request ───► │ Load        │
 
 **Method:** **Round Robin**; **How it works:** Sends each request to the next server in turn.
 **Method:** **Least Connections**; **How it works:** Sends to whichever server has fewest active connections.
-**Method:** **IP Hash**; **How it works:** Same user IP always goes to the same server.
+**Method:** **IP Hash**; **How it works:** Uses a hash of the client IP address to select a backend. This can provide persistence in some configurations, but it does not guarantee that every request from a user always reaches the same server in all circumstances.
 
 > Load balancers improve **availability**, **reliability**, and **scalability** of websites.
 
@@ -150,7 +149,7 @@ User Request ───► │ Load        │
 
 ## 6. CDN, Content Delivery Network
 
-A **CDN** is a global network of servers that stores **cached copies** of a website's static files (images, CSS, JS, videos) closer to the user.
+A **CDN** is a distributed network of edge locations that can cache and deliver content closer to users. It commonly caches static resources such as images, CSS, JavaScript, and video, and can also accelerate some dynamic content depending on the service and configuration.
 
 ```
 Without CDN:
@@ -163,14 +162,14 @@ User in Kampala ──► CDN Node in Nairobi ──► Content delivered fast �
 **What CDNs do:**
 
 **Function:** **Caching**; **Description:** Stores static files at edge locations globally.
-**Function:** **Speed**; **Description:** Delivers content from the nearest server to the user.
+**Function:** **Speed**; **Description:** Can deliver cached content from a suitable nearby edge location, reducing latency and load on the origin.
 **Function:** **Reduces load**; **Description:** Origin server only handles dynamic requests.
-**Function:** **DDoS protection**; **Description:** Absorbs large volumes of traffic across many nodes.
-**Function:** **Availability**; **Description:** If one node fails, another takes over.
+**Function:** **DDoS mitigation**; **Description:** Some CDN providers offer distributed traffic filtering and DDoS mitigation, but protection depends on the provider's service and configuration.
+**Function:** **Availability**; **Description:** Distributed edge infrastructure can improve resilience, but availability depends on the CDN design, origin availability, and failover configuration.
 
 **Popular CDNs:** Cloudflare, AWS CloudFront, Akamai, Fastly
 
-> CDNs improve **performance** and **security**, Cloudflare for example also acts as a WAF.
+A CDN can improve performance and may provide additional security services. A CDN is not automatically a WAF, although some providers offer WAF functionality as a separate or integrated service.
 
 ---
 
@@ -214,13 +213,13 @@ Database returns data
 Backend builds response and sends back to browser
 ```
 
-> **SQL Injection** is the most critical database attack, it exploits unsanitised user input sent directly into SQL queries.
+SQL injection can occur when an application incorporates untrusted input into SQL statements in a way that allows the input to alter query structure. Parameterized queries are the primary defence for user-supplied values; input filtering alone is not a reliable substitute.
 
 ---
 
 ## 8. WAF, Web Application Firewall
 
-A **WAF (Web Application Firewall)** sits between the internet and your web server, inspecting every HTTP request and blocking malicious ones before they reach the application.
+A **WAF (Web Application Firewall)** is deployed in front of or alongside a web application to inspect HTTP traffic and apply rules intended to detect or block selected application-layer attacks. It may not inspect every request in every architecture, and it cannot reliably block all malicious activity.
 
 ```
 Internet ──► WAF (inspects traffic) ──► Web Server
@@ -235,8 +234,8 @@ Internet ──► WAF (inspects traffic) ──► Web Server
 **What a WAF does:**
 
 **Function:** **Filters requests**; **Description:** Inspects headers, cookies, query strings, and body.
-**Function:** **Blocks known attacks**; **Description:** Uses rules to detect SQLi, XSS, CSRF, and more.
-**Function:** **Rate limiting**; **Description:** Blocks IPs sending too many requests (DDoS protection).
+**Function:** **Attack detection and filtering**; **Description:** Uses rules and other detection methods to identify some patterns associated with attacks such as SQL injection and cross-site scripting. A WAF is not a complete defence against these vulnerabilities and does not replace secure application code or dedicated CSRF protections.
+**Function:** **Rate limiting**; **Description:** Can restrict requests that exceed configured thresholds. Rate limiting may reduce some abusive traffic but is not, by itself, comprehensive DDoS protection.
 **Function:** **Geo-blocking**; **Description:** Can block traffic from specific countries.
 **Function:** **Logging**; **Description:** Records all traffic for analysis and incident response.
 
@@ -248,7 +247,7 @@ Internet ──► WAF (inspects traffic) ──► Web Server
 
 **Popular WAFs:** Cloudflare WAF, AWS WAF, ModSecurity, Imperva
 
-> A WAF is your **last line of defence** before a malicious request reaches your application code.
+A WAF is one layer in a defence-in-depth strategy. It should complement secure coding, authentication and authorisation controls, patching, monitoring, and other network and application protections.
 
 ---
 
@@ -299,22 +298,22 @@ You type https://www.example.com
 ## 10. Study Checklist
 
 **DNS**
-[ ] Explain the full DNS resolution journey; [ ] Know A, MX, TXT, and CNAME records; [ ] Understand TTL and caching.
+I use this section to review DNS resolution, common DNS record types, TTL, and caching.
 
 **URLs**
-[ ] Label every part of a URL; [ ] Know the difference between HTTP and HTTPS; [ ] Recognise URL-based attacks (phishing, open redirect).
+I use this section to review URL components, HTTP and HTTPS, and common URL-related attack patterns.
 
 **HTTP**
-[ ] Know all HTTP methods; [ ] Memorise key status codes; [ ] Understand GET vs POST and cookies.
+I use this section to review HTTP methods, status codes, GET and POST behavior, and cookie handling.
 
 **Websites**
-[ ] Know the roles of HTML, CSS, and JavaScript; [ ] Understand static vs dynamic websites; [ ] Explain how a login and session works.
+I use this section to review front-end technologies, static and dynamic websites, and application sessions.
 
 **Infrastructure**
-[ ] Explain what a load balancer does and why it is needed; [ ] Understand how a CDN improves speed and security; [ ] Know the difference between SQL and NoSQL databases; [ ] Explain what a WAF is and how it differs from a regular firewall.
+I use this section to review load balancing, CDN behavior, relational and non-relational databases, and the role of a WAF.
 
 **Practical (Kali Linux)**
-[ ] Use `nslookup` and `dig` for DNS lookups; [ ] Intercept HTTP requests using Burp Suite; [ ] Inspect website requests using browser DevTools (F12); [ ] Practice web fundamentals rooms on TryHackMe.
+I use this section to review DNS lookups with `nslookup` and `dig`, HTTP inspection with Burp Suite, browser developer tools, and further authorised web fundamentals practice.
 
 ---
 
