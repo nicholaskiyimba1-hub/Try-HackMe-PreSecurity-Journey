@@ -19,13 +19,7 @@ The practical exercise involved investigating a second-hand Ubuntu machine to id
 
 After completing this room, I can:
 
-- Explain the role of an operating system.
-- Describe the difference between Kernel Space and User Space.
-- Identify the major responsibilities of an operating system.
-- Differentiate between GUI and CLI interaction.
-- Recognize different operating system families and their use cases.
-- Gather system information using graphical tools.
-- Navigate the Linux filesystem to locate information.
+Explain the role of an operating system.; Describe the difference between Kernel Space and User Space.; Identify the major responsibilities of an operating system.; Differentiate between GUI and CLI interaction.; Recognize different operating system families and their use cases.; Gather system information using graphical tools.; Navigate the Linux filesystem to locate information.
 
 ---
 
@@ -37,10 +31,7 @@ Instead of applications communicating directly with the CPU, memory, storage, an
 
 Without an operating system:
 
-- Applications would compete for hardware resources.
-- Memory corruption would become common.
-- Devices would require application-specific control.
-- Security and user management would be nearly impossible.
+Applications would compete for hardware resources.; Memory corruption would become common.; Devices would require application-specific control.; Security and user management would be nearly impossible.
 
 ---
 
@@ -52,11 +43,7 @@ The kernel is the most privileged part of the operating system.
 
 Responsibilities include:
 
-- CPU management
-- Memory management
-- Device communication
-- File system operations
-- Process scheduling
+CPU management; Memory management; Device communication; File system operations; Process scheduling.
 
 The kernel has unrestricted access to hardware.
 
@@ -70,11 +57,7 @@ Programs cannot directly access hardware.
 
 Whenever an application needs to:
 
-- Read a file
-- Save data
-- Connect to a network
-- Play audio
-- Access storage
+Read a file; Save data; Connect to a network; Play audio; Access storage.
 
 it performs a **system call**, requesting the kernel to perform the operation.
 
@@ -88,10 +71,7 @@ This separation improves stability and security because one faulty application c
 
 Responsible for:
 
-- Creating processes
-- Scheduling CPU time
-- Terminating processes
-- Supporting multitasking
+Creating processes; Scheduling CPU time; Terminating processes; Supporting multitasking.
 
 Example:
 
@@ -103,10 +83,7 @@ Running a browser, music player, and terminal simultaneously.
 
 Responsible for:
 
-- Allocating RAM
-- Protecting process memory
-- Reclaiming unused memory
-- Using virtual memory when RAM is low
+Allocating RAM; Protecting process memory; Reclaiming unused memory; Using virtual memory when RAM is low.
 
 ---
 
@@ -114,11 +91,7 @@ Responsible for:
 
 Responsible for:
 
-- Organizing files
-- Managing directories
-- File permissions
-- Metadata
-- Storage allocation
+Organizing files; Managing directories; File permissions; Metadata; Storage allocation.
 
 Example:
 
@@ -130,10 +103,7 @@ Creating folders and saving documents.
 
 Responsible for:
 
-- User accounts
-- Authentication
-- Permissions
-- Access control
+User accounts; Authentication; Permissions; Access control.
 
 Example:
 
@@ -145,9 +115,7 @@ Each user only accesses files they are authorized to use.
 
 Responsible for:
 
-- Loading drivers
-- Managing peripherals
-- Hardware abstraction
+Loading drivers; Managing peripherals; Hardware abstraction.
 
 Example:
 
@@ -161,11 +129,7 @@ The operating system provides several built-in security mechanisms.
 
 These include:
 
-- Authentication
-- Authorization
-- Permission management
-- Process isolation
-- Protection of critical system files
+Authentication; Authorization; Permission management; Process isolation; Protection of critical system files.
 
 Security begins with the operating system before additional tools such as antivirus software are installed.
 
@@ -177,16 +141,11 @@ Security begins with the operating system before additional tools such as antivi
 
 Uses:
 
-- Windows
-- Icons
-- Menus
-- Mouse interaction
+Windows; Icons; Menus; Mouse interaction.
 
 Advantages:
 
-- Easy to learn
-- Visual navigation
-- Beginner friendly
+Easy to learn; Visual navigation; Beginner friendly.
 
 ---
 
@@ -196,10 +155,7 @@ Uses text commands.
 
 Advantages:
 
-- Faster
-- More precise
-- Scriptable
-- Preferred for administration and cybersecurity work
+Faster; More precise; Scriptable; Preferred for administration and cybersecurity work.
 
 As I continue through TryHackMe, I expect to spend significantly more time working in the CLI.
 
@@ -207,13 +163,11 @@ As I continue through TryHackMe, I expect to spend significantly more time worki
 
 # Types of Operating Systems
 
-| Type | Typical Use |
-|-------|-------------|
-| Desktop | Personal computing |
-| Server | Hosting services and infrastructure |
-| Mobile | Smartphones and tablets |
-| Embedded | IoT devices, routers, vehicles |
-| Virtual / Cloud | Virtual machines and cloud infrastructure |
+**Type:** Desktop; **Typical Use:** Personal computing.
+**Type:** Server; **Typical Use:** Hosting services and infrastructure.
+**Type:** Mobile; **Typical Use:** Smartphones and tablets.
+**Type:** Embedded; **Typical Use:** IoT devices, routers, vehicles.
+**Type:** Virtual / Cloud; **Typical Use:** Virtual machines and cloud infrastructure.
 
 ---
 
@@ -221,35 +175,23 @@ As I continue through TryHackMe, I expect to spend significantly more time worki
 
 ## Desktop
 
-- Windows
-- macOS
-- Linux
+Windows; macOS; Linux.
 
 ## Server
 
-- Ubuntu Server
-- Debian
-- Red Hat
-- Windows Server
+Ubuntu Server; Debian; Red Hat; Windows Server.
 
 ## Mobile
 
-- Android
-- iOS
+Android; iOS.
 
 ## Embedded
 
-- OpenWrt
-- Ubuntu Core
-- FreeRTOS
-- QNX
+OpenWrt; Ubuntu Core; FreeRTOS; QNX.
 
 ## Cloud
 
-- Ubuntu LTS
-- Amazon Linux
-- Alpine Linux
-- Rocky Linux
+Ubuntu LTS; Amazon Linux; Alpine Linux; Rocky Linux.
 
 ---
 
@@ -259,21 +201,15 @@ Using the provided Ubuntu virtual machine, I gathered system information through
 
 I successfully identified:
 
-- Ubuntu MATE version
-- Installed memory
-- File system type
-- Existing user accounts
-- Contents of a user's Documents directory
+Ubuntu MATE version; Installed memory; File system type; Existing user accounts; Contents of a user's Documents directory.
 
 ### Information Retrieved
 
-| Item | Result |
-|------|--------|
-| Ubuntu Version | 1.26.2 |
-| Memory | 1.9 GiB |
-| Root Filesystem | ext4 |
-| User Directories | 3 |
-| Flag | THM{new_pc_for_free!} |
+**Item:** Ubuntu Version; **Result:** 1.26.2.
+**Item:** Memory; **Result:** 1.9 GiB.
+**Item:** Root Filesystem; **Result:** ext4.
+**Item:** User Directories; **Result:** 3.
+**Item:** Flag; **Result:** THM{new_pc_for_free!}.
 
 ---
 
@@ -311,15 +247,7 @@ This room established foundational concepts that appear throughout cybersecurity
 
 Understanding operating systems is critical for:
 
-- Linux administration
-- Windows administration
-- Privilege escalation
-- Malware analysis
-- Digital forensics
-- Incident response
-- Process analysis
-- Memory forensics
-- File system investigations
+Linux administration; Windows administration; Privilege escalation; Malware analysis; Digital forensics; Incident response; Process analysis; Memory forensics; File system investigations.
 
 Many attack techniques ultimately target operating system components, making this knowledge essential before studying offensive or defensive security.
 
@@ -327,12 +255,7 @@ Many attack techniques ultimately target operating system components, making thi
 
 # Key Takeaways
 
-- The operating system coordinates all hardware and software activity.
-- The kernel has full hardware privileges while applications operate in User Space.
-- Operating systems manage processes, memory, files, users, and hardware.
-- GUI simplifies interaction, while CLI provides greater control and efficiency.
-- Linux, Windows, macOS, Android, and embedded operating systems are designed for different environments.
-- Basic system investigation skills are essential for cybersecurity professionals.
+The operating system coordinates all hardware and software activity.; The kernel has full hardware privileges while applications operate in User Space.; Operating systems manage processes, memory, files, users, and hardware.; GUI simplifies interaction, while CLI provides greater control and efficiency.; Linux, Windows, macOS, Android, and embedded operating systems are designed for different environments.; Basic system investigation skills are essential for cybersecurity professionals.
 
 ---
 
