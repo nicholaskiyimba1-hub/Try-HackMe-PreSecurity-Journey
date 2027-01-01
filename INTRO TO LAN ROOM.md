@@ -104,7 +104,7 @@ In a **ring topology**, devices are connected directly to one another in a loop.
 
 Data travels around the ring until it reaches the intended device.
 
-One interesting thing I learned is that devices can forward data received from another device, but if they have their own data to send, they send their own data first.
+In a token-passing ring design, a device normally transmits when it receives the token and has data to send. The exact access method depends on the ring technology; it is not a general rule that a device forwards received data and then gives priority to its own data.
 
 ### Advantages
 
@@ -143,7 +143,7 @@ Switches can have different numbers of ports, such as:
 
 A switch keeps track of which devices are connected to which ports.
 
-When it receives a packet, it can forward that packet toward the intended device rather than simply sending it to every connected port.
+When it receives an Ethernet frame, it learns source MAC addresses and uses its MAC address table to forward the frame through the appropriate port when the destination is known. If the destination is unknown or the frame is a broadcast, the switch may flood it to other ports in the relevant VLAN.
 
 This reduces unnecessary network traffic.
 
@@ -356,7 +356,7 @@ Guest Network
        |---- Guest Wi-Fi
 ```
 
-This separation reduces the need for guest devices to be directly connected to sensitive internal systems.
+Separating guest and employee devices into different subnets or VLANs can reduce direct connectivity between them. The separation must be supported by appropriate routing and firewall or access-control rules; subnetting alone does not prevent communication between the networks.
 
 ### Task Answers
 
