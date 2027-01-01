@@ -29,9 +29,7 @@ An operating system acts as the bridge between hardware and software.
 
 Instead of applications communicating directly with the CPU, memory, storage, and peripherals, they request services from the operating system. The OS manages these requests, allocates resources, prevents conflicts, and enforces security.
 
-Without an operating system:
-
-Applications would compete for hardware resources.; Memory corruption would become common.; Devices would require application-specific control.; Security and user management would be nearly impossible.
+Without an operating system, applications would need to manage hardware resources and device interactions much more directly. Resource coordination, process isolation, file management, and access control would be substantially harder to implement consistently. This does not mean memory corruption would automatically occur, but the system would lack many protections and abstractions normally provided by an OS.
 
 ---
 
@@ -205,7 +203,7 @@ Ubuntu MATE version; Installed memory; File system type; Existing user accounts;
 
 ### Information Retrieved
 
-**Item:** Ubuntu Version; **Result:** 1.26.2.
+**Item:** MATE Desktop Environment Version; **Result:** 1.26.2.
 **Item:** Memory; **Result:** 1.9 GiB.
 **Item:** Root Filesystem; **Result:** ext4.
 **Item:** User Directories; **Result:** 3.
@@ -255,7 +253,7 @@ Many attack techniques ultimately target operating system components, making thi
 
 # Key Takeaways
 
-The operating system coordinates all hardware and software activity.; The kernel has full hardware privileges while applications operate in User Space.; Operating systems manage processes, memory, files, users, and hardware.; GUI simplifies interaction, while CLI provides greater control and efficiency.; Linux, Windows, macOS, Android, and embedded operating systems are designed for different environments.; Basic system investigation skills are essential for cybersecurity professionals.
+The operating system coordinates all hardware and software activity.; The kernel operates with elevated privileges, while ordinary applications run in User Space and request privileged services through system calls.; Operating systems manage processes, memory, files, users, and hardware.; GUI simplifies interaction, while CLI provides greater control and efficiency.; Linux, Windows, macOS, Android, and embedded operating systems are designed for different environments.; Basic system investigation skills are essential for cybersecurity professionals.
 
 ---
 
