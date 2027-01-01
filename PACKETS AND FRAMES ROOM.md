@@ -1,85 +1,51 @@
-# PACKETS AND FRAMES WRITEUP
+# Packets and Frames
 
-## DEFINITION
+## Introduction
 
-Paclets and frames refer to small pieces of data that can be sent and reasssembled at the destination computer to form a large piece of data.
+Packets and frames are units of data used at different layers of network communication. Applications generate data, transport protocols organize it for communication between processes, IP packages it for delivery between hosts, and link-layer protocols place it into frames for transmission across a local network link.
 
-This is simply done by puttung the frame inside the packet. The main reason as to why this is done is because it the most efficient way to transfer large amonunts of data which done thruogh the spiting of the dsta into small pieces called packets.
-A packet contains the Header which holds the,
-**PACKETS**
+A packet is not simply a frame placed inside another packet. More precisely, an IP packet is carried inside a data-link frame on a particular network link. As data moves through the network stack, each layer adds its own header and, in some cases, a trailer. This process is called encapsulation. The receiving system performs decapsulation to interpret and remove the protocol information.
 
-packet's time to live (prevents the packet from clogging up the network)
+## IP Packets
 
-The check sum which provides the integrity checking for for the protocols like the TCP/IP.If this data was changed, the value will be different from what was expected and therefore corrupt.
+An IPv4 packet header contains fields that help routers and receiving systems handle the packet. Important fields include the source IP address, destination IP address, and Time to Live (TTL). The TTL is reduced by routers as the packet is forwarded. When it reaches zero, the packet is discarded to prevent it from circulating indefinitely.
 
-The source IP  Address, which is the device  IP address wheere the data is coing from so the packets knows whee to return to.
+The IPv4 header also includes a header checksum, which checks the IPv4 header for corruption. It does not provide a checksum for the entire packet payload. TCP and UDP have their own checksum mechanisms for their respective segments or datagrams. A checksum can help detect accidental corruption, but it is not a cryptographic integrity mechanism and does not protect against deliberate modification.
 
-The destination IP Address, which is the device IP  where the packet is going. this keps the packet knowing where is heading.
+The source IP address identifies the sending host at the IP layer, while the destination IP address identifies the intended destination. Routers use the destination IP address to make forwarding decisions. The source address is not simply an address that tells the packet where to return; it is part of the packet's addressing information and can be affected by mechanisms such as Network Address Translation.
 
-**FRAME,** 
+## Ethernet Frames
 
-This contains the source MAC Address ( identifies the evice from which the packet packet is coming.
+A frame is a data unit at the data-link layer. In an Ethernet frame, the header includes source and destination MAC addresses, and the frame also contains a type or length field. A Frame Check Sequence (FCS) at the end of the frame is used for error detection on the Ethernet link.
 
-                         Destination MAC Address ( identifies the device to which the packet is heading.)
+The destination MAC address is used to deliver the frame on the local network segment. If a host needs to send an IP packet to a destination on another network, it normally sends the frame to the MAC address of its default gateway. The router then forwards the IP packet using a new frame on the next link. The link-layer addresses can therefore change at each routed hop, while the source and destination IP addresses generally remain the same unless a network function such as NAT modifies them.
 
-## TCP ( TRANSMISSION CONTROL PROTOCOL)
+## TCP/IP Model
 
-This consists of layers similar to the OSI Model. **These layers include;** 
+The TCP/IP model is commonly described using four layers: application, transport, internet, and network access. It is a practical model for the protocol suite used on the Internet.
 
-Application layer
+The application layer includes protocols such as HTTP, DNS, and SMTP. The transport layer includes TCP and UDP. The internet layer includes IP and related protocols used for addressing and routing. The network access layer covers the local-link and physical transmission functions needed to move data over the current network.
 
-Transport layer
+As data travels down the stack, each layer encapsulates the data from the layer above. At the destination, the receiving system decapsulates it as the data moves upward.
 
-Internet layer 
+## TCP and the Three-Way Handshake
 
-Network interface layer.
+TCP is a connection-oriented transport protocol. Before normal data transfer begins, the two endpoints usually establish a connection using a three-way handshake. This exchange synchronizes initial sequence numbers and confirms that both endpoints can communicate.
 
-As the piece of data of travels through these layers, data is added to each layer, a process caled encapsulation and the vise versa is decapsulation
+The first message is a SYN segment sent by the client to request a connection and provide its initial sequence number. The server responds with a SYN-ACK segment, acknowledging the client's SYN and providing its own initial sequence number. The client then sends an ACK segment acknowledging the server's SYN. After this exchange, the TCP connection is established and application data can be transferred.
 
-TCP garantees that any data sent will be recieved onthe other end, a process called **The three way handshake**
+TCP uses sequence numbers to identify byte positions in the stream and acknowledgements to indicate the next byte expected. An ACK is not simply confirmation that an entire series of packets has been received; it acknowledges data up to a particular point in the byte stream. TCP can retransmit data when acknowledgements are not received as expected.
 
-## THE THREE WAY HANDSHAKE
+TCP uses flags for connection management. SYN is used during connection establishment. FIN is used to close a connection gracefully when an endpoint has finished sending data. RST is used to reset a connection abruptly. TCP does not use a separate generic DATA flag to identify ordinary application data; data is carried in TCP segments alongside the relevant control flags.
 
-This refers to the process used to establish a connection between 2 devices
+## Ports
 
-**Below are messages used during the 3 way handshake**
+A port number identifies a transport-layer endpoint associated with an application or service on a host. TCP and UDP each have a 16-bit port-number space, from 0 through 65535. The commonly used port ranges are system ports from 0 through 1023, user or registered ports from 1024 through 49151, and dynamic or private ports from 49152 through 65535. Port assignments are conventions and do not prove which service is actually running on a particular port.
 
-**SYN MESSAGE**
+Some common examples include FTP control on TCP port 21, SSH on TCP port 22, HTTP commonly on TCP port 80, HTTPS commonly on TCP port 443, SMB on TCP port 445, and Remote Desktop Protocol commonly on TCP port 3389. Modern HTTP/3 uses QUIC over UDP, normally on port 443. The service and transport protocol should both be considered when interpreting a port.
 
-This is the  initial packet sent during the handshake to initiate the connection between the cleint and the reciever and snycronise the 2 devices together.
+## What I Learned
 
-**SYN/ACK MESSAGE**
+The important distinction is that packets and frames belong to different layers and have different addressing roles. IP addresses support communication between hosts across networks, while MAC addresses support delivery over a local link. TCP provides a reliable, ordered byte stream using sequence numbers, acknowledgements, and retransmissions, while UDP provides datagram transport without those built-in reliability features.
 
-This the packet send fromt the reciever to the client acknowledging the connection and snycronisation between the 2 devices.
-
-**ACK MESSAGE**
-
-This message is either used by the client or the server to acknowledge that a series of messages or packets have been sent and recieved succesfully
-
-**DATA MESSAGE**
-
-Once the connection has been established, the data is sen via the DATA message.
-
-**FIN MESSAGE**
-
-This packet is used to cleanly close the connection after it has been complete.
-
-**RST MESSAGE**
-
-This message abruptly ends the connection which means that there was some sort of a problem that occured during the process.
-
-## PORTS
-
-This refers to the places on the computer where we can send and recive data. In computing, ports are numerical values between **0 and 65,535**
-
-Also note that ports from **0 to 1024** are known as **common ports**
-
-**SOME OF THE PORTS ARE SHOWN BELOW**
-
-****PROTOCOL**:** **File Transfer Protocol (FTP)**; ****PORT**:** 21; ****DESCRIPTION**:** This this protocol is uesed by file sharing applications built on a client server model meaning you can download files from a central location.
-****PROTOCOL**:** **Secure Shell(SSH)**; ****PORT**:** 22; ****DESCRIPTION**:** This protocol is used to securely log in to sysstem via a text based interface for management..
-****PROTOCOL**:** **Hyper Text Transfer Prptocol (HTTP)**; ****PORT**:** 80; ****DESCRIPTION**:** This protocol powers the World Wide Web. Your web browser uses this protocol to downlod text, images, and videos of web pages..
-****PROTOCOL**:** **Hyper Text Transfer Protocol Secure (HTTPS)**; ****PORT**:** 443; ****DESCRIPTION**:** This protoco does exactly as the above, however, securely using encryption..
-****PROTOCOL**:** **Server Message Block (SMB)**; ****PORT**:** 445; ****DESCRIPTION**:** This protocol is similar to the file transfer protocol (FTP) However, for it it allows to share devices forexamle printers..
-****PROTOCOL**:** **Remote Desktop Protocol (RDP)**; ****PORT**:** 3389; ****DESCRIPTION**:** This protocol is a secure means of logging into a system using Visual Desktop Interface.(As opposed to the text based limitations of SSH).
-
+Understanding encapsulation, IP packet fields, Ethernet frame addressing, TCP connection establishment, and port numbers gives me a clearer picture of how data moves from an application on one host to an application on another.
