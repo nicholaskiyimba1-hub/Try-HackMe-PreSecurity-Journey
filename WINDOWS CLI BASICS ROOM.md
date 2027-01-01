@@ -59,9 +59,9 @@ dir
 
 The command displays:
 
-Files; Directories; File sizes; Creation dates; Available storage.
+Files; Directories; File sizes; Date and time information, normally showing the last modification time; Available free space.
 
-This is the Windows equivalent of Linux's `ls` command.
+This provides a directory listing similar in purpose to Linux's `ls` command, although the available options and output format differ.
 
 ---
 
