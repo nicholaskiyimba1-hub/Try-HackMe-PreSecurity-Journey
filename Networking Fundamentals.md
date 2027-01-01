@@ -27,7 +27,7 @@ A network is a group of interconnected devices that communicate to share data an
 ---
 
 ### 2. IP Addressing
-Each device on a network has a unique IP address used for identification and communication.
+An IP address identifies a network interface within the addressing scope in which it is used. Addresses must be unique within the relevant network or routing domain at a given time, but private IP addresses can be reused independently in different private networks.
 
 Example: 192.168.1.1; Enables devices to send and receive data.
 
@@ -92,7 +92,7 @@ A LAN (Local Area network ) refers to the type of network that is organised a ar
 
 A Network Topology;
 
-A network topology refers to the physical arrangement of computers on a network.
+A network topology describes how devices and links are arranged. It can refer to the physical layout of cables and equipment or the logical paths that data follows.
 
 There are many diferent network toplogies used in various organisations.these include;
 
@@ -122,8 +122,7 @@ The advatage they have is that if one single node gets a problem or breaks down,
 Mesh topology
 
 This refers to the tpye of network topology where where nodes or he computers a arranged in form of a mesh.
-With topology,every node interconnected to another node meanig each node has the ability to send and recieve data to each and every node on the network.
-this kind of topoogy cant easily breakdown simply because one brokeen node can't affect the other nodes on the network.
+In a full mesh topology, each node has a direct link to every other node. A partial mesh connects only selected nodes with multiple paths. Mesh designs can provide redundancy, but their resilience depends on the actual links and devices present; a failed node or link can still affect the traffic that depends on it.
 
 SWITCH
 
@@ -280,13 +279,13 @@ IPv4 addresses contain four octets.; Each octet ranges from 0 to 255.; IP addres
 
    The host address identifies the specific device on the subnet represented by a number.e.g device will have a netwok address of 192.168.1.1 with that last one on the IP as the host address. forexample 192.168.1.100
 
-  The default gateway is a special address hat is used  to send information to another network.Any data that needs to  go to anoter device hat is not on the same network i.e 192.168.1.1 will sent to this device by either using the first or last host address in the net work that is eiher 1 or 254. e.g 192.168.1.254
+  The default gateway is the next-hop router that a host uses when it needs to send traffic to a destination outside its local subnet. Its address must be reachable on the local link, but it is not required to use the first or last usable host address. The actual gateway address is chosen by the network administrator.
 
-  The broadcast address is that very last number onthe ip address forexample 192.168.1.255, the 255 is the broadcast address and it it is used to send data to all devices on the network at the same time.
+  For a conventional IPv4 subnet such as `192.168.1.0/24`, `192.168.1.255` is the directed broadcast address and can be used to address all hosts on that subnet. The broadcast address is determined by the subnet prefix; it is not always an address ending in `.255`, and special prefixes such as `/31` and `/32` have different rules.
 
   ARP (ADDRESS RESOLUTION PROTOCOL)
   
-  This refers to a  protocal that keeps devices speaking the same the same language such they can understand each other.
+  ARP (Address Resolution Protocol) is used on IPv4 local networks to resolve a next-hop IPv4 address to a link-layer MAC address. It does not translate between different network protocols or make devices speak the same language.
 
   itworks thisway,
 
