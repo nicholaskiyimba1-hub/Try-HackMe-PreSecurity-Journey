@@ -12,9 +12,7 @@ This was the first room I completed in the Computer Fundamentals module. Before 
 
 ## What I Learned
 
-* How to recognize the core building blocks of a computer system
-* The function of each component
-* The boot sequence a computer goes through before it becomes usable
+How to recognize the core building blocks of a computer system; The function of each component; The boot sequence a computer goes through before it becomes usable.
 
 ## Core Components
 
