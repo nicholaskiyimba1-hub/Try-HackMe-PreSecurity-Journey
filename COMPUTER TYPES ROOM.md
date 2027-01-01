@@ -12,20 +12,16 @@ This room followed on from Inside a Computer System and moved from what makes up
 
 ## What I Learned
 
-* How to identify and distinguish between computers I use directly, such as laptops and smartphones
-* How to identify computers I use indirectly, such as servers, IoT devices, and embedded systems
-* What makes each type suited to its specific purpose
+How to identify and distinguish between computers I use directly, such as laptops and smartphones; How to identify computers I use indirectly, such as servers, IoT devices, and embedded systems; What makes each type suited to its specific purpose.
 
 ## The Computers You Sit In Front Of
 
 The room introduced four computer types that can look similar but serve very different purposes.
 
-| Computer Type | Screen and Keyboard | Main Purpose |
-|---|---|---|
-| Laptop | Yes | Portable everyday computing |
-| Desktop | Yes | Sustained performance at a fixed location |
-| Workstation | Yes | Precision and reliability for professional tasks |
-| Server | No | Providing services to many users over a network |
+**Computer Type:** Laptop; **Screen and Keyboard:** Yes; **Main Purpose:** Portable everyday computing.
+**Computer Type:** Desktop; **Screen and Keyboard:** Yes; **Main Purpose:** Sustained performance at a fixed location.
+**Computer Type:** Workstation; **Screen and Keyboard:** Yes; **Main Purpose:** Precision and reliability for professional tasks.
+**Computer Type:** Server; **Screen and Keyboard:** No; **Main Purpose:** Providing services to many users over a network.
 
 Going through the story, I picked up why each of these exists rather than just memorizing the table.
 
@@ -41,12 +37,10 @@ A server has no screen or keyboard at all. It runs continuously and answers requ
 
 The second half of the room covered computers I do not interact with directly.
 
-| Type | What It Is | Examples |
-|---|---|---|
-| Smartphone | Pocket-sized computer optimized for battery life and connectivity | iPhone, Android phone |
-| Tablet | Touch-first computer with a larger screen | iPad, drawing tablet |
-| IoT device | Network-connected device with a single purpose | Thermostat, smart doorbell, fitness tracker |
-| Embedded computer | Computer built into another device | Coffee maker controller, automatic door sensor, lamp dimmer chip |
+**Type:** Smartphone; **What It Is:** Pocket-sized computer optimized for battery life and connectivity; **Examples:** iPhone, Android phone.
+**Type:** Tablet; **What It Is:** Touch-first computer with a larger screen; **Examples:** iPad, drawing tablet.
+**Type:** IoT device; **What It Is:** Network-connected device with a single purpose; **Examples:** Thermostat, smart doorbell, fitness tracker.
+**Type:** Embedded computer; **What It Is:** Computer built into another device; **Examples:** Coffee maker controller, automatic door sensor, lamp dimmer chip.
 
 The distinction that stood out most to me was IoT versus embedded computing. Both can be small and single-purpose, but the difference comes down to connectivity. An IoT device connects to a network to report data or receive commands. An embedded computer might not connect to anything at all, it just does its job inside the machine, sometimes for years without anyone noticing it is there. The example of the automatic door sensor detecting movement and signaling the motor to open made this click for me, since that is something I walk past daily without a second thought.
 
@@ -54,9 +48,7 @@ The distinction that stood out most to me was IoT versus embedded computing. Bot
 
 By the end of the room, the key idea tied everything together for me: every computer design is a trade-off.
 
-* Mobility costs power, so smaller and more portable computers must sacrifice sustained performance.
-* Reliability costs money, which is why servers and critical systems use redundancy such as extra power supplies and disks to avoid failure.
-* Purpose shapes everything. I touch a phone directly, I ask a server for information without seeing it, and an IoT device works quietly in the background without demanding attention.
+Mobility costs power, so smaller and more portable computers must sacrifice sustained performance.; Reliability costs money, which is why servers and critical systems use redundancy such as extra power supplies and disks to avoid failure.; Purpose shapes everything. I touch a phone directly, I ask a server for information without seeing it, and an IoT device works quietly in the background without demanding attention.
 
 There is no single best computer, only the right tool for the job.
 
