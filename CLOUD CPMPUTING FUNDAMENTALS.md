@@ -22,9 +22,7 @@ Cloud computing did not appear overnight. It is the result of years of businesse
 
 ## Why the Cloud Is So Widely Used
 
-The cloud was built to fix the same old problems: limited capacity, high cost, and slow growth. These are the benefits I want to remember clearly, since they are the kind of thing that shows up directly in exam questions:
-
-**Scalability:** I can scale my application up or down easily as demand changes.; **On-demand self-service:** I can create or remove servers and storage instantly, with no waiting for physical hardware.; **Pay only for what you use:** I get charged based on actual usage, not a big upfront cost.; **Security:** The cloud provider protects the underlying infrastructure with strong security measures.; **High availability:** My application keeps running even if part of the system fails.; **Global access:** Users anywhere in the world can reach my application.
+The cloud can address problems such as limited capacity, high upfront hardware costs, and slow deployment. Its benefits include scalability, on-demand self-service, usage-based pricing, access to provider security capabilities, options for high availability, and access to geographically distributed infrastructure. These benefits depend on how the services are designed and configured. Usage-based pricing does not mean every resource is free when idle; storage, reserved capacity, data transfer, and other services can still incur charges. A cloud provider secures the underlying cloud infrastructure, while the customer remains responsible for many aspects of security in the services and workloads they configure. High availability also requires appropriate architecture, redundancy, monitoring, and recovery planning; it is not guaranteed merely by moving an application to the cloud.
 
 In simple terms, the cloud makes IT resources flexible, cost-effective, and easier to manage.
 
@@ -54,7 +52,7 @@ Seeing real examples made this stick better for me than just reading definitions
 
 **Netflix** runs its whole platform on AWS so it can scale globally and stream reliably to millions of people at once.; **Spotify** uses the cloud to manage millions of songs and users, scaling fast whenever new music or features launch.; **Instagram** relies on the cloud to store huge amounts of photos and videos and deliver them quickly worldwide.; **Online stores** use the cloud to absorb traffic spikes during events like Black Friday, without needing to own permanent extra infrastructure all year round.
 
-The common thread across all of these: the cloud lets them scale easily, cut costs, stay reliable, and spend their time improving their product instead of managing physical hardware.
+These examples illustrate how cloud services can support scaling and global delivery. The actual infrastructure used by each company can change over time, and cloud adoption does not automatically reduce cost or guarantee reliability.
 
 ## Hands On Practice: Deploying My Own Cloud Environment
 
