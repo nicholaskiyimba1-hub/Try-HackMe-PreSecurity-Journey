@@ -4,7 +4,7 @@ This refers to a set of rules used for communication with the web servers for tr
 
 ## HTTPS (HYPER TEXT TRANSFER PROTOCOL SECURE)
 
-This is the secure version of the **HTTP** through encryption. On top of  providing a secure connection, it also provides assurenece that the user is accessing the actual requsted page.
+HTTPS is HTTP carried over Transport Layer Security (TLS). TLS protects the confidentiality and integrity of data in transit and helps the browser authenticate the server when certificate and hostname checks succeed. HTTPS does not prove that a website is trustworthy or free from vulnerabilities.
 
 # 🔗 URLs, Uniform Resource Locators
 
@@ -32,12 +32,12 @@ Protocol Subdomain Domain Port Path         Query        Fragment
 ```
 
 **Part:** **Protocol**; **Example:** `https://`; **Purpose:** How to communicate with the server.
-**Part:** **Subdomain**; **Example:** `www.`; **Purpose:** Which section or server of the site.
+**Part:** **Subdomain**; **Example:** `www.`; **Purpose:** A label within the hostname. It does not necessarily identify a separate physical server.
 **Part:** **Domain**; **Example:** `tryhackme.com`; **Purpose:** The main registered address.
 **Part:** **Port**; **Example:** `:443`; **Purpose:** Which door to connect through.
 **Part:** **Path**; **Example:** `/room/dns`; **Purpose:** Which specific page or resource.
 **Part:** **Query**; **Example:** `?search=dns&page=2`; **Purpose:** Extra filters sent to the server.
-**Part:** **Fragment**; **Example:** `#results`; **Purpose:** Jump to a section within the page (browser only).
+**Part:** **Fragment**; **Example:** `#results`; **Purpose:** Identifies a location or resource fragment handled by the browser. It is generally not sent to the server in the HTTP request.
 
 ---
 
@@ -77,10 +77,10 @@ Start with `?` and pass extra data to the server.
 
 ```
 HTTP  → Data travels in PLAINTEXT → vulnerable to interception
-HTTPS → Data is ENCRYPTED with TLS → safe for sensitive data
+HTTPS → HTTP is protected by TLS in transit when the connection and certificate validation are correctly configured
 ```
 
-> Always look for HTTPS and the padlock icon. HTTP is a red flag in cybersecurity.
+A secure-connection indicator means the browser has established a TLS-protected connection. It does not establish that the website itself is legitimate or safe; phishing sites can also use HTTPS.
 
 ---
 
@@ -96,13 +96,13 @@ HTTPS → Data is ENCRYPTED with TLS → safe for sensitive data
 
 ## Study Checklist
 
-[ ] Be able to label every part of a URL; [ ] Know the difference between HTTP and HTTPS; [ ] Understand what ports are and why they matter; [ ] Recognise common URL-based attack patterns; [ ] Practice inspecting URLs on TryHackMe rooms.
+I use this section to review URL components, distinguish HTTP from HTTPS, understand common ports, recognise URL-related attack patterns, and practise inspecting URLs in authorised TryHackMe exercises.
 
 ---
 
 # 📡 Making a Request, HTTP Requests & Responses
 
-**Author:** Nicholas Ssemakula | BSc Cybersecurity & Digital Forensics, Nkumba University
+**Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics, Nkumba University
 **Topic:** HTTP Request & Response Cycle
 **Source:** TryHackMe + Personal Study Notes
 **Last Updated:** June 2026
@@ -179,7 +179,7 @@ Set-Cookie: session=abc123; HttpOnly
 
 **Range:** **2xx**; **Meaning:** Success.
 **Range:** **3xx**; **Meaning:** Redirect.
-**Range:** **4xx**; **Meaning:** Client error (your fault).
+**Range:** **4xx**; **Meaning:** Client error, such as a malformed request or an access problem. It is not necessarily the user's fault.
 **Range:** **5xx**; **Meaning:** Server error (server's fault).
 
 ### Most Important Ones
@@ -189,7 +189,7 @@ Set-Cookie: session=abc123; HttpOnly
 **Code:** **301**; **Meaning:** Moved Permanently.
 **Code:** **302**; **Meaning:** Temporary Redirect.
 **Code:** **400**; **Meaning:** Bad Request.
-**Code:** **401**; **Meaning:** Unauthorised — login required.
+**Code:** **401**; **Meaning:** Unauthorized — valid authentication credentials are missing or have not been accepted.
 **Code:** **403**; **Meaning:** Forbidden — no permission.
 **Code:** **404**; **Meaning:** Not Found.
 **Code:** **500**; **Meaning:** Internal Server Error.
@@ -198,17 +198,13 @@ Set-Cookie: session=abc123; HttpOnly
 
 ## GET vs POST
 
-**:** Data location; **GET:** In the URL; **POST:** In the request body.
-**:** Visible; **GET:** Yes — in address bar; **POST:** No — hidden.
-**:** Bookmarkable; **GET:** Yes; **POST:** No.
-**:** Use for; **GET:** Fetching pages, searching; **POST:** Login forms, file uploads.
-**:** Safe for passwords; **GET:** No; **POST:** Yes.
+GET requests commonly place parameters in the URL query string, while POST requests commonly carry submitted data in the request body. These are common patterns, not absolute rules. A POST body is not hidden from browser developer tools, intercepting proxies, or server-side logging. HTTPS protects data in transit, but it does not make POST data invisible at the endpoints. Passwords should not be placed in URLs because URLs may be retained in browser history and logs. GET is normally bookmarkable, while POST often requires a request body that a bookmark does not preserve.
 
 ---
 
 ## Cookies
 
-HTTP is **stateless**, the server forgets you after every request. Cookies solve this.
+HTTP is stateless at the protocol level. Applications commonly use cookies to carry a session identifier so the server can associate later requests with an authenticated session.
 
 ```
 Server sends:  Set-Cookie: session=abc123; HttpOnly; Secure
@@ -218,20 +214,14 @@ Server reads:  Cookie: session=abc123 → "This user is logged in"
 
 **Flag:** **HttpOnly**; **Meaning:** JavaScript cannot access the cookie — prevents XSS theft.
 **Flag:** **Secure**; **Meaning:** Only sent over HTTPS.
-**Flag:** **SameSite**; **Meaning:** Prevents cross-site request forgery (CSRF).
+**Flag:** **SameSite**; **Meaning:** Restricts when cookies are sent with cross-site requests and can help mitigate some CSRF attacks. It is not a complete replacement for other CSRF protections.
 
 ---
 
 ## Full Request Cycle
 
 ```
-1. You type https://tryhackme.com
-2. DNS resolves domain to IP address
-3. Browser opens TCP connection (port 443)
-4. TLS handshake — encryption established
-5. Browser sends HTTP GET request
-6. Server processes and responds with 200 OK + HTML
-7. Browser renders the page
+The browser resolves the hostname using DNS or a cached result. It establishes the transport and security connection required by the protocol, then sends an HTTP request. The server processes the request and returns a response, after which the browser interprets the content and may request additional resources. HTTP/1.1 and HTTP/2 normally use TCP, while HTTP/3 uses QUIC over UDP.
 ```
 
 ---
@@ -248,7 +238,7 @@ Server reads:  Cookie: session=abc123 → "This user is logged in"
 
 ## Study Checklist
 
-[ ] Understand the difference between a request and a response; [ ] Know all HTTP methods and when to use them; [ ] Memorise the key status codes; [ ] Understand the difference between GET and POST; [ ] Know what cookies are and the security flags; [ ] Intercept a real HTTP request using Burp Suite on Kali Linux.
+I use this section to review request and response structure, common HTTP methods and status codes, GET and POST behavior, cookie attributes, and the process of inspecting HTTP traffic in an authorised lab.
 
 ---
 
