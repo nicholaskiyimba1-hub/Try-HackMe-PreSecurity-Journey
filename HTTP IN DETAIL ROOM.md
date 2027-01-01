@@ -6,9 +6,9 @@ This refers to a set of rules used for communication with the web servers for tr
 
 This is the secure version of the **HTTP** through encryption. On top of  providing a secure connection, it also provides assurenece that the user is accessing the actual requsted page.
 
-# 🔗 URLs — Uniform Resource Locators
+# 🔗 URLs, Uniform Resource Locators
 
-**Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics — Nkumba University
+**Author:** Nicholas Kiyimba | BSc Cybersecurity & Digital Forensics, Nkumba University
 **Topic:** URL Structure & Cybersecurity Relevance
 **Source:** TryHackMe + Personal Study Notes
 **Last Updated:** June 2026
@@ -19,7 +19,7 @@ This is the secure version of the **HTTP** through encryption. On top of  provid
 
 A **URL (Uniform Resource Locator)** is the full address you type into a browser to visit a specific place on the internet.
 
-> Like a physical address — it tells your browser exactly where to go and how to get there.
+> Like a physical address, it tells your browser exactly where to go and how to get there.
 
 ---
 
@@ -31,15 +31,13 @@ https://www.tryhackme.com:443/room/dns?search=dns&page=2#results
 Protocol Subdomain Domain Port Path         Query        Fragment
 ```
 
-| Part | Example | Purpose |
-|---|---|---|
-| **Protocol** | `https://` | How to communicate with the server |
-| **Subdomain** | `www.` | Which section or server of the site |
-| **Domain** | `tryhackme.com` | The main registered address |
-| **Port** | `:443` | Which door to connect through |
-| **Path** | `/room/dns` | Which specific page or resource |
-| **Query** | `?search=dns&page=2` | Extra filters sent to the server |
-| **Fragment** | `#results` | Jump to a section within the page (browser only) |
+**Part:** **Protocol**; **Example:** `https://`; **Purpose:** How to communicate with the server.
+**Part:** **Subdomain**; **Example:** `www.`; **Purpose:** Which section or server of the site.
+**Part:** **Domain**; **Example:** `tryhackme.com`; **Purpose:** The main registered address.
+**Part:** **Port**; **Example:** `:443`; **Purpose:** Which door to connect through.
+**Part:** **Path**; **Example:** `/room/dns`; **Purpose:** Which specific page or resource.
+**Part:** **Query**; **Example:** `?search=dns&page=2`; **Purpose:** Extra filters sent to the server.
+**Part:** **Fragment**; **Example:** `#results`; **Purpose:** Jump to a section within the page (browser only).
 
 ---
 
@@ -48,12 +46,10 @@ Protocol Subdomain Domain Port Path         Query        Fragment
 ### Protocol
 Defines how the browser communicates with the server.
 
-| Protocol | Use |
-|---|---|
-| `http://` | Unencrypted web traffic |
-| `https://` | Encrypted with TLS — secure |
-| `ftp://` | File transfers |
-| `ssh://` | Secure remote access |
+**Protocol:** `http://`; **Use:** Unencrypted web traffic.
+**Protocol:** `https://`; **Use:** Encrypted with TLS — secure.
+**Protocol:** `ftp://`; **Use:** File transfers.
+**Protocol:** `ssh://`; **Use:** Secure remote access.
 
 ### Subdomain
 Sits before the main domain and points to a specific server or section.
@@ -62,13 +58,11 @@ Common examples: `www`, `mail`, `api`, `admin`, `blog`
 ### Port
 Acts like a door number. Usually hidden because browsers fill it in automatically.
 
-| Port | Service |
-|---|---|
-| 80 | HTTP |
-| 443 | HTTPS |
-| 22 | SSH |
-| 53 | DNS |
-| 21 | FTP |
+**Port:** 80; **Service:** HTTP.
+**Port:** 443; **Service:** HTTPS.
+**Port:** 22; **Service:** SSH.
+**Port:** 53; **Service:** DNS.
+**Port:** 21; **Service:** FTP.
 
 ### Query Parameters
 Start with `?` and pass extra data to the server.
@@ -92,29 +86,23 @@ HTTPS → Data is ENCRYPTED with TLS → safe for sensitive data
 
 ## URL-Based Attacks
 
-| Attack | Description |
-|---|---|
-| **Phishing** | Fake URLs mimicking real ones e.g. `paypa1.com` vs `paypal.com` |
-| **Open Redirect** | `example.com/redirect?url=evil.com` silently sends you to a malicious site |
-| **SQL Injection** | Malicious code injected via query params e.g. `?id=1' OR '1'='1` |
-| **Directory Traversal** | Path manipulation to access restricted files e.g. `/../../../etc/passwd` |
-| **URL Spoofing** | Hiding malicious links behind legitimate-looking anchor text |
+**Attack:** **Phishing**; **Description:** Fake URLs mimicking real ones e.g. `paypa1.com` vs `paypal.com`.
+**Attack:** **Open Redirect**; **Description:** `example.com/redirect?url=evil.com` silently sends you to a malicious site.
+**Attack:** **SQL Injection**; **Description:** Malicious code injected via query params e.g. `?id=1' OR '1'='1`.
+**Attack:** **Directory Traversal**; **Description:** Path manipulation to access restricted files e.g. `/../../../etc/passwd`.
+**Attack:** **URL Spoofing**; **Description:** Hiding malicious links behind legitimate-looking anchor text.
 
 ---
 
 ## Study Checklist
 
-- [ ] Be able to label every part of a URL
-- [ ] Know the difference between HTTP and HTTPS
-- [ ] Understand what ports are and why they matter
-- [ ] Recognise common URL-based attack patterns
-- [ ] Practice inspecting URLs on TryHackMe rooms
+[ ] Be able to label every part of a URL; [ ] Know the difference between HTTP and HTTPS; [ ] Understand what ports are and why they matter; [ ] Recognise common URL-based attack patterns; [ ] Practice inspecting URLs on TryHackMe rooms.
 
 ---
 
-# 📡 Making a Request — HTTP Requests & Responses
+# 📡 Making a Request, HTTP Requests & Responses
 
-**Author:** Nicholas Ssemakula | BSc Cybersecurity & Digital Forensics — Nkumba University
+**Author:** Nicholas Ssemakula | BSc Cybersecurity & Digital Forensics, Nkumba University
 **Topic:** HTTP Request & Response Cycle
 **Source:** TryHackMe + Personal Study Notes
 **Last Updated:** June 2026
@@ -130,7 +118,7 @@ CLIENT (Browser) ──── HTTP REQUEST ────> SERVER
 CLIENT (Browser) <─── HTTP RESPONSE ─── SERVER
 ```
 
-> Like ordering food — you place an order (request), the kitchen prepares it and sends it back (response).
+> Like ordering food, you place an order (request), the kitchen prepares it and sends it back (response).
 
 ---
 
@@ -144,24 +132,20 @@ Accept-Language: en-US
 Cookie: session=abc123
 ```
 
-| Part | Example | Meaning |
-|---|---|---|
-| **Method** | `GET` | What action you want |
-| **Path** | `/index.html` | Which resource you want |
-| **HTTP Version** | `HTTP/1.1` | Protocol version |
-| **Headers** | `Host`, `Cookie` etc. | Extra metadata |
+**Part:** **Method**; **Example:** `GET`; **Meaning:** What action you want.
+**Part:** **Path**; **Example:** `/index.html`; **Meaning:** Which resource you want.
+**Part:** **HTTP Version**; **Example:** `HTTP/1.1`; **Meaning:** Protocol version.
+**Part:** **Headers**; **Example:** `Host`, `Cookie` etc.; **Meaning:** Extra metadata.
 
 ---
 
 ## HTTP Methods
 
-| Method | Action |
-|---|---|
-| **GET** | Fetch / retrieve data |
-| **POST** | Send data to the server |
-| **PUT** | Update existing data |
-| **DELETE** | Remove data |
-| **PATCH** | Partially update data |
+**Method:** **GET**; **Action:** Fetch / retrieve data.
+**Method:** **POST**; **Action:** Send data to the server.
+**Method:** **PUT**; **Action:** Update existing data.
+**Method:** **DELETE**; **Action:** Remove data.
+**Method:** **PATCH**; **Action:** Partially update data.
 
 > GET and POST are the most important to understand first.
 
@@ -169,14 +153,12 @@ Cookie: session=abc123
 
 ## Common Request Headers
 
-| Header | Purpose |
-|---|---|
-| `Host` | Which website you are requesting |
-| `User-Agent` | Identifies your browser and OS |
-| `Cookie` | Sends saved cookies to the server |
-| `Authorization` | Sends credentials or tokens |
-| `Content-Type` | Type of data being sent in the body |
-| `Referer` | The page you came from |
+**Header:** `Host`; **Purpose:** Which website you are requesting.
+**Header:** `User-Agent`; **Purpose:** Identifies your browser and OS.
+**Header:** `Cookie`; **Purpose:** Sends saved cookies to the server.
+**Header:** `Authorization`; **Purpose:** Sends credentials or tokens.
+**Header:** `Content-Type`; **Purpose:** Type of data being sent in the body.
+**Header:** `Referer`; **Purpose:** The page you came from.
 
 ---
 
@@ -195,44 +177,38 @@ Set-Cookie: session=abc123; HttpOnly
 
 ## Status Codes
 
-| Range | Meaning |
-|---|---|
-| **2xx** | Success |
-| **3xx** | Redirect |
-| **4xx** | Client error (your fault) |
-| **5xx** | Server error (server's fault) |
+**Range:** **2xx**; **Meaning:** Success.
+**Range:** **3xx**; **Meaning:** Redirect.
+**Range:** **4xx**; **Meaning:** Client error (your fault).
+**Range:** **5xx**; **Meaning:** Server error (server's fault).
 
 ### Most Important Ones
 
-| Code | Meaning |
-|---|---|
-| **200** | OK — success |
-| **201** | Created — new resource made |
-| **301** | Moved Permanently |
-| **302** | Temporary Redirect |
-| **400** | Bad Request |
-| **401** | Unauthorised — login required |
-| **403** | Forbidden — no permission |
-| **404** | Not Found |
-| **500** | Internal Server Error |
+**Code:** **200**; **Meaning:** OK — success.
+**Code:** **201**; **Meaning:** Created — new resource made.
+**Code:** **301**; **Meaning:** Moved Permanently.
+**Code:** **302**; **Meaning:** Temporary Redirect.
+**Code:** **400**; **Meaning:** Bad Request.
+**Code:** **401**; **Meaning:** Unauthorised — login required.
+**Code:** **403**; **Meaning:** Forbidden — no permission.
+**Code:** **404**; **Meaning:** Not Found.
+**Code:** **500**; **Meaning:** Internal Server Error.
 
 ---
 
 ## GET vs POST
 
-| | GET | POST |
-|---|---|---|
-| Data location | In the URL | In the request body |
-| Visible | Yes — in address bar | No — hidden |
-| Bookmarkable | Yes | No |
-| Use for | Fetching pages, searching | Login forms, file uploads |
-| Safe for passwords | No | Yes |
+**:** Data location; **GET:** In the URL; **POST:** In the request body.
+**:** Visible; **GET:** Yes — in address bar; **POST:** No — hidden.
+**:** Bookmarkable; **GET:** Yes; **POST:** No.
+**:** Use for; **GET:** Fetching pages, searching; **POST:** Login forms, file uploads.
+**:** Safe for passwords; **GET:** No; **POST:** Yes.
 
 ---
 
 ## Cookies
 
-HTTP is **stateless** — the server forgets you after every request. Cookies solve this.
+HTTP is **stateless**, the server forgets you after every request. Cookies solve this.
 
 ```
 Server sends:  Set-Cookie: session=abc123; HttpOnly; Secure
@@ -240,11 +216,9 @@ Browser stores it and sends it automatically on every request
 Server reads:  Cookie: session=abc123 → "This user is logged in"
 ```
 
-| Flag | Meaning |
-|---|---|
-| **HttpOnly** | JavaScript cannot access the cookie — prevents XSS theft |
-| **Secure** | Only sent over HTTPS |
-| **SameSite** | Prevents cross-site request forgery (CSRF) |
+**Flag:** **HttpOnly**; **Meaning:** JavaScript cannot access the cookie — prevents XSS theft.
+**Flag:** **Secure**; **Meaning:** Only sent over HTTPS.
+**Flag:** **SameSite**; **Meaning:** Prevents cross-site request forgery (CSRF).
 
 ---
 
@@ -264,24 +238,17 @@ Server reads:  Cookie: session=abc123 → "This user is logged in"
 
 ## Security Relevance
 
-| Attack | What It Exploits |
-|---|---|
-| **SQL Injection** | Query parameters or POST body |
-| **XSS** | Response content rendered in browser |
-| **CSRF** | Cookies sent automatically with requests |
-| **IDOR** | Manipulating path or parameters to access others' data |
-| **Man-in-the-Middle** | Intercepting unencrypted HTTP traffic |
+**Attack:** **SQL Injection**; **What It Exploits:** Query parameters or POST body.
+**Attack:** **XSS**; **What It Exploits:** Response content rendered in browser.
+**Attack:** **CSRF**; **What It Exploits:** Cookies sent automatically with requests.
+**Attack:** **IDOR**; **What It Exploits:** Manipulating path or parameters to access others' data.
+**Attack:** **Man-in-the-Middle**; **What It Exploits:** Intercepting unencrypted HTTP traffic.
 
 ---
 
 ## Study Checklist
 
-- [ ] Understand the difference between a request and a response
-- [ ] Know all HTTP methods and when to use them
-- [ ] Memorise the key status codes
-- [ ] Understand the difference between GET and POST
-- [ ] Know what cookies are and the security flags
-- [ ] Intercept a real HTTP request using Burp Suite on Kali Linux
+[ ] Understand the difference between a request and a response; [ ] Know all HTTP methods and when to use them; [ ] Memorise the key status codes; [ ] Understand the difference between GET and POST; [ ] Know what cookies are and the security flags; [ ] Intercept a real HTTP request using Burp Suite on Kali Linux.
 
 ---
 
