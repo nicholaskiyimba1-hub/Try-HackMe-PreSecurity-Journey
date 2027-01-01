@@ -29,9 +29,9 @@ A laptop is built for portability. It handles everyday tasks like emails and doc
 
 A desktop trades portability for consistency. Since it stays in one place and uses wall power, it can cool itself better and sustain performance over longer tasks.
 
-A workstation looks similar to a desktop but is built differently under the hood. It prioritizes accuracy and reliability using specialized components, which matters for professional work like simulations and 3D modeling where errors during long computations are costly.
+A workstation is a computer designed for demanding professional workloads such as engineering, scientific computing, computer-aided design, and 3D modelling. Workstations may use higher-performance CPUs, GPUs, memory, storage, and reliability features, depending on the intended workload. They are not defined by one fixed hardware configuration.
 
-A server has no screen or keyboard at all. It runs continuously and answers requests from many users at once. I never interact with servers directly, but I now understand they are quietly powering a lot of the tools I use every day.
+A server is a computer configured to provide services or resources to other systems. Many servers are operated without a dedicated monitor or keyboard and are managed remotely, but a server can have local input and display devices. Servers may handle requests from many clients, depending on their role and capacity.
 
 ## The Computers Hiding in Everyday Objects
 
@@ -42,7 +42,7 @@ The second half of the room covered computers I do not interact with directly.
 **Type:** IoT device; **What It Is:** Network-connected device with a single purpose; **Examples:** Thermostat, smart doorbell, fitness tracker.
 **Type:** Embedded computer; **What It Is:** Computer built into another device; **Examples:** Coffee maker controller, automatic door sensor, lamp dimmer chip.
 
-The distinction that stood out most to me was IoT versus embedded computing. Both can be small and single-purpose, but the difference comes down to connectivity. An IoT device connects to a network to report data or receive commands. An embedded computer might not connect to anything at all, it just does its job inside the machine, sometimes for years without anyone noticing it is there. The example of the automatic door sensor detecting movement and signaling the motor to open made this click for me, since that is something I walk past daily without a second thought.
+The distinction that stood out most to me was IoT versus embedded computing. Both can be small and single-purpose, but the difference comes down to connectivity. An embedded computer is a computing system built into a larger product to perform a specific function. An IoT device is a physical device connected to a network so that it can exchange data or receive commands. Many IoT devices contain embedded computers, so these categories overlap rather than being mutually exclusive. The example of the automatic door sensor detecting movement and signaling the motor to open made this click for me, since that is something I walk past daily without a second thought.
 
 ## Why There Is No Single Best Computer
 
