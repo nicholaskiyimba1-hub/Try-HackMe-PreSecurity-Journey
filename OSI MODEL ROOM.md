@@ -1,67 +1,59 @@
-WRITE Up
+# OSI Model
 
-OSI MODEL (Open Sysytem Inter Connection Model)
+## Introduction
 
-This refers to a system that detrmines how devices communicate on the network
+The Open Systems Interconnection (OSI) model is a conceptual framework used to describe how network communication can be divided into seven layers. It helps me understand the different functions involved when data moves between applications and devices. Real network protocols do not always fit perfectly into one OSI layer, but the model provides a useful way to discuss networking and troubleshoot communication.
 
-ENCAPSULATION
+## Encapsulation and Decapsulation
 
-This refes to the process of adding a piece of inforamtion to the data travelling through each layer of the OSI model.As data travels through each layer of the OSI Model, a piece of informaton is added to it
+When data is sent across a network, each layer adds information needed by the corresponding layer on the receiving system. This process is called encapsulation. At the receiving end, the information added by the layers is interpreted and removed as the data moves upward through the stack. This reverse process is called decapsulation.
 
-THE SEVEN LAYERS OF THE OSI MODEL.
+The names used for protocol data units differ by layer. Application data is commonly called data at the upper layers. The transport layer uses segments for TCP and datagrams for UDP. The network layer uses packets, the data-link layer uses frames, and the physical layer transmits bits.
 
-7
+## The Seven Layers
 
-APPLICATION LAYER
+### Layer 7: Application
 
-This layer looks familiar to the user. It is becsuse its protocols and rules are in place to determine how the user should interact with the data sent or recieved.
+The application layer provides network services and protocols used by applications. Examples include HTTP for web communication, DNS for name resolution, and SMTP for email transfer. It is not the graphical interface itself; it defines application-level communication that software can use.
 
-6
+### Layer 6: Presentation
 
-PRESENTATION LAYER
+The presentation layer describes how data is represented so that communicating systems can interpret it. Its responsibilities can include data format translation, character encoding, serialization, and encryption or decryption. In practical TCP/IP networks, these functions are often handled by application protocols and libraries rather than by a separate layer.
 
-The purpose of this layer is to translate the data to and from the application layer to the session layer and vice versa.
+### Layer 5: Session
 
-5
+The session layer concerns establishing, managing, synchronizing, and ending communication sessions between applications. It can provide mechanisms for dialog control and recovery points. Many modern protocols implement session-related functions within application protocols or other layers rather than as a distinct OSI layer.
 
-SESSION LAYER 
+### Layer 4: Transport
 
-The major use of this session is to create a connection to the computer to which the data is destined for.
+The transport layer provides communication between application processes on different hosts. TCP and UDP are two important transport protocols.
 
-It is in charge of starting and ending sessions making sure that 2 computers speaking  are  syncronised 
+TCP is connection-oriented and provides an ordered, reliable byte stream. It uses acknowledgements, sequence numbers, retransmissions, and flow control to manage delivery. TCP does not guarantee that data will arrive if the connection fails; it provides mechanisms to detect and recover from many transmission problems while the connection remains usable.
 
-4
+UDP is connectionless and sends datagrams without establishing a TCP-style connection. It does not provide built-in delivery acknowledgements, retransmission, or ordering. Applications that use UDP may implement any reliability or ordering they require.
 
-TRANSPORT LAYER
+### Layer 3: Network
 
-This layer is mainly responsible for transmitting data accross the network.
-when data is transmitted across the network, is follows 2 proticols nmely the TCP and the UDP
+The network layer is responsible for logical addressing and forwarding packets between networks. IP operates at this layer. Routers examine network-layer information, including destination IP addresses, to decide where to forward packets.
 
-TCP this is the transmission control protocol. It is mainly responsible establidhing a constant connection during the data transmission in the  session. 
-It makes surethat the data is transmitted accurately.
+Routing protocols such as OSPF and RIP help routers exchange information used to build routing tables. Routers are commonly described as Layer 3 devices because they make forwarding decisions using network-layer information.
 
-UDP (User Datagram Protocol) 
-This protocol focuses more on speed than accuracy.It doesnt reserve a continuousconnection lke the way up TCP does and therefore doesn't care whether data is recieved.
+### Layer 2: Data Link
 
-3
+The data-link layer provides communication over a local link. Ethernet and Wi-Fi use data-link functions to organize data into frames and deliver them across a local network segment. A frame can contain source and destination MAC addresses, along with other fields used by the relevant link technology.
 
-NETWORK LAYER
+Switches commonly forward Ethernet frames using their MAC address tables. The destination MAC address is relevant to delivery on the local link; it does not replace the destination IP address used for routing between networks.
 
-This whee routiing happpens and reassembly takes place. This is where the recieviing computer gets the small chunksmof data and adds them up into large chunks of data
+### Layer 1: Physical
 
-A couple of protocols related with this layer include the OSPF ( Open Shortest Path First ) and the RIP (Routiing Information Protocol).
+The physical layer concerns the transmission of raw bits over a physical or radio medium. It includes characteristics such as electrical or optical signalling, radio frequencies, connectors, cabling, and data rates. Examples include copper Ethernet cabling, fibre-optic links, and the radio transmission used by Wi-Fi.
 
-In this layer, every thing is delt with using IP addresses and the ruters dot eh ransportation of data accross the network using the IP addresses and they are also knownas layerr 3 devices simply becuase they are capable of working the third layer of the OSI  Moedel.
+## Why the OSI Model Matters
 
-2
+The OSI model gives me a structured way to describe where a networking function occurs and where a problem may exist. For example, a damaged cable is a physical-layer issue, a local Ethernet switching problem concerns the data-link layer, and an incorrect IP route concerns the network layer. An application protocol error is more likely to involve the application layer.
 
-DATA LINK LAYER 
+The layers are a learning and troubleshooting model, not a strict description of how every real protocol stack is implemented. The TCP/IP model groups some of these functions differently, and many protocols span or combine responsibilities that the OSI model separates.
 
-The data link layer recieves the packets from the networklayer with their IP address and then adds a MAC address of the receiving device.
-The MAC address guides the packet to the recieving device thereby eleiminating the packet's chances of losing direction during the travel.
+## Conclusion
 
-1
-
-PHYSICAL LAYER 
-
-This layer referemces the physical compononets of hardware ussed in networking. This is where the phsical bits and bytes of data are transfered to the computer 
+The main idea I took from this topic is that network communication involves several different functions, from application-level protocols down to the transmission of bits. Encapsulation adds the information needed at each layer, while decapsulation interprets that information at the receiving end. Understanding the seven layers helps me describe network communication more accurately and gives me a framework for troubleshooting.
