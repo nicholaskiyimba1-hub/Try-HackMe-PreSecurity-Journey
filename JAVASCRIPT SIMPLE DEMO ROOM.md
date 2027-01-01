@@ -8,9 +8,7 @@ The game works by having the computer randomly select a number between **1 and 2
 
 The room focused on three fundamental programming concepts:
 
-- Variables
-- Conditional statements
-- Loops/iterations
+Variables; Conditional statements; Loops/iterations.
 
 The program was executed using **Node.js**, allowing JavaScript code to run from the terminal.
 
@@ -103,10 +101,7 @@ generates a random integer from **1 to 20**.
 
 The process is:
 
-1. `Math.random()` generates a decimal from `0` up to, but not including, `1`.
-2. Multiplying by `20` produces a value from `0` up to almost `20`.
-3. `Math.floor()` removes the decimal portion.
-4. Adding `1` shifts the range to `1–20`.
+`Math.random()` generates a decimal from `0` up to, but not including, `1`.; Multiplying by `20` produces a value from `0` up to almost `20`.; `Math.floor()` removes the decimal portion.; Adding `1` shifts the range to `1–20`.
 
 For example:
 
@@ -216,10 +211,7 @@ The next step was making the game respond to the user's guess.
 
 The program needs to determine whether the guess is:
 
-1. Outside the valid range
-2. Too low
-3. Too high
-4. Correct
+Outside the valid range; Too low; Too high; Correct.
 
 JavaScript uses `if`, `else if`, and `else` for this.
 
@@ -384,15 +376,7 @@ When the correct guess is finally made, the program reports the total number of 
 
 The final version of the game combines:
 
-- Variables
-- Constants
-- Random number generation
-- User input
-- Type conversion
-- Conditional statements
-- A `while` loop
-- Output
-- Cleanup
+Variables; Constants; Random number generation; User input; Type conversion; Conditional statements; A `while` loop; Output; Cleanup.
 
 The main structure is:
 
@@ -470,20 +454,18 @@ Each time the program is started again, a new secret number is generated.
 
 # 13. Key JavaScript Concepts Learned
 
-| Concept | JavaScript |
-|---|---|
-| Declare a variable | `let` |
-| Declare a constant | `const` |
-| Display output | `console.log()` |
-| Generate random value | `Math.random()` |
-| Round down | `Math.floor()` |
-| Convert text to integer | `parseInt()` |
-| Conditional statement | `if / else if / else` |
-| OR operator | `||` |
-| While loop | `while` |
-| Not equal | `!==` |
-| Increase a value | `tries = tries + 1` |
-| Close readline | `rl.close()` |
+**Concept:** Declare a variable; **JavaScript:** `let`.
+**Concept:** Declare a constant; **JavaScript:** `const`.
+**Concept:** Display output; **JavaScript:** `console.log()`.
+**Concept:** Generate random value; **JavaScript:** `Math.random()`.
+**Concept:** Round down; **JavaScript:** `Math.floor()`.
+**Concept:** Convert text to integer; **JavaScript:** `parseInt()`.
+**Concept:** Conditional statement; **JavaScript:** `if / else if / else`.
+**Concept:** OR operator; **JavaScript:** `.
+**Concept:** While loop; **JavaScript:** `while`.
+**Concept:** Not equal; **JavaScript:** `!==`.
+**Concept:** Increase a value; **JavaScript:** `tries = tries + 1`.
+**Concept:** Close readline; **JavaScript:** `rl.close()`.
 
 ---
 
@@ -534,14 +516,6 @@ The program was gradually developed from a simple script that generated a random
 
 The most important concepts from the room were:
 
-- `let` and `const`
-- `Math.random()` and `Math.floor()`
-- `console.log()`
-- `readline`
-- `parseInt()`
-- `if / else if / else`
-- `while` loops
-- Comparison and logical operators
-- Tracking program state with variables
+`let` and `const`; `Math.random()` and `Math.floor()`; `console.log()`; `readline`; `parseInt()`; `if / else if / else`; `while` loops; Comparison and logical operators; Tracking program state with variables.
 
 The room also provided a useful comparison with the **Python: Simple Demo** room, showing that the same programming logic can be implemented using different programming languages and syntax.
