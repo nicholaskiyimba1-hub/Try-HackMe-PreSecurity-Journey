@@ -11,7 +11,7 @@
 
 The **Windows CLI Basics** room introduced me to using the **Windows Command Prompt (CMD)** to perform administrative tasks without relying on the graphical interface. Since Windows is the dominant desktop operating system in enterprise environments, becoming comfortable with the command line is an essential skill for IT support, system administration, digital forensics, incident response, and cybersecurity.
 
-Throughout the room, I completed practical tasks as a new cybersecurity intern. Rather than simply memorizing commands, I learned how each command is used to investigate a Windows system, locate files, and collect system information—skills that mirror real-world IT and security workflows.
+Throughout the room, I completed practical tasks as a new cybersecurity intern. Rather than simply memorizing commands, I learned how each command is used to investigate a Windows system, locate files, and collect system information, skills that mirror real-world IT and security workflows.
 
 ---
 
@@ -19,13 +19,7 @@ Throughout the room, I completed practical tasks as a new cybersecurity intern. 
 
 By completing this room, I learned how to:
 
-- Navigate the Windows filesystem using Command Prompt.
-- Move between directories without using File Explorer.
-- Search for files recursively.
-- Display file contents directly in the terminal.
-- Gather important system information.
-- Retrieve basic network information.
-- Build confidence using the Windows command-line interface.
+Navigate the Windows filesystem using Command Prompt.; Move between directories without using File Explorer.; Search for files recursively.; Display file contents directly in the terminal.; Gather important system information.; Retrieve basic network information.; Build confidence using the Windows command-line interface.
 
 ---
 
@@ -33,12 +27,7 @@ By completing this room, I learned how to:
 
 Although Windows provides a graphical interface for most daily tasks, cybersecurity professionals frequently rely on the Command Prompt because it offers:
 
-- Faster navigation.
-- Greater precision.
-- Easier automation.
-- Better troubleshooting capabilities.
-- Access to information that may not be immediately visible in the GUI.
-- Compatibility with many administrative and security tools.
+Faster navigation.; Greater precision.; Easier automation.; Better troubleshooting capabilities.; Access to information that may not be immediately visible in the GUI.; Compatibility with many administrative and security tools.
 
 Being comfortable with the Windows CLI is an important step toward becoming an effective cybersecurity professional.
 
@@ -70,11 +59,7 @@ dir
 
 The command displays:
 
-- Files
-- Directories
-- File sizes
-- Creation dates
-- Available storage
+Files; Directories; File sizes; Creation dates; Available storage.
 
 This is the Windows equivalent of Linux's `ls` command.
 
@@ -152,10 +137,7 @@ Unlike opening Notepad, the `type` command prints the contents directly inside C
 
 This is useful when reviewing:
 
-- Log files
-- Configuration files
-- Text documents
-- Evidence during investigations
+Log files; Configuration files; Text documents; Evidence during investigations.
 
 ---
 
@@ -203,10 +185,7 @@ Every Windows computer has a hostname used for identification on a network.
 
 Hostnames are commonly referenced during:
 
-- Asset management
-- Network administration
-- Incident response
-- Digital investigations
+Asset management; Network administration; Incident response; Digital investigations.
 
 ---
 
@@ -220,12 +199,7 @@ systeminfo
 
 This command displays detailed information about the operating system, including:
 
-- Windows edition
-- Build number
-- System architecture
-- Processor
-- Installed memory
-- Boot time
+Windows edition; Build number; System architecture; Processor; Installed memory; Boot time.
 
 During the lab I identified:
 
@@ -249,10 +223,7 @@ ipconfig
 
 This displays:
 
-- IPv4 Address
-- Subnet Mask
-- Default Gateway
-- Network adapters
+IPv4 Address; Subnet Mask; Default Gateway; Network adapters.
 
 Understanding network configuration is essential for diagnosing connectivity problems and performing network investigations.
 
@@ -262,13 +233,7 @@ Understanding network configuration is essential for diagnosing connectivity pro
 
 During this lab I successfully:
 
-- Located a hidden task file.
-- Read its contents using the terminal.
-- Navigated Windows directories entirely through Command Prompt.
-- Identified the logged-in user.
-- Determined the computer hostname.
-- Retrieved Windows version information.
-- Inspected network configuration.
+Located a hidden task file.; Read its contents using the terminal.; Navigated Windows directories entirely through Command Prompt.; Identified the logged-in user.; Determined the computer hostname.; Retrieved Windows version information.; Inspected network configuration.
 
 The room demonstrated how common Windows command-line utilities support day-to-day IT operations and cybersecurity investigations.
 
@@ -276,28 +241,21 @@ The room demonstrated how common Windows command-line utilities support day-to-d
 
 # Commands Learned
 
-| Command | Purpose |
-|----------|---------|
-| `cd` | Display or change the current directory |
-| `dir` | List files and folders |
-| `dir /a` | Show hidden files and folders |
-| `dir /s filename` | Search recursively for a file |
-| `type filename` | Display file contents |
-| `whoami` | Display the current logged-in user |
-| `hostname` | Display the computer name |
-| `systeminfo` | Display detailed system information |
-| `ipconfig` | Display network configuration |
+**Command:** `cd`; **Purpose:** Display or change the current directory.
+**Command:** `dir`; **Purpose:** List files and folders.
+**Command:** `dir /a`; **Purpose:** Show hidden files and folders.
+**Command:** `dir /s filename`; **Purpose:** Search recursively for a file.
+**Command:** `type filename`; **Purpose:** Display file contents.
+**Command:** `whoami`; **Purpose:** Display the current logged-in user.
+**Command:** `hostname`; **Purpose:** Display the computer name.
+**Command:** `systeminfo`; **Purpose:** Display detailed system information.
+**Command:** `ipconfig`; **Purpose:** Display network configuration.
 
 ---
 
 # Key Concepts
 
-- Windows Command Prompt provides a text-based interface for interacting with the operating system.
-- Hidden files can be displayed using `dir /a`.
-- Recursive file searches simplify locating files in large directory structures.
-- System information should always be gathered before troubleshooting or investigating a machine.
-- Network configuration provides insight into how a computer communicates with other systems.
-- Many enterprise administration and cybersecurity tasks rely heavily on command-line tools.
+Windows Command Prompt provides a text-based interface for interacting with the operating system.; Hidden files can be displayed using `dir /a`.; Recursive file searches simplify locating files in large directory structures.; System information should always be gathered before troubleshooting or investigating a machine.; Network configuration provides insight into how a computer communicates with other systems.; Many enterprise administration and cybersecurity tasks rely heavily on command-line tools.
 
 ---
 
@@ -305,14 +263,7 @@ The room demonstrated how common Windows command-line utilities support day-to-d
 
 After completing this room, I can confidently:
 
-- Navigate the Windows filesystem using CMD.
-- Search for files efficiently.
-- Read files directly from the terminal.
-- Identify the current user.
-- Determine a computer's hostname.
-- Gather operating system information.
-- Inspect network configuration.
-- Use Windows CLI to perform basic system investigations.
+Navigate the Windows filesystem using CMD.; Search for files efficiently.; Read files directly from the terminal.; Identify the current user.; Determine a computer's hostname.; Gather operating system information.; Inspect network configuration.; Use Windows CLI to perform basic system investigations.
 
 These skills establish a strong foundation for more advanced Windows administration, digital forensics, incident response, malware analysis, and penetration testing.
 
@@ -320,10 +271,7 @@ These skills establish a strong foundation for more advanced Windows administrat
 
 # Key Takeaways
 
-- The Windows Command Prompt is a powerful administrative tool.
-- CLI skills improve efficiency compared to relying solely on graphical interfaces.
-- Basic investigation begins with gathering information about users, the operating system, and the network.
-- Understanding both Linux and Windows command-line environments is essential for cybersecurity professionals, as enterprise environments commonly use both operating systems.
+The Windows Command Prompt is a powerful administrative tool.; CLI skills improve efficiency compared to relying solely on graphical interfaces.; Basic investigation begins with gathering information about users, the operating system, and the network.; Understanding both Linux and Windows command-line environments is essential for cybersecurity professionals, as enterprise environments commonly use both operating systems.
 
 ---
 
@@ -333,7 +281,7 @@ These skills establish a strong foundation for more advanced Windows administrat
 
 ### Flags Obtained
 
-- **TASK-BRIEF-FOUND**
+**TASK-BRIEF-FOUND**.
 
 ---
 
