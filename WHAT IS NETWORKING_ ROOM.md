@@ -8,14 +8,7 @@ Before doing this room, I understood networking mainly as devices being connecte
 
 The main things I learned were:
 
-- What a network is
-- What the Internet is
-- Private and public networks
-- IP addresses
-- MAC addresses
-- IPv4 and IPv6
-- MAC address spoofing
-- Ping and ICMP
+What a network is; What the Internet is; Private and public networks; IP addresses; MAC addresses; IPv4 and IPv6; MAC address spoofing; Ping and ICMP.
 
 ---
 
@@ -29,12 +22,7 @@ In computing, a network can contain anything from just a few devices to billions
 
 Examples of network-connected devices include:
 
-- Computers
-- Phones
-- Security cameras
-- Traffic lights
-- Servers
-- Other network-enabled devices
+Computers; Phones; Security cameras; Traffic lights; Servers; Other network-enabled devices.
 
 This is important in cybersecurity because almost everything we interact with digitally depends on some form of networking.
 
@@ -102,8 +90,7 @@ For devices to communicate with each other, they need ways to identify one anoth
 
 The two main identifiers introduced in this task were:
 
-1. **IP address**
-2. **MAC address**
+**IP address**; **MAC address**.
 
 I found the comparison to human identification useful:
 
@@ -261,7 +248,7 @@ Ping is a basic networking utility used to test whether another device can be re
 
 Ping uses:
 
-**ICMP — Internet Control Message Protocol**
+**ICMP, Internet Control Message Protocol**
 
 The basic idea is:
 
@@ -311,19 +298,17 @@ The ping exercise revealed a flag when the correct address was pinged.
 
 This room gave me several networking fundamentals that I will need for the rooms that follow.
 
-| Concept | What I learned |
-|---|---|
-| Network | Connected devices |
-| Internet | A network of networks |
-| IP | Internet Protocol |
-| IPv4 | Uses four octets |
-| Octet | One section of an IPv4 address |
-| IPv6 | Uses a much larger address space |
-| MAC | Media Access Control |
-| MAC address | Identifier associated with a network interface |
-| MAC spoofing | Making a device appear to have another MAC address |
-| Ping | Tool for testing network connectivity |
-| ICMP | Protocol used by ping |
+**Concept:** Network; **What I learned:** Connected devices.
+**Concept:** Internet; **What I learned:** A network of networks.
+**Concept:** IP; **What I learned:** Internet Protocol.
+**Concept:** IPv4; **What I learned:** Uses four octets.
+**Concept:** Octet; **What I learned:** One section of an IPv4 address.
+**Concept:** IPv6; **What I learned:** Uses a much larger address space.
+**Concept:** MAC; **What I learned:** Media Access Control.
+**Concept:** MAC address; **What I learned:** Identifier associated with a network interface.
+**Concept:** MAC spoofing; **What I learned:** Making a device appear to have another MAC address.
+**Concept:** Ping; **What I learned:** Tool for testing network connectivity.
+**Concept:** ICMP; **What I learned:** Protocol used by ping.
 
 ---
 
