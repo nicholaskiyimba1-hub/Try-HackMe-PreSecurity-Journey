@@ -122,7 +122,7 @@ A good analyst should always think before executing a query.
 
 ### 3. LIMIT Improves Performance
 
-When only a single record is needed, the `LIMIT` clause reduces unnecessary processing.
+When only a limited number of rows is needed, the `LIMIT` clause restricts how many rows are returned. It can reduce the amount of data transferred and displayed, but it does not guarantee that the database will examine fewer rows or that the query will run faster. Query performance also depends on the execution plan, indexes, filters, and sorting.
 
 Example:
 
@@ -133,7 +133,7 @@ ORDER BY price DESC
 LIMIT 1;
 ```
 
-This immediately returns the most expensive item.
+This returns at most one row: the row with the highest `price` value among the rows considered by the query. If multiple rows share the highest price, the query may return any one of them unless an additional ordering column is specified.
 
 ---
 
