@@ -1,247 +1,117 @@
-# DNS (DOMAIN NAME SYSTEM)
+# DNS in Detail
 
-This systme provides a simple way to communicate with devices without rembering omplex IP Iddresses instead using its **name**
+## Introduction
 
-## TYPES OF DNS
+In this room, I studied the Domain Name System (DNS) and how it allows people and applications to use domain names instead of having to remember IP addresses. DNS is a distributed naming system. It provides records that applications and network services can use to locate hosts and other services.
 
-## TOP LEVEL DNS
+For example, a person may enter `tryhackme.com` into a browser. The browser needs an IP address or other connection information to reach the service. DNS provides a way to obtain that information.
 
-This is the most right hand part of the Domain name forexample TryHackme.com categories are;
+## Domain Name Structure
 
-**GENERIC TOP LEVEL DOMAIN (GTLD)**
+A domain name is made up of labels separated by dots. The top-level domain (TLD) is the rightmost label. In `tryhackme.com`, `.com` is the TLD and `tryhackme` is the second-level label.
 
-This was meant ot tel the user the purpose of the domain name.forexamole **.com** for commercial purposes , **.edu** for education purposes ,**.org** for organisation. and **.gov** for government.
+A generic top-level domain (gTLD) is a TLD such as `.com`, `.org`, or `.info`. Country-code top-level domains (ccTLDs) are associated with countries or territories, such as `.ca` for Canada, `.ug` for Uganda, and `.uk` for the United Kingdom. A name such as `co.uk` is a structured domain beneath the `.uk` ccTLD, rather than itself being a ccTLD.
 
-**CCTLD ( COUNTRY CODE TOPLEVEL DOMAIN )**
+A subdomain is a label to the left of another domain name. For example, in `admin.tryhackme.com`, `admin` is a subdomain of `tryhackme.com`. Organisations can create subdomains to separate services, environments, or parts of their namespace.
 
-This type of DNS is used for geographical purposes e.g **.ca** for sites based in Canada, **.co.uk** for sites based in the United Kingdom e.t.c
+## DNS Record Types
 
-Due to such demand, there has been an inflax of GTLD raing from .club, .website,. biz and so many more.
+DNS is used for more than resolving website names. Different record types provide different kinds of information.
 
-## SECOND LEVEL DOMAIN
+An **A record** associates a hostname with an IPv4 address. An **AAAA record** associates a hostname with an IPv6 address.
 
-Taking TryHackMe as an examole, the **.com** is the TLD and TryHackMe is the Second level domain.
+A **CNAME record** identifies another domain name as the canonical name for an alias. For example, `store.example.com` might be configured as an alias of `shops.example.net`. A resolver follows the alias to obtain the relevant address records.
 
-**SUBDOMAIN**
+An **MX record** identifies the mail exchangers responsible for receiving email for a domain. When someone sends a message to an address such as `user@example.com`, the sending mail system can query the MX records for `example.com` to determine which mail servers accept mail for that domain. MX records include preference values that help determine the order in which mail exchangers should be tried.
 
-That sits on the left hand sise of the second level domain. for example **admin.TryHackMe.com**. The admin part is the subdomain.  
+A **TXT record** stores text data associated with a domain. TXT records are commonly used for domain verification and email-security policies such as SPF, although they can serve other purposes. A TXT record does not by itself prove that a domain or service is trustworthy.
 
-## DNS RECORD TYPES
+## What Happens During a DNS Lookup
 
-DNS isn't just for websites, multiple DNS  record types exist;
+When I enter a domain name into a browser, the system may first check locally available information, including browser and operating-system caches. If a usable answer is already cached, the system may use it without needing a new recursive lookup.
 
-**A Records**
+If the answer is not available locally, the client normally sends a query to a recursive DNS resolver. This resolver may be operated by an internet service provider or by another DNS provider. Examples of public recursive resolvers include Google's `8.8.8.8` and Cloudflare's `1.1.1.1`.
 
-These records resolves to the IPV4 addresses to a domain name.
+The recursive resolver checks its cache. If it has a valid cached answer, it can return that answer to the client. If it does not, it performs the resolution process on the client's behalf.
 
-**AAAA Records**
+The resolver may first contact a root name server. Root servers do not normally provide the final address for an ordinary hostname. Instead, they return a referral directing the resolver to the appropriate top-level-domain name servers. For a name ending in `.com`, the referral identifies the relevant `.com` TLD name servers.
 
-These roecord resolve to the IPV6 addresseses   to a domain name.
+The resolver then queries a TLD name server. The TLD server provides delegation information identifying the authoritative name servers for the domain. The resolver can then query an authoritative name server for the requested record.
 
-**CNAME Records**
+The authoritative name server holds the DNS records for the relevant zone and can return the requested record or an appropriate response. The recursive resolver caches the response according to the record's TTL and returns the answer to the original client.
 
-These records rsolve to another domain name forexample TryHackMe's onlineshop has the subdomain name store.TryHackMe.com returns a CNAME record of shops.shopify.com.
-Another DNS request would be made to shops.shopify.com to work out the  IP Address.
+A simplified lookup can be represented as:
 
-**MX Records(Mail Exchanger Record)**
-
-MX Record 
-
-*What is it in simple words?*
-
-Think of an MX record like a post office address label.
-When someone sends you an email, the internet needs to know "where should this email be delivered?", the MX record answers that question.
-
-Simple Analogy
-
-Imagine you run a company. You don't receive letters at your front door, you have a mailroom on the 3rd floor that handles all incoming mail.
-
-The MX record is like the sign that says: "All mail for this company goes to the mailroom, 3rd floor."
-
-Simple anaalogy
-
-Someone sends email to: nicholas@example.com
-
-         ↓
-         
-Internet asks DNS: "Who handles email for example.com?"
-
-         ↓
-         
-DNS checks the MX Record → "mail.example.com"
-
-         ↓
-Email is delivered to mail.example.com
-
-**TXT Record (Text Record)**
-
-**What is it in simple words?*
-
-A TXT record is like a sticky note attached to your domain that contains important information, mainly used for verification and security purposes.
-
-Simple Analogy
-
-Imagine your domain is a house. The TXT record is a notice board outside the house where you can pin important notes for anyone who needs to verify something about you.
-"Yes, this house is legitimate."
-
-"Only these people are allowed to send mail on behalf of this house."
-
-# What Happens When You Make a DNS Request
-
----
-
-## Table of Contents
-
-[Simple Analogy](#simple-analogy); [Step-by-Step Journey](#step-by-step-journey); [The Key Players](#the-key-players); [TTL — Time To Live](#ttl--time-to-live); [Key Terms](#key-terms); [Study Checklist](#study-checklist).
-
----
-
-## Simple Analogy
-
-Think of DNS like a phone book system. You know a person's name (google.com) but you need their phone number (IP address) to actually call them.
-
-But instead of one phone book, there are multiple people you ask, each one knows a little more than the last.
-
----
-
-## Step-by-Step Journey
-
-Let's say you type www.google.com in your browser.
-
----
-
-### Step 1, Your Computer Checks Its Own Memory (Cache)
-
-When you request a domain name, your computer first checks its local cache to see if you have previously looked up the address recently.
-
-If YES — it uses the saved IP address. No DNS request needed. Done.; If NO — it moves to the next step.
-
-> Like remembering a friend's number without looking it up.
-
----
-
-### Step 2, The Recursive DNS Resolver
-
-A Recursive DNS Server is usually provided by your ISP, but you can also choose your own (e.g. Google's 8.8.8.8 or Cloudflare's 1.1.1.1).
-
-This server also has a local cache of recently looked up domain names.
-
-If a result is found locally, it is sent back to your computer and your request ends here. This is common for popular and heavily requested services such as Google, Facebook, and Twitter.; If the request cannot be found locally, a journey begins to find the correct answer, starting with the internet's root DNS servers.
-
-> The resolver is like a librarian, it does not know everything, but it knows who to ask.
-
----
-
-### Step 3, The Root Name Server
-
-The root servers act as the DNS backbone of the internet. Their job is to redirect you to the correct Top Level Domain (TLD) Server depending on your request.
-
-For example, if you request www.tryhackme.com, the root server will recognise the Top Level Domain of .com and refer you to the correct TLD server that deals with .com addresses.
-
-> Like asking: "Which city is google.com in?", Answer: "It is in the .com city."
-
----
-
-### Step 4, The TLD Name Server
-
-The TLD server holds records for where to find the authoritative server to answer the DNS request.
-
-The authoritative server is often also known as the nameserver for the domain.
-
-For example, the nameserver for tryhackme.com is kip.ns.cloudflare.com and uma.ns.cloudflare.com.
-
-You will often find multiple nameservers for a domain name to act as a backup in case one goes down.
-
-> Like asking: "Which street in the .com city does google live on?"
-
----
-
-### Step 5, The Authoritative Name Server
-
-An authoritative DNS server is the server that is responsible for storing the DNS records for a particular domain name.
-
-This is also where any updates to your domain name DNS records would be made.
-
-Depending on the record type, the DNS record is then sent back to the Recursive DNS Server, where a local copy will be cached for future requests and then relayed back to the original client that made the request.
-
-DNS records all come with a TTL (Time To Live) value. This value is a number represented in seconds that tells the client how long the response should be saved locally before you have to look it up again. Caching saves on having to make a DNS request every time you communicate with a server.
-
-> This is the final authority, like reaching the exact house and reading the number on the door.
-
----
-
-## The Full Picture
-
-```
-You type www.google.com
-          |
-          v
-    Browser Cache -----------> Hit? Done immediately
-          |
-         Miss
-          |
-          v
-      OS Cache ----------------> Hit? Done
-          |
-         Miss
-          |
-          v
-   Recursive DNS Resolver (ISP / 8.8.8.8 / 1.1.1.1)
-          |
-          v
-    Root Name Server --------> "Go ask the .com TLD server"
-          |
-          v
-    TLD Name Server (.com) --> "Go ask ns1.google.com"
-          |
-          v
-  Authoritative Name Server -> "IP = 142.250.185.46"
-          |
-          v
-   Resolver caches the answer + sends IP to your PC
-          |
-          v
-  Browser connects to 142.250.185.46
+```text
+Client checks available local caches
+              |
+              v
+       Recursive resolver
+              |
+        Cache available?
+          /       \
+        Yes        No
+         |          |
+         v          v
+    Return answer  Root name server
+                      |
+                      v
+                 TLD name server
+                      |
+                      v
+              Authoritative server
+                      |
+                      v
+              Resolver caches answer
+                      |
+                      v
+                Client receives answer
 ```
 
----
+This is a simplified example. Real DNS resolution can involve cached delegations, referrals, additional records, aliases, multiple queries, and other details. Not every lookup requires the resolver to contact root, TLD, and authoritative servers because caching may satisfy some or all of the request.
 
-## The Key Players
+## The Main DNS Components
 
-**Player:** Browser / OS Cache; **Role:** Checks saved answers first — fastest possible response.
-**Player:** Recursive Resolver; **Role:** Does the full lookup on your behalf — the librarian.
-**Player:** Root Name Server; **Role:** Knows where all TLD servers are — the internet's backbone.
-**Player:** TLD Name Server; **Role:** Handles .com, .org, .ug etc. — narrows down to the right nameserver.
-**Player:** Authoritative Name Server; **Role:** Holds the final, definitive DNS records for the domain.
+The **client or stub resolver** is the component on the user's device that requests DNS information. It may use browser or operating-system caches before sending a query to a recursive resolver.
 
----
+The **recursive resolver** performs DNS resolution on behalf of the client and returns the result. It also caches answers according to their TTL values.
 
-## TTL, Time To Live
+A **root name server** provides referrals to the appropriate TLD name servers. A **TLD name server** provides delegation information for domains beneath that TLD. An **authoritative name server** provides authoritative DNS records for the relevant domain or zone.
 
-Every DNS record has a TTL value measured in seconds. It controls how long the answer is cached before it must be looked up again.
+## TTL and DNS Caching
 
-TTL = 300 means cache the answer for 5 minutes; TTL = 3600 means cache the answer for 1 hour; TTL = 86400 means cache the answer for 24 hours.
+TTL means Time To Live. A DNS record's TTL is expressed in seconds and indicates how long a resolver may cache that record before it should be queried again. For example, a TTL of 300 seconds is five minutes, a TTL of 3600 seconds is one hour, and a TTL of 86400 seconds is one day.
 
-Lower TTL = more DNS queries but faster propagation of changes.
-Higher TTL = fewer queries but slower updates when records change.
+A lower TTL can allow changes to be reflected in caches sooner, but it can also lead to more DNS queries. A higher TTL can reduce repeated queries, but cached information may remain in use for longer after a record changes. TTL does not guarantee that every client will refresh at exactly the same moment because different systems and applications can have their own caching behaviour.
 
----
+## DNS Lookup Tools
 
-## Key Terms
+The `nslookup` command can be used to query DNS information. For example:
 
-**Term:** DNS; **Definition:** Domain Name System — translates domain names to IP addresses.
-**Term:** DNS Query; **Definition:** A question sent to a DNS server ("What is the IP of X?").
-**Term:** DNS Response; **Definition:** The answer returned by the DNS server.
-**Term:** Recursive Resolver; **Definition:** A server that performs the full DNS lookup on your behalf.
-**Term:** Root Name Server; **Definition:** Top-level DNS servers — know where all TLD servers are.
-**Term:** TLD; **Definition:** Top-Level Domain — the .com, .org, .ug part of a domain.
-**Term:** Authoritative Name Server; **Definition:** The final DNS server with the definitive answer for a domain.
-**Term:** TTL; **Definition:** Time To Live — how long a DNS answer is cached in seconds.
-**Term:** Cache; **Definition:** Saved DNS answers to avoid repeating the full lookup.
+```bash
+nslookup www.example.com
+```
 
----
+The response may include IPv4 or IPv6 information, depending on the records returned and the query performed. Other tools, such as `dig`, can provide more detailed DNS query and response information.
 
-## Study Checklist
+WHOIS is different from DNS resolution. WHOIS or related registration-data services can provide information about domain registration, such as the registrar, registration dates, and nameserver details, subject to privacy rules and the registry's available data. WHOIS does not translate a domain name into an IP address.
 
-[ ] Understand what DNS is and why it exists; [ ] Be able to explain each step of the DNS resolution journey; [ ] Know the difference between a recursive resolver and an authoritative name server; [ ] Understand what TTL is and how caching works; [ ] Practice DNS lookups using nslookup or dig on Kali Linux; [ ] Look up a real domain's DNS records using MXToolbox.
+## DNS and Cybersecurity
 
+DNS information can support reconnaissance and investigation. An analyst may examine which domains a host queried, which answers were returned, and whether the host later communicated with the returned IP addresses. DNS records can also provide information about mail infrastructure and domain-verification settings.
+
+A DNS query alone does not prove that a connection was established or that a domain is malicious. A response may be cached, may contain multiple records, or may return an error or referral rather than an address. I need to correlate DNS evidence with connection records, packet captures, endpoint information, and other logs before drawing conclusions.
+
+DNS can also be abused or manipulated. Examples include malicious domains, DNS spoofing, cache poisoning, and the use of DNS for command-and-control or data transfer. These possibilities make DNS useful during investigations, but unusual DNS activity must still be interpreted in context.
+
+## What I Learned
+
+This room helped me understand that DNS is a distributed naming system rather than one central phone book. A client commonly asks a recursive resolver for information, and the resolver may use cached data or query root, TLD, and authoritative DNS infrastructure to obtain an answer.
+
+I also learned to distinguish the roles of A, AAAA, CNAME, MX, and TXT records, and to understand how TTL values influence caching. The most important point for my later network-forensics work is that DNS provides evidence about name lookups and returned records, but it does not independently prove that a host connected to an address or was compromised.
+
+**Platform:** TryHackMe
+
+**Path:** Pre Security
+
+**Room:** DNS in Detail
