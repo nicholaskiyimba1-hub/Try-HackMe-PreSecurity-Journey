@@ -10,13 +10,7 @@ The room emphasized building query complexity step by step, reinforcing each con
 
 ## Learning Objectives
 
-* Understand the purpose of SQL
-* Retrieve data from database tables
-* Select specific columns
-* Filter records using conditions
-* Sort query results
-* Combine multiple SQL clauses into a single query
-* Develop efficient querying habits
+Understand the purpose of SQL; Retrieve data from database tables; Select specific columns; Filter records using conditions; Sort query results; Combine multiple SQL clauses into a single query; Develop efficient querying habits.
 
 ---
 
@@ -98,9 +92,7 @@ ORDER BY price DESC;
 
 This query:
 
-* Filters the results
-* Sorts them from highest to lowest price
-* Produces a focused and organized result set
+Filters the results; Sorts them from highest to lowest price; Produces a focused and organized result set.
 
 ---
 
@@ -112,11 +104,7 @@ Rather than writing complex queries immediately, it's better to develop them ste
 
 Example workflow:
 
-1. Retrieve all data
-2. Select required columns
-3. Apply filters
-4. Sort results
-5. Combine everything
+Retrieve all data; Select required columns; Apply filters; Sort results; Combine everything.
 
 This approach reduces mistakes and simplifies troubleshooting.
 
@@ -165,12 +153,7 @@ LIMIT
 
 ## Practical Skills Gained
 
-* Reading data from relational databases
-* Filtering records efficiently
-* Organizing query output
-* Combining SQL clauses
-* Writing cleaner and more efficient queries
-* Thinking systematically when constructing queries
+Reading data from relational databases; Filtering records efficiently; Organizing query output; Combining SQL clauses; Writing cleaner and more efficient queries; Thinking systematically when constructing queries.
 
 ---
 
@@ -196,6 +179,6 @@ SQL is widely used in cybersecurity for log analysis, forensic investigations, v
 
 ## Takeaway
 
-This room demonstrated that SQL is more than a database language—it's a way of asking precise questions and retrieving meaningful information efficiently.
+This room demonstrated that SQL is more than a database language, it's a way of asking precise questions and retrieving meaningful information efficiently.
 
 The biggest lesson from this room was learning to approach query construction methodically by building complexity one step at a time. This mindset applies not only to SQL but also to cybersecurity investigations, where structured thinking is essential.
