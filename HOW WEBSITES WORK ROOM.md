@@ -1,6 +1,6 @@
 # 🌍 How Websites Work
 
-**Author:** Nicholas Kiyimba| BSc Cybersecurity & Digital Forensics — Nkumba University
+**Author:** Nicholas Kiyimba| BSc Cybersecurity & Digital Forensics, Nkumba University
 **Topic:** Website Structure, Stack & Security
 **Source:** TryHackMe + Personal Study Notes
 **Last Updated:** June 2026
@@ -11,11 +11,9 @@
 
 Every website is built from three core technologies:
 
-| Layer | Technology | Role |
-|---|---|---|
-| **Structure** | HTML | The content and skeleton of the page |
-| **Design** | CSS | How everything looks — colours, fonts, layout |
-| **Behaviour** | JavaScript | Makes the page interactive and dynamic |
+**Layer:** **Structure**; **Technology:** HTML; **Role:** The content and skeleton of the page.
+**Layer:** **Design**; **Technology:** CSS; **Role:** How everything looks — colours, fonts, layout.
+**Layer:** **Behaviour**; **Technology:** JavaScript; **Role:** Makes the page interactive and dynamic.
 
 ```
 HTML  →  "There is a button here"
@@ -44,15 +42,11 @@ JS    →  "When clicked, show a popup"
 
 ### Static
 Server sends the same pre-written files to everyone.
-- No database needed
-- Fast and simple
-- Examples: portfolios, documentation
+No database needed; Fast and simple; Examples: portfolios, documentation.
 
 ### Dynamic
 Server generates a custom page per user based on a database query.
-- Powered by a backend language
-- Connected to a database
-- Examples: Gmail, Facebook, TryHackMe, online banking
+Powered by a backend language; Connected to a database; Examples: Gmail, Facebook, TryHackMe, online banking.
 
 ---
 
@@ -74,12 +68,10 @@ Server generates a custom page per user based on a database query.
 
 Software that listens for HTTP requests and sends back responses.
 
-| Server | Notes |
-|---|---|
-| **Apache** | Most common, open source |
-| **Nginx** | Fast and lightweight |
-| **IIS** | Microsoft / Windows servers |
-| **Node.js** | JavaScript-based server |
+**Server:** **Apache**; **Notes:** Most common, open source.
+**Server:** **Nginx**; **Notes:** Fast and lightweight.
+**Server:** **IIS**; **Notes:** Microsoft / Windows servers.
+**Server:** **Node.js**; **Notes:** JavaScript-based server.
 
 ---
 
@@ -99,25 +91,18 @@ Software that listens for HTTP requests and sends back responses.
 
 ## Common Web Vulnerabilities
 
-| Vulnerability | What Gets Exploited |
-|---|---|
-| **SQL Injection** | User input injected into database queries |
-| **XSS** | JavaScript injected into HTML responses |
-| **CSRF** | Cookies sent automatically with forged requests |
-| **IDOR** | Predictable IDs used to access others' data |
-| **Broken Authentication** | Weak session or password handling |
-| **File Inclusion** | Server loading unintended files |
+**Vulnerability:** **SQL Injection**; **What Gets Exploited:** User input injected into database queries.
+**Vulnerability:** **XSS**; **What Gets Exploited:** JavaScript injected into HTML responses.
+**Vulnerability:** **CSRF**; **What Gets Exploited:** Cookies sent automatically with forged requests.
+**Vulnerability:** **IDOR**; **What Gets Exploited:** Predictable IDs used to access others' data.
+**Vulnerability:** **Broken Authentication**; **What Gets Exploited:** Weak session or password handling.
+**Vulnerability:** **File Inclusion**; **What Gets Exploited:** Server loading unintended files.
 
 ---
 
 ## Study Checklist
 
-- [ ] Understand the roles of HTML, CSS, and JavaScript
-- [ ] Know the difference between static and dynamic websites
-- [ ] Be able to explain the full request-to-render journey
-- [ ] Understand what a web server and database do
-- [ ] Know how a login and session works
-- [ ] Recognise common web vulnerabilities on TryHackMe
+[ ] Understand the roles of HTML, CSS, and JavaScript; [ ] Know the difference between static and dynamic websites; [ ] Be able to explain the full request-to-render journey; [ ] Understand what a web server and database do; [ ] Know how a login and session works; [ ] Recognise common web vulnerabilities on TryHackMe.
 
 ---
 
